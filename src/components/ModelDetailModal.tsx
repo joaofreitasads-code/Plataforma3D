@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, ExternalLink, Download, Heart, Check, Copy, Box, ChevronLeft, ChevronRight, Images, Lock } from 'lucide-react';
+import { X, ExternalLink, Download, Heart, Box, ChevronLeft, ChevronRight, Images, Lock } from 'lucide-react';
 import { ModelItem, VIP_DRIVE_MAIN_URL } from '../data/catalogMeta';
 import {
   getOptimizedModalImageUrl,
@@ -30,7 +30,6 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
   onToggleFavorite,
   onRecordDownload
 }) => {
-  const [copied, setCopied] = useState(false);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [imageError, setImageError] = useState(false);
   const [fallbackAttempt, setFallbackAttempt] = useState(0);
@@ -152,24 +151,9 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
     setSelectedImageIndex(prev => (prev + 1) % allImages.length);
   };
 
-  const handleCopyLink = () => {
-    navigator.clipboard.writeText(model.driveUrl || VIP_DRIVE_MAIN_URL);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   const handleOpenDrive = () => {
     if (onRecordDownload) onRecordDownload(model);
     window.open(model.driveUrl || VIP_DRIVE_MAIN_URL, '_blank', 'noopener,noreferrer');
-  };
-
-  const handleDirectDownload = () => {
-    if (onRecordDownload) onRecordDownload(model);
-    if (model.downloadUrl) {
-      window.open(model.downloadUrl, '_blank', 'noopener,noreferrer');
-    } else {
-      window.open(model.driveUrl || VIP_DRIVE_MAIN_URL, '_blank', 'noopener,noreferrer');
-    }
   };
 
   return (
@@ -461,27 +445,6 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
                   <ExternalLink className="w-4 h-4 stroke-[2.5]" />
                   <span>{isVipCheckout ? 'ACESSAR PRODUTO' : 'ACESSAR PASTA NO GOOGLE DRIVE'}</span>
                 </button>
-
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={handleDirectDownload}
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 bg-[#181a20] hover:bg-[#20232a] text-white font-bold text-xs uppercase tracking-wider rounded-xl border border-[#262933] hover:border-[#ff6600] transition-all cursor-pointer"
-                  >
-                    <Download className="w-3.5 h-3.5 stroke-[2.5]" />
-                    <span>Baixar STL</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleCopyLink}
-                    className="px-3 py-2.5 bg-[#181a20] hover:bg-[#20232a] text-neutral-300 hover:text-white border border-[#262933] hover:border-[#ff6600] rounded-xl transition-all cursor-pointer flex items-center gap-1.5 text-xs font-bold"
-                    title="Copiar link"
-                  >
-                    {copied ? <Check className="w-4 h-4 text-[#ff6600] stroke-[3]" /> : <Copy className="w-4 h-4 stroke-[2]" />}
-                    <span>{copied ? 'Copiado' : 'Link'}</span>
-                  </button>
-                </div>
               </div>
             </div>
           </div>
