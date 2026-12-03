@@ -2,6 +2,1702 @@ import type { ModelItem } from './catalogMeta';
 
 export const FRONT_DASHBOARD_MODELS: ModelItem[] = [
   {
+    "id": "front-model-croche-mesa-angel-stitch",
+    "title": "ANGEL (STITCH) CROCHÊ TRICÔ AMIGURUMI • DISNEY / LILO & STITCH (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1H_Mvye1jRf78hZpSMrEa4wYL7lL1Vo13?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1bKPT2ibWKX93b2XH5O_McxmJ-USO_k9z",
+    "imageUrl": "/pokemon_mesa/croche-angel-stitch.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-angel-stitch.webp",
+    "images": [
+      "/pokemon_mesa/croche-angel-stitch.webp"
+    ],
+    "imageId": "croche-angel-stitch",
+    "stlId": "1bKPT2ibWKX93b2XH5O_McxmJ-USO_k9z",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Rosa, Azul e Preto",
+    "description": "Boneco colecionável 3D de Angel (Stitch) (DISNEY / LILO & STITCH) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Angel_Sit_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Angel_Sit_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1bKPT2ibWKX93b2XH5O_McxmJ-USO_k9z",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-ash",
+    "title": "ASH CROCHÊ TRICÔ AMIGURUMI • POKÉMON (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1s7jFG4vYn5QOVVQGxHQPTRuhPyhMjjop?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1_uXoKPZGH-rK9mctqnxw8sldbgn4uNzD",
+    "imageUrl": "/pokemon_mesa/croche-ash.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-ash.webp",
+    "images": [
+      "/pokemon_mesa/croche-ash.webp"
+    ],
+    "imageId": "croche-ash",
+    "stlId": "1_uXoKPZGH-rK9mctqnxw8sldbgn4uNzD",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 99,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Vermelho, Branco, Azul e Verde",
+    "description": "Boneco colecionável 3D de Ash (POKÉMON) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Ash_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Ash_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1_uXoKPZGH-rK9mctqnxw8sldbgn4uNzD",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-baby-yoda",
+    "title": "BABY YODA CROCHÊ TRICÔ AMIGURUMI • STAR WARS (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1rQIjCMKXLy9AMZ5yR_v6gHWXc2zZFL6U?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1ab8GVzyV1t8U4KYC6Z571SEGc97iy-gs",
+    "imageUrl": "/pokemon_mesa/croche-baby-yoda.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-baby-yoda.webp",
+    "images": [
+      "/pokemon_mesa/croche-baby-yoda.webp"
+    ],
+    "imageId": "croche-baby-yoda",
+    "stlId": "1ab8GVzyV1t8U4KYC6Z571SEGc97iy-gs",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Verde, Bege e Marrom",
+    "description": "Boneco colecionável 3D de Baby Yoda (STAR WARS) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Baby_Yoda_Knitted_Multipart_100%.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Baby_Yoda_Knitted_Multipart_100%.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1ab8GVzyV1t8U4KYC6Z571SEGc97iy-gs",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-baby-yoda-pod",
+    "title": "BABY YODA POD CROCHÊ TRICÔ AMIGURUMI • STAR WARS (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1S75A8gWiw8tQEGcYixYUy4p1klNt6btz?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1q6gZ4ltbdbH9G8RORomPBkE7CN-_5Kpq",
+    "imageUrl": "/pokemon_mesa/croche-baby-yoda-pod.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-baby-yoda-pod.webp",
+    "images": [
+      "/pokemon_mesa/croche-baby-yoda-pod.webp"
+    ],
+    "imageId": "croche-baby-yoda-pod",
+    "stlId": "1q6gZ4ltbdbH9G8RORomPBkE7CN-_5Kpq",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 99,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Verde, Cinza e Bege",
+    "description": "Boneco colecionável 3D de Baby Yoda Pod (STAR WARS) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Baby Yoda_Multipart_crochê.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Baby Yoda_Multipart_crochê.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1q6gZ4ltbdbH9G8RORomPBkE7CN-_5Kpq",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-batman",
+    "title": "BATMAN CROCHÊ TRICÔ AMIGURUMI • DC COMICS (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1Ev9S8T9psOvzuObrQWXpZaGYwl8axwzJ?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1fLCnYT5NmL0fmW_ipaSbA97OMD694NZm",
+    "imageUrl": "/pokemon_mesa/croche-batman.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-batman.webp",
+    "images": [
+      "/pokemon_mesa/croche-batman.webp",
+      "/pokemon_mesa/croche-batman-2.webp"
+    ],
+    "imageId": "croche-batman",
+    "stlId": "1fLCnYT5NmL0fmW_ipaSbA97OMD694NZm",
+    "fileSize": "Alta Resolução • 2 Arquivos",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Preto, Cinza e Amarelo",
+    "description": "Boneco colecionável 3D de Batman (DC COMICS) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo batman_knitted.3mf, Batman_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "batman_knitted.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1fLCnYT5NmL0fmW_ipaSbA97OMD694NZm",
+        "size": "Arquivo 3MF"
+      },
+      {
+        "name": "Batman_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1HYaJLA7KJXBNGudVm5V7He2gfe5QOztX",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-baymax",
+    "title": "BAYMAX CROCHÊ TRICÔ AMIGURUMI • DISNEY / OPERAÇÃO BIG HERO (STL)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • STL",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1v4w4PhpLR0_yiZpfvGIK6JCyI-K2E1wd?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1MxChZ7KGSb7RgnVFCgOnJEJD2AYsVYRJ",
+    "imageUrl": "/pokemon_mesa/croche-baymax.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-baymax.webp",
+    "images": [
+      "/pokemon_mesa/croche-baymax.webp"
+    ],
+    "imageId": "croche-baymax",
+    "stlId": "1MxChZ7KGSb7RgnVFCgOnJEJD2AYsVYRJ",
+    "fileSize": "Alta Resolução • STL",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 89,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Branco e Vermelho",
+    "description": "Boneco colecionável 3D de Baymax (DISNEY / OPERAÇÃO BIG HERO) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Knitted Baymax.stl pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Knitted Baymax.stl",
+        "url": "https://drive.google.com/uc?export=download&id=1MxChZ7KGSb7RgnVFCgOnJEJD2AYsVYRJ",
+        "size": "Arquivo STL"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-blastoise",
+    "title": "BLASTOISE CROCHÊ TRICÔ AMIGURUMI • POKÉMON (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1s_rCATBngfxe22tsnnYsTTNELXsPuMNm?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1BHCA8I3q4AWjx6wgGVRDb1DjZ8XReXST",
+    "imageUrl": "/pokemon_mesa/croche-blastoise.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-blastoise.webp",
+    "images": [
+      "/pokemon_mesa/croche-blastoise.webp"
+    ],
+    "imageId": "croche-blastoise",
+    "stlId": "1BHCA8I3q4AWjx6wgGVRDb1DjZ8XReXST",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 115,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Azul, Creme, Marrom e Cinza",
+    "description": "Boneco colecionável 3D de Blastoise (POKÉMON) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Blastoise_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Blastoise_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1BHCA8I3q4AWjx6wgGVRDb1DjZ8XReXST",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-boo",
+    "title": "BOO CROCHÊ TRICÔ AMIGURUMI • DISNEY / MONSTROS S.A. (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/10AyVXsCfwzn7X-m7FNNsrpOVsI52TpTg?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1KFhLECUuPa5AcTWzVc0ZA9srQ98VCNtQ",
+    "imageUrl": "/pokemon_mesa/croche-boo.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-boo.webp",
+    "images": [
+      "/pokemon_mesa/croche-boo.webp"
+    ],
+    "imageId": "croche-boo",
+    "stlId": "1KFhLECUuPa5AcTWzVc0ZA9srQ98VCNtQ",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 89,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Rosa, Roxo, Branco e Preto",
+    "description": "Boneco colecionável 3D de Boo (DISNEY / MONSTROS S.A.) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Boo_Knitted_Mulipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Boo_Knitted_Mulipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1KFhLECUuPa5AcTWzVc0ZA9srQ98VCNtQ",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-bowser",
+    "title": "BOWSER CROCHÊ TRICÔ AMIGURUMI • SUPER MARIO (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1NCXVv8Vre-y8uzGmWl2ODkcjM5muXa41?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1bwW-t2l0k3pHFmsqHAJxyRqcF2IWZD0O",
+    "imageUrl": "/pokemon_mesa/croche-bowser.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-bowser.webp",
+    "images": [
+      "/pokemon_mesa/croche-bowser.webp"
+    ],
+    "imageId": "croche-bowser",
+    "stlId": "1bwW-t2l0k3pHFmsqHAJxyRqcF2IWZD0O",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 119,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Verde, Amarelo, Laranja e Vermelho",
+    "description": "Boneco colecionável 3D de Bowser (SUPER MARIO) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Bowser_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Bowser_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1bwW-t2l0k3pHFmsqHAJxyRqcF2IWZD0O",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-burro",
+    "title": "BURRO CROCHÊ TRICÔ AMIGURUMI • SHREK (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1YnZP3_leRD7nakPeaAslFhpJUrhYSuJp?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1ofD45ow7iXxk_oUf_bGL5yR62neZ-Hf3",
+    "imageUrl": "/pokemon_mesa/croche-burro.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-burro.webp",
+    "images": [
+      "/pokemon_mesa/croche-burro.webp"
+    ],
+    "imageId": "croche-burro",
+    "stlId": "1ofD45ow7iXxk_oUf_bGL5yR62neZ-Hf3",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 89,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Cinza, Preto e Branco",
+    "description": "Boneco colecionável 3D de Burro (SHREK) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Burro.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Burro.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1ofD45ow7iXxk_oUf_bGL5yR62neZ-Hf3",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-capivara",
+    "title": "CAPIVARA CROCHÊ TRICÔ AMIGURUMI • ANIMAIS FOFOS (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF + STL",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/184ru3CFD0z56SOd8_5_mkfksrsbEoBy1?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1Lt_ab991m2SelIS-FjQheV4z1nsrN6nX",
+    "imageUrl": "/pokemon_mesa/croche-capivara.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-capivara.webp",
+    "images": [
+      "/pokemon_mesa/croche-capivara.webp"
+    ],
+    "imageId": "croche-capivara",
+    "stlId": "1Lt_ab991m2SelIS-FjQheV4z1nsrN6nX",
+    "fileSize": "Alta Resolução • 4 Arquivos",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 89,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Marrom, Caramelo, Verde e Laranja",
+    "description": "Boneco colecionável 3D de Capivara (ANIMAIS FOFOS) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Capybara+-+No+AMS.3mf, CapyCrochet_Multicolor.3mf, CapyCrochet_NoFruit.stl, CapyCrochet_WithFruit.stl pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Capybara+-+No+AMS.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1Lt_ab991m2SelIS-FjQheV4z1nsrN6nX",
+        "size": "Arquivo 3MF"
+      },
+      {
+        "name": "CapyCrochet_Multicolor.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1ZoErPaMPMsNaVYsRa41F0BxJWis0rGDP",
+        "size": "Arquivo 3MF"
+      },
+      {
+        "name": "CapyCrochet_NoFruit.stl",
+        "url": "https://drive.google.com/uc?export=download&id=19tuMcffDyJiUV5hSHRqDazWERqxDv_lL",
+        "size": "Arquivo STL"
+      },
+      {
+        "name": "CapyCrochet_WithFruit.stl",
+        "url": "https://drive.google.com/uc?export=download&id=1bveRsMhooSSqnsqaswnw1QsMpA6KRWZS",
+        "size": "Arquivo STL"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-charmander",
+    "title": "CHARMANDER CROCHÊ TRICÔ AMIGURUMI • POKÉMON (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1FG4t1JXRwn8tuWiMhJiIEHPDjMcicS8x?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1pBY8BA0vRsqwIjr4lmyXrQdCyKfdyJQn",
+    "imageUrl": "/pokemon_mesa/croche-charmander.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-charmander.webp",
+    "images": [
+      "/pokemon_mesa/croche-charmander.webp"
+    ],
+    "imageId": "croche-charmander",
+    "stlId": "1pBY8BA0vRsqwIjr4lmyXrQdCyKfdyJQn",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Laranja, Creme e Vermelho",
+    "description": "Boneco colecionável 3D de Charmander (POKÉMON) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Charmander_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Charmander_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1pBY8BA0vRsqwIjr4lmyXrQdCyKfdyJQn",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-charmeleon",
+    "title": "CHARMELEON CROCHÊ TRICÔ AMIGURUMI • POKÉMON (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1HLpaipr3UFWkTG_pU_eDHPi3AYx1U6bC?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1A_lusvBLyrDZQ-FPjQu8yIIyeWpla2_E",
+    "imageUrl": "/pokemon_mesa/croche-charmeleon.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-charmeleon.webp",
+    "images": [
+      "/pokemon_mesa/croche-charmeleon.webp"
+    ],
+    "imageId": "croche-charmeleon",
+    "stlId": "1A_lusvBLyrDZQ-FPjQu8yIIyeWpla2_E",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 99,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Vermelho, Creme e Amarelo",
+    "description": "Boneco colecionável 3D de Charmeleon (POKÉMON) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Charmeleon_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Charmeleon_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1A_lusvBLyrDZQ-FPjQu8yIIyeWpla2_E",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-deadpool",
+    "title": "DEADPOOL CROCHÊ TRICÔ AMIGURUMI • MARVEL (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1M-MiCPdC1sHW63FMm6PcNE2HQEgWj01d?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=10VxJtq3hAUOSj840tPYQwu2AyeyYeoNn",
+    "imageUrl": "/pokemon_mesa/croche-deadpool.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-deadpool.webp",
+    "images": [
+      "/pokemon_mesa/croche-deadpool.webp"
+    ],
+    "imageId": "croche-deadpool",
+    "stlId": "10VxJtq3hAUOSj840tPYQwu2AyeyYeoNn",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Vermelho, Preto e Branco",
+    "description": "Boneco colecionável 3D de Deadpool (MARVEL) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Deadpool_Knitted_Multipart-1.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Deadpool_Knitted_Multipart-1.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=10VxJtq3hAUOSj840tPYQwu2AyeyYeoNn",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-dobby",
+    "title": "DOBBY CROCHÊ TRICÔ AMIGURUMI • HARRY POTTER (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1jbFeVOLnegKE7EyJBVNsEhwHZqCX6k54?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1PUAKaK6pYfjO_zldilcYWXetWoPYkKxZ",
+    "imageUrl": "/pokemon_mesa/croche-dobby.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-dobby.webp",
+    "images": [
+      "/pokemon_mesa/croche-dobby.webp"
+    ],
+    "imageId": "croche-dobby",
+    "stlId": "1PUAKaK6pYfjO_zldilcYWXetWoPYkKxZ",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Bege, Cinza e Preto",
+    "description": "Boneco colecionável 3D de Dobby (HARRY POTTER) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Dobby_Knitted_Multipart_100%_Scale.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Dobby_Knitted_Multipart_100%_Scale.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1PUAKaK6pYfjO_zldilcYWXetWoPYkKxZ",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-donkey-kong",
+    "title": "DONKEY KONG CROCHÊ TRICÔ AMIGURUMI • SUPER MARIO / DONKEY KONG (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1Aq8vlgDP5ojtAcrCOdSlXPW7tFtZ79X9?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1LE9vJvGbt168WKPlSOOOmli509pkcyXs",
+    "imageUrl": "/pokemon_mesa/croche-donkey-kong.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-donkey-kong.webp",
+    "images": [
+      "/pokemon_mesa/croche-donkey-kong.webp"
+    ],
+    "imageId": "croche-donkey-kong",
+    "stlId": "1LE9vJvGbt168WKPlSOOOmli509pkcyXs",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 109,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Marrom, Bege, Vermelho e Amarelo",
+    "description": "Boneco colecionável 3D de Donkey Kong (SUPER MARIO / DONKEY KONG) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Donkey_Kong_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Donkey_Kong_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1LE9vJvGbt168WKPlSOOOmli509pkcyXs",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-draco-malfoy",
+    "title": "DRACO MALFOY CROCHÊ TRICÔ AMIGURUMI • HARRY POTTER (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1YA4ItMIBGzr2KMJ2IIoyRblN1fhVYil8?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=18SlHdOsxGZO6cShGzdyJZiGLzZxLhqTF",
+    "imageUrl": "/pokemon_mesa/croche-draco-malfoy.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-draco-malfoy.webp",
+    "images": [
+      "/pokemon_mesa/croche-draco-malfoy.webp"
+    ],
+    "imageId": "croche-draco-malfoy",
+    "stlId": "18SlHdOsxGZO6cShGzdyJZiGLzZxLhqTF",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Loiro, Preto e Verde Sonserina",
+    "description": "Boneco colecionável 3D de Draco Malfoy (HARRY POTTER) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Draco_Malfoy_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Draco_Malfoy_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=18SlHdOsxGZO6cShGzdyJZiGLzZxLhqTF",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-goku",
+    "title": "GOKU CROCHÊ TRICÔ AMIGURUMI • DRAGON BALL (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1P315fMlVc_qAouEZZ_2Uk_l1Ro3VhhpS?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=179L7IWqQHdDuFoIqo5lOghb5RrL_SPNm",
+    "imageUrl": "/pokemon_mesa/croche-goku.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-goku.webp",
+    "images": [
+      "/pokemon_mesa/croche-goku.webp"
+    ],
+    "imageId": "croche-goku",
+    "stlId": "179L7IWqQHdDuFoIqo5lOghb5RrL_SPNm",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 99,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Laranja, Azul, Preto e Branco",
+    "description": "Boneco colecionável 3D de Goku (DRAGON BALL) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Goku Knitted_Multicolor.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Goku Knitted_Multicolor.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=179L7IWqQHdDuFoIqo5lOghb5RrL_SPNm",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-golden-frieza",
+    "title": "GOLDEN FRIEZA CROCHÊ TRICÔ AMIGURUMI • DRAGON BALL SUPER (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1lnpGg5iSN5Jd6cJlFcb90yuPoa3DiA8N?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1m6wcu-b1C9iy8U43nC6dhPEwv6ci102a",
+    "imageUrl": "/pokemon_mesa/croche-golden-frieza.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-golden-frieza.webp",
+    "images": [
+      "/pokemon_mesa/croche-golden-frieza.webp"
+    ],
+    "imageId": "croche-golden-frieza",
+    "stlId": "1m6wcu-b1C9iy8U43nC6dhPEwv6ci102a",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 99,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Dourado, Roxo, Rosa e Preto",
+    "description": "Boneco colecionável 3D de Golden Frieza (DRAGON BALL SUPER) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Golden_Frieza_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Golden_Frieza_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1m6wcu-b1C9iy8U43nC6dhPEwv6ci102a",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-harry-potter",
+    "title": "HARRY POTTER CROCHÊ TRICÔ AMIGURUMI • HARRY POTTER (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/142howwH4xf-B7ph_fU4LMLG24yFBVPhR?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1K9E8quWl74xsEBQy6lxIQLRivKUI0jqV",
+    "imageUrl": "/pokemon_mesa/croche-harry-potter.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-harry-potter.webp",
+    "images": [
+      "/pokemon_mesa/croche-harry-potter.webp"
+    ],
+    "imageId": "croche-harry-potter",
+    "stlId": "1K9E8quWl74xsEBQy6lxIQLRivKUI0jqV",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Preto, Vermelho, Amarelo e Pele",
+    "description": "Boneco colecionável 3D de Harry Potter (HARRY POTTER) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Harry_Potter_Knitted_Multipart_Full.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Harry_Potter_Knitted_Multipart_Full.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1K9E8quWl74xsEBQy6lxIQLRivKUI0jqV",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-hello-kitty",
+    "title": "HELLO KITTY CROCHÊ TRICÔ AMIGURUMI • SANRIO (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/194FUGWoMc5Dbzh7J_3HcH2_RFUj5hNMF?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1DB0PjwSLRull3BtFevvE7ST4lN98aFUp",
+    "imageUrl": "/pokemon_mesa/croche-hello-kitty.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-hello-kitty.webp",
+    "images": [
+      "/pokemon_mesa/croche-hello-kitty.webp"
+    ],
+    "imageId": "croche-hello-kitty",
+    "stlId": "1DB0PjwSLRull3BtFevvE7ST4lN98aFUp",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 85,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Branco, Azul, Vermelho e Amarelo",
+    "description": "Boneco colecionável 3D de Hello Kitty (SANRIO) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Hello_Kitty_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Hello_Kitty_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1DB0PjwSLRull3BtFevvE7ST4lN98aFUp",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-hermione",
+    "title": "HERMIONE CROCHÊ TRICÔ AMIGURUMI • HARRY POTTER (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1hUDVj8BYXBf3yj6pz5FVo-xy99QJI87t?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1t3FA4KiBdPHQVD4SNzmSDBXFDgN39MmI",
+    "imageUrl": "/pokemon_mesa/croche-hermione.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-hermione.webp",
+    "images": [
+      "/pokemon_mesa/croche-hermione.webp"
+    ],
+    "imageId": "croche-hermione",
+    "stlId": "1t3FA4KiBdPHQVD4SNzmSDBXFDgN39MmI",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Castanho, Preto, Vermelho e Amarelo",
+    "description": "Boneco colecionável 3D de Hermione (HARRY POTTER) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Hermione_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Hermione_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1t3FA4KiBdPHQVD4SNzmSDBXFDgN39MmI",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-hulk",
+    "title": "HULK CROCHÊ TRICÔ AMIGURUMI • MARVEL (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1AdqAnRgKxOaEIriLMVCrECm8Lblqqa7E?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1Uzcwsd1HGvajSZAcKmfb2nNM93khRMzU",
+    "imageUrl": "/pokemon_mesa/croche-hulk.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-hulk.webp",
+    "images": [
+      "/pokemon_mesa/croche-hulk.webp"
+    ],
+    "imageId": "croche-hulk",
+    "stlId": "1Uzcwsd1HGvajSZAcKmfb2nNM93khRMzU",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 109,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Verde, Roxo e Preto",
+    "description": "Boneco colecionável 3D de Hulk (MARVEL) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Hulk_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Hulk_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1Uzcwsd1HGvajSZAcKmfb2nNM93khRMzU",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-inosuke",
+    "title": "INOSUKE CROCHÊ TRICÔ AMIGURUMI • DEMON SLAYER (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/18QnDMZnJgk6yftw3_CFdo-PCgMCa_oBY?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=18QraeTB8VIPkK5NwX9MWC9zT0a4mordw",
+    "imageUrl": "/pokemon_mesa/croche-inosuke.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-inosuke.webp",
+    "images": [
+      "/pokemon_mesa/croche-inosuke.webp"
+    ],
+    "imageId": "croche-inosuke",
+    "stlId": "18QraeTB8VIPkK5NwX9MWC9zT0a4mordw",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 99,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Cinza, Azul, Pele e Marrom",
+    "description": "Boneco colecionável 3D de Inosuke (DEMON SLAYER) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Whale3DStudio- Inosuke Knitted @Print3DWorld.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Whale3DStudio- Inosuke Knitted @Print3DWorld.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=18QraeTB8VIPkK5NwX9MWC9zT0a4mordw",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-itachi",
+    "title": "ITACHI CROCHÊ TRICÔ AMIGURUMI • NARUTO (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1PCbS9Kg0Pr_fPQtbOClYBXLKhN75XCLG?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1t1eElYgTOxgzUHwidSlspP-I0cYXy3UZ",
+    "imageUrl": "/pokemon_mesa/croche-itachi.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-itachi.webp",
+    "images": [
+      "/pokemon_mesa/croche-itachi.webp"
+    ],
+    "imageId": "croche-itachi",
+    "stlId": "1t1eElYgTOxgzUHwidSlspP-I0cYXy3UZ",
+    "fileSize": "Alta Resolução • 2 Arquivos",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 99,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Preto, Vermelho Akatsuki e Pele",
+    "description": "Boneco colecionável 3D de Itachi (NARUTO) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Itachi_Knitted_Multipart.3mf, Itachi_Knitted_Multipart_Sharingan_Eyes.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Itachi_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1t1eElYgTOxgzUHwidSlspP-I0cYXy3UZ",
+        "size": "Arquivo 3MF"
+      },
+      {
+        "name": "Itachi_Knitted_Multipart_Sharingan_Eyes.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1GHIoxmVKXSEqKl79SGsc3HC-DeZOjt0M",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-kid-buu",
+    "title": "KID BUU CROCHÊ TRICÔ AMIGURUMI • DRAGON BALL Z (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1nAjlVhCQmqNVL23wOTAzvPVw-_E_S_ro?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1X834NqelNermgYeg7Fuhl-6R-ApN1exE",
+    "imageUrl": "/pokemon_mesa/croche-kid-buu.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-kid-buu.webp",
+    "images": [
+      "/pokemon_mesa/croche-kid-buu.webp"
+    ],
+    "imageId": "croche-kid-buu",
+    "stlId": "1X834NqelNermgYeg7Fuhl-6R-ApN1exE",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Rosa, Branco, Preto e Dourado",
+    "description": "Boneco colecionável 3D de Kid Buu (DRAGON BALL Z) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Kid Buu crochet.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Kid Buu crochet.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1X834NqelNermgYeg7Fuhl-6R-ApN1exE",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-light-fury",
+    "title": "LIGHT FURY CROCHÊ TRICÔ AMIGURUMI • COMO TREINAR O SEU DRAGÃO (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1NgzGLtvYRWIOEMPycXDtx4IzUXlH1au_?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1t01EMkPgNu1yomFvt9y7Sp8ZwF_x0oat",
+    "imageUrl": "/pokemon_mesa/croche-light-fury.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-light-fury.webp",
+    "images": [
+      "/pokemon_mesa/croche-light-fury.webp"
+    ],
+    "imageId": "croche-light-fury",
+    "stlId": "1t01EMkPgNu1yomFvt9y7Sp8ZwF_x0oat",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 99,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Branco Pérola e Azul",
+    "description": "Boneco colecionável 3D de Light Fury (COMO TREINAR O SEU DRAGÃO) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Light_Fury_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Light_Fury_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1t01EMkPgNu1yomFvt9y7Sp8ZwF_x0oat",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-link",
+    "title": "LINK CROCHÊ TRICÔ AMIGURUMI • ZELDA (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1WMH6w4ZlfU5uHsg8WrznIadlshCB0Lf8?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1w67JzjPnLIwRoDEMHYX2wgaWYj21rtAr",
+    "imageUrl": "/pokemon_mesa/croche-link.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-link.webp",
+    "images": [
+      "/pokemon_mesa/croche-link.webp"
+    ],
+    "imageId": "croche-link",
+    "stlId": "1w67JzjPnLIwRoDEMHYX2wgaWYj21rtAr",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 99,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Verde, Marrom, Amarelo, Azul e Prata",
+    "description": "Boneco colecionável 3D de Link (ZELDA) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Wale3DStudio- Link Knitted @Print3DWorld.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Wale3DStudio- Link Knitted @Print3DWorld.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1w67JzjPnLIwRoDEMHYX2wgaWYj21rtAr",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-mickey",
+    "title": "MICKEY CROCHÊ TRICÔ AMIGURUMI • DISNEY (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1T-EI-PezOhvJHTzltRAjmLCsSTtROUCE?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1p3AyghEIvoZdXRv_0kvUVhIhwi1gTeMf",
+    "imageUrl": "/pokemon_mesa/croche-mickey.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-mickey.webp",
+    "images": [
+      "/pokemon_mesa/croche-mickey.webp"
+    ],
+    "imageId": "croche-mickey",
+    "stlId": "1p3AyghEIvoZdXRv_0kvUVhIhwi1gTeMf",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 89,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Preto, Vermelho, Amarelo e Branco",
+    "description": "Boneco colecionável 3D de Mickey (DISNEY) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Mickey_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Mickey_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1p3AyghEIvoZdXRv_0kvUVhIhwi1gTeMf",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-minion",
+    "title": "MINION CROCHÊ TRICÔ AMIGURUMI • MEU MALVADO FAVORITO (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF + STL",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1_aLx-k8QbDkW-VOxoJkINEwDzaFvqRSj?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1JRDXL9RRW8v4XC99D0ApSU1H0TX1o6-i",
+    "imageUrl": "/pokemon_mesa/croche-minion.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-minion.webp",
+    "images": [
+      "/pokemon_mesa/croche-minion.webp"
+    ],
+    "imageId": "croche-minion",
+    "stlId": "1JRDXL9RRW8v4XC99D0ApSU1H0TX1o6-i",
+    "fileSize": "Alta Resolução • 2 Arquivos",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 89,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Amarelo, Azul Jeans, Cinza e Preto",
+    "description": "Boneco colecionável 3D de Minion (MEU MALVADO FAVORITO) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo knitted_minion0.3mf, knitted_minion1.stl pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "knitted_minion0.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1JRDXL9RRW8v4XC99D0ApSU1H0TX1o6-i",
+        "size": "Arquivo 3MF"
+      },
+      {
+        "name": "knitted_minion1.stl",
+        "url": "https://drive.google.com/uc?export=download&id=1dnnOQ0NPSFXASB8PXbJdD6VrZb5LtvDV",
+        "size": "Arquivo STL"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-mira-kpop-demon-hunters",
+    "title": "MIRA (KPOP DEMON HUNTERS) CROCHÊ TRICÔ AMIGURUMI • KPOP DEMON HUNTERS (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/19OYo1F0vyCat5d5LU5W-FXdRp6WHAlXS?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1o9cUNXtbub11rDwmNtX-6GfuwSA9wnGv",
+    "imageUrl": "/pokemon_mesa/croche-mira-kpop-demon-hunters.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-mira-kpop-demon-hunters.webp",
+    "images": [
+      "/pokemon_mesa/croche-mira-kpop-demon-hunters.webp"
+    ],
+    "imageId": "croche-mira-kpop-demon-hunters",
+    "stlId": "1o9cUNXtbub11rDwmNtX-6GfuwSA9wnGv",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Roxo, Amarelo, Preto e Branco",
+    "description": "Boneco colecionável 3D de Mira (KPop Demon Hunters) (KPOP DEMON HUNTERS) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Mira_Knitted_Multpart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Mira_Knitted_Multpart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1o9cUNXtbub11rDwmNtX-6GfuwSA9wnGv",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-panda",
+    "title": "PANDA CROCHÊ TRICÔ AMIGURUMI • ANIMAIS FOFOS (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF + STL",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1I0LaiwlVKxD-z_oatnFVesA_aYgElrck?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1y9jEe2psUFksyzX8hWgCEdUUFf2G_l9e",
+    "imageUrl": "/pokemon_mesa/croche-panda.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-panda.webp",
+    "images": [
+      "/pokemon_mesa/croche-panda.webp"
+    ],
+    "imageId": "croche-panda",
+    "stlId": "1y9jEe2psUFksyzX8hWgCEdUUFf2G_l9e",
+    "fileSize": "Alta Resolução • 2 Arquivos",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 89,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Branco, Preto e Bege",
+    "description": "Boneco colecionável 3D de Panda (ANIMAIS FOFOS) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo KNIITTED_PANDA0.3mf, KNIITTED_PANDA1.stl pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "KNIITTED_PANDA0.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1y9jEe2psUFksyzX8hWgCEdUUFf2G_l9e",
+        "size": "Arquivo 3MF"
+      },
+      {
+        "name": "KNIITTED_PANDA1.stl",
+        "url": "https://drive.google.com/uc?export=download&id=13buxuDyAamOqR1RIvB7iJPi-jZOpMVC6",
+        "size": "Arquivo STL"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-peach",
+    "title": "PEACH CROCHÊ TRICÔ AMIGURUMI • SUPER MARIO (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1m6TLWhYzFLXAM1kVAdwuHGZRLF93Hp59?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1yGD157YUF9_9s84WFZaRjJSw8q_dBZwB",
+    "imageUrl": "/pokemon_mesa/croche-peach.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-peach.webp",
+    "images": [
+      "/pokemon_mesa/croche-peach.webp"
+    ],
+    "imageId": "croche-peach",
+    "stlId": "1yGD157YUF9_9s84WFZaRjJSw8q_dBZwB",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Rosa, Amarelo Ouro e Azul",
+    "description": "Boneco colecionável 3D de Peach (SUPER MARIO) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Peach_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Peach_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1yGD157YUF9_9s84WFZaRjJSw8q_dBZwB",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-piccolo",
+    "title": "PICCOLO CROCHÊ TRICÔ AMIGURUMI • DRAGON BALL (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1SmKskc-09_qAXvZqFgLNoPIxE82Yfsfg?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1YFalL68GxpQcWR70Bm0XG7t7UAiLpNHc",
+    "imageUrl": "/pokemon_mesa/croche-piccolo.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-piccolo.webp",
+    "images": [
+      "/pokemon_mesa/croche-piccolo.webp"
+    ],
+    "imageId": "croche-piccolo",
+    "stlId": "1YFalL68GxpQcWR70Bm0XG7t7UAiLpNHc",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Verde, Roxo, Branco e Vermelho",
+    "description": "Boneco colecionável 3D de Piccolo (DRAGON BALL) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Piccolo_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Piccolo_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1YFalL68GxpQcWR70Bm0XG7t7UAiLpNHc",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-rony",
+    "title": "RONY CROCHÊ TRICÔ AMIGURUMI • HARRY POTTER (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/12AqKwG4Fzj2tJuz5DfOh6Iwg3_bPK6ge?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1UnvF7IJgQasB0Ybm0LamkZzFg-2QM4a_",
+    "imageUrl": "/pokemon_mesa/croche-rony.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-rony.webp",
+    "images": [
+      "/pokemon_mesa/croche-rony.webp"
+    ],
+    "imageId": "croche-rony",
+    "stlId": "1UnvF7IJgQasB0Ybm0LamkZzFg-2QM4a_",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Ruivo, Preto, Vermelho e Amarelo",
+    "description": "Boneco colecionável 3D de Rony (HARRY POTTER) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Ron_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Ron_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1UnvF7IJgQasB0Ybm0LamkZzFg-2QM4a_",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-sasuke",
+    "title": "SASUKE CROCHÊ TRICÔ AMIGURUMI • NARUTO (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1QWKDbeBbnSeHKePHtodMvknzqOtVZofg?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1BntrfNd3mKTIhJiHbPxisOOWXydhUScJ",
+    "imageUrl": "/pokemon_mesa/croche-sasuke.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-sasuke.webp",
+    "images": [
+      "/pokemon_mesa/croche-sasuke.webp"
+    ],
+    "imageId": "croche-sasuke",
+    "stlId": "1BntrfNd3mKTIhJiHbPxisOOWXydhUScJ",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Azul Marinho, Preto, Branco e Roxo",
+    "description": "Boneco colecionável 3D de Sasuke (NARUTO) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Sasuke_Knitted_Multipart_Full.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Sasuke_Knitted_Multipart_Full.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1BntrfNd3mKTIhJiHbPxisOOWXydhUScJ",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-snape",
+    "title": "SNAPE CROCHÊ TRICÔ AMIGURUMI • HARRY POTTER (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1jp0xStup9bqCj-Z-tTqwNHgIAxv53-S3?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=10o6NZZVl6g3XG-KUDSy_FCWqXnCGrb35",
+    "imageUrl": "/pokemon_mesa/croche-snape.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-snape.webp",
+    "images": [
+      "/pokemon_mesa/croche-snape.webp"
+    ],
+    "imageId": "croche-snape",
+    "stlId": "10o6NZZVl6g3XG-KUDSy_FCWqXnCGrb35",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Preto, Roxo Escuro e Pele",
+    "description": "Boneco colecionável 3D de Snape (HARRY POTTER) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Snape_Knitted_Multipart.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Snape_Knitted_Multipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=10o6NZZVl6g3XG-KUDSy_FCWqXnCGrb35",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-snorlax",
+    "title": "SNORLAX CROCHÊ TRICÔ AMIGURUMI • POKÉMON (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF + STL",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1HVFZMpNtWfw6mjJ0dvkrw3dncU_tNH4Y?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1hkFdMXBytfc-NNkfjJ7A5LA54e4lNfZY",
+    "imageUrl": "/pokemon_mesa/croche-snorlax.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-snorlax.webp",
+    "images": [
+      "/pokemon_mesa/croche-snorlax.webp"
+    ],
+    "imageId": "croche-snorlax",
+    "stlId": "1hkFdMXBytfc-NNkfjJ7A5LA54e4lNfZY",
+    "fileSize": "Alta Resolução • 4 Arquivos",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 105,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Azul Petróleo e Creme",
+    "description": "Boneco colecionável 3D de Snorlax (POKÉMON) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Snorlax_Crochet_Multicolor.3mf, Knitted_Snorlax_Figure.stl, Knitted_Snorlax_Keychain.stl, Knitted_Snorlax_Piggy_bank.stl pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Snorlax_Crochet_Multicolor.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1hkFdMXBytfc-NNkfjJ7A5LA54e4lNfZY",
+        "size": "Arquivo 3MF"
+      },
+      {
+        "name": "Knitted_Snorlax_Figure.stl",
+        "url": "https://drive.google.com/uc?export=download&id=10pCKtpGhk-R0643t0HEivXdn06s74-3U",
+        "size": "Arquivo STL"
+      },
+      {
+        "name": "Knitted_Snorlax_Keychain.stl",
+        "url": "https://drive.google.com/uc?export=download&id=1uQL-0DgSSIxGcYSFEktu3owApZMh5e9u",
+        "size": "Arquivo STL"
+      },
+      {
+        "name": "Knitted_Snorlax_Piggy_bank.stl",
+        "url": "https://drive.google.com/uc?export=download&id=1QiGrRvevykUPtLtTl48LOn90srh4n1JQ",
+        "size": "Arquivo STL"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-sonic",
+    "title": "SONIC CROCHÊ TRICÔ AMIGURUMI • SONIC (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF + STL",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1FFyPozvKgIPpRDCV-QIpuEru7l9zpVJA?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=10CA1wXUDFnQo0F9kJ2W_Tm3aypjdlTu5",
+    "imageUrl": "/pokemon_mesa/croche-sonic.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-sonic.webp",
+    "images": [
+      "/pokemon_mesa/croche-sonic.webp"
+    ],
+    "imageId": "croche-sonic",
+    "stlId": "10CA1wXUDFnQo0F9kJ2W_Tm3aypjdlTu5",
+    "fileSize": "Alta Resolução • 3 Arquivos",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Azul, Creme, Vermelho e Branco",
+    "description": "Boneco colecionável 3D de Sonic (SONIC) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Sonic_Knitted_Mutipart.3mf, Sonic_Knitted_Sit.stl, Sonic_Knitted_Stand.stl pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Sonic_Knitted_Mutipart.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=10CA1wXUDFnQo0F9kJ2W_Tm3aypjdlTu5",
+        "size": "Arquivo 3MF"
+      },
+      {
+        "name": "Sonic_Knitted_Sit.stl",
+        "url": "https://drive.google.com/uc?export=download&id=1KCLtGRGig07qHe-fHRifjMWfsmbAmLjQ",
+        "size": "Arquivo STL"
+      },
+      {
+        "name": "Sonic_Knitted_Stand.stl",
+        "url": "https://drive.google.com/uc?export=download&id=1hJyiAk476g0QDmWzemZIAZg10sTfLvW-",
+        "size": "Arquivo STL"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-tartaruga",
+    "title": "TARTARUGA CROCHÊ TRICÔ AMIGURUMI • ANIMAIS FOFOS (STL)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • STL",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1safypTRShisLVrHPRuvNPanN3IeFyX0E?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1dzu1opkJWbUegggmWCMsiMXBpfmf9RbG",
+    "imageUrl": "/pokemon_mesa/croche-tartaruga.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-tartaruga.webp",
+    "images": [
+      "/pokemon_mesa/croche-tartaruga.webp"
+    ],
+    "imageId": "croche-tartaruga",
+    "stlId": "1dzu1opkJWbUegggmWCMsiMXBpfmf9RbG",
+    "fileSize": "Alta Resolução • STL",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 89,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Cinza, Marrom e Caramelo",
+    "description": "Boneco colecionável 3D de Tartaruga (ANIMAIS FOFOS) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Crochet Bronto Smore'ous.stl pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Crochet Bronto Smore'ous.stl",
+        "url": "https://drive.google.com/uc?export=download&id=1dzu1opkJWbUegggmWCMsiMXBpfmf9RbG",
+        "size": "Arquivo STL"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-vegeta",
+    "title": "VEGETA CROCHÊ TRICÔ AMIGURUMI • DRAGON BALL (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1Zrck4VGmWJ9lHXKgzUJBdacJAIBldZtS?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1xypOyyufxRAvU0JuuFpIpYJT3ZGEW74l",
+    "imageUrl": "/pokemon_mesa/croche-vegeta.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-vegeta.webp",
+    "images": [
+      "/pokemon_mesa/croche-vegeta.webp"
+    ],
+    "imageId": "croche-vegeta",
+    "stlId": "1xypOyyufxRAvU0JuuFpIpYJT3ZGEW74l",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 99,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Azul, Branco, Dourado e Turquesa",
+    "description": "Boneco colecionável 3D de Vegeta (DRAGON BALL) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Vegeta_Knitted_Multipart_Original_Size_100% (1).3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Vegeta_Knitted_Multipart_Original_Size_100% (1).3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1xypOyyufxRAvU0JuuFpIpYJT3ZGEW74l",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-wolverine",
+    "title": "WOLVERINE CROCHÊ TRICÔ AMIGURUMI • MARVEL / X-MEN (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1aNz3HVjSsXsXyHUI_-StMnl4SvxF_4rr?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1zLyInOKbhRXTHj3UFmE2s39zq0OuWtNd",
+    "imageUrl": "/pokemon_mesa/croche-wolverine.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-wolverine.webp",
+    "images": [
+      "/pokemon_mesa/croche-wolverine.webp"
+    ],
+    "imageId": "croche-wolverine",
+    "stlId": "1zLyInOKbhRXTHj3UFmE2s39zq0OuWtNd",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 99,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Amarelo, Preto, Marrom e Prata",
+    "description": "Boneco colecionável 3D de Wolverine (MARVEL / X-MEN) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo wolverine.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "wolverine.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1zLyInOKbhRXTHj3UFmE2s39zq0OuWtNd",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
+    "id": "front-model-croche-mesa-yoshi",
+    "title": "YOSHI CROCHÊ TRICÔ AMIGURUMI • SUPER MARIO (3MF)",
+    "category": "Action Figures 3D",
+    "sectionId": "sec-destaques-dashboard",
+    "badge": "CROCHÊ • 3MF",
+    "isHot": true,
+    "driveUrl": "https://drive.google.com/drive/folders/1LVxYwZVkxwmUUWekZkp2-msnDQTaQuWO?usp=sharing",
+    "downloadUrl": "https://drive.google.com/uc?export=download&id=1vmXnpZ4hlNfBy-lTVPDy_fyoSEZmA0tj",
+    "imageUrl": "/pokemon_mesa/croche-yoshi.webp",
+    "thumbnailUrl": "/pokemon_mesa/croche-yoshi.webp",
+    "images": [
+      "/pokemon_mesa/croche-yoshi.webp",
+      "/pokemon_mesa/croche-yoshi-2.webp"
+    ],
+    "imageId": "croche-yoshi",
+    "stlId": "1vmXnpZ4hlNfBy-lTVPDy_fyoSEZmA0tj",
+    "fileSize": "Alta Resolução • 3MF Multipartes",
+    "weightGrams": 115,
+    "filamentGrams": 115,
+    "printTimeHours": 5.5,
+    "suggestedPrice": 95,
+    "scale": "Boneco Crochê Tricô (Aprox. 14 cm)",
+    "dimensions": "Aprox. 14 cm com textura realista de tricô/crochê",
+    "infill": "15% Gyroid",
+    "walls": 3,
+    "supports": "Suportes mínimos / Peças separadas",
+    "amsSupport": true,
+    "colorTheme": "Verde, Branco, Laranja e Vermelho",
+    "description": "Boneco colecionável 3D de Yoshi (SUPER MARIO) estilo crochê/tricô amigurumi na mesa, com foto real e arquivo Yoshi.3mf pronto para fatiar e imprimir.",
+    "commercialPermitted": true,
+    "stlFiles": [
+      {
+        "name": "Yoshi.3mf",
+        "url": "https://drive.google.com/uc?export=download&id=1vmXnpZ4hlNfBy-lTVPDy_fyoSEZmA0tj",
+        "size": "Arquivo 3MF"
+      }
+    ]
+  },
+  {
     id: "front-model-hp-harry-potter-trico",
     title: "HARRY POTTER TRICÔ AMIGURUMI MULTIPARTES • HARRY POTTER 3D (3MF)",
     category: "Action Figures 3D",
