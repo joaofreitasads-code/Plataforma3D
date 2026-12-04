@@ -1,6 +1,6 @@
-export type DailySlotId = 'morning' | 'afternoon' | 'night';
-
 export const OWNER_ADMIN_EMAIL = 'joao.freitas.ads@gmail.com';
+
+export type DailySlotId = 'morning' | 'afternoon' | 'night';
 
 export interface CampaignOfferItem {
   id: string;
@@ -16,7 +16,7 @@ export interface DailyCampaignConfig {
   id: DailySlotId;
   slotLabel: string;
   categoryTag: string;
-  time: string; // HH:MM in America/Sao_Paulo
+  time: string;
   enabled: boolean;
   subject: string;
   headline: string;
@@ -52,7 +52,8 @@ export const DEFAULT_DAILY_CAMPAIGNS: DailyCampaignConfig[] = [
       {
         id: 'prod-venda-mais',
         title: 'Venda Mais com Impressão 3D',
-        subtitle: 'Descubra como transformar arquivos simples em produtos que realmente vendem todos os dias.',
+        subtitle:
+          'Descubra como transformar arquivos simples em produtos que realmente vendem todos os dias.',
         price: 'R$ 5,90',
         badge: 'PRODUTO VIP',
         url: 'https://appdigitalhub.com.br/c/F98F7A31',
@@ -61,7 +62,8 @@ export const DEFAULT_DAILY_CAMPAIGNS: DailyCampaignConfig[] = [
       {
         id: 'prod-15-nichos',
         title: '15 Nichos Mais Lucrativos - Pare de Perder Tempo',
-        subtitle: 'Descubra os nichos com maior procura e margem real para evitar desperdício de filamento.',
+        subtitle:
+          'Descubra os nichos com maior procura e margem real para evitar desperdício de filamento.',
         price: 'R$ 6,90',
         badge: 'MAIS VENDIDO',
         url: 'https://appdigitalhub.com.br/c/9A977CCB',
@@ -70,7 +72,8 @@ export const DEFAULT_DAILY_CAMPAIGNS: DailyCampaignConfig[] = [
       {
         id: 'prod-novos-arquivos',
         title: 'Receba Novos Arquivos Para Sempre',
-        subtitle: 'Biblioteca sempre atualizada com lançamentos constantes e novas oportunidades de venda.',
+        subtitle:
+          'Biblioteca sempre atualizada com lançamentos constantes e novas oportunidades de venda.',
         price: 'R$ 6,90',
         badge: 'VITALÍCIO',
         url: 'https://appdigitalhub.com.br/c/AD5147CE',
@@ -92,7 +95,8 @@ export const DEFAULT_DAILY_CAMPAIGNS: DailyCampaignConfig[] = [
       {
         id: 'plat-vitrine-3d-pro',
         title: 'Vitrine 3D PRO — Gerador de Anúncios com IA',
-        subtitle: 'Crie títulos, descrições, imagens comerciais e anúncios prontos para Shopee, Mercado Livre e Instagram.',
+        subtitle:
+          'Crie títulos, descrições, imagens comerciais e anúncios prontos para Shopee, Mercado Livre e Instagram.',
         badge: 'PLATAFORMA',
         url: 'https://vitrine3dpro.netlify.app/',
         ctaLabel: 'Conhecer Vitrine 3D PRO',
@@ -100,7 +104,8 @@ export const DEFAULT_DAILY_CAMPAIGNS: DailyCampaignConfig[] = [
       {
         id: 'plat-aceleracao-financeira',
         title: 'Aceleração de Resultados — Dashboard Financeiro',
-        subtitle: 'Controle vendas, lucros e despesas em um só lugar com IA 24h e relatórios inteligentes.',
+        subtitle:
+          'Controle vendas, lucros e despesas em um só lugar com IA 24h e relatórios inteligentes.',
         badge: 'PLATAFORMA',
         url: 'https://financeiraa.netlify.app/',
         ctaLabel: 'Acessar Dashboard Financeiro',
@@ -108,7 +113,8 @@ export const DEFAULT_DAILY_CAMPAIGNS: DailyCampaignConfig[] = [
       {
         id: 'plat-printmaster-3d',
         title: 'PrintMaster 3D — Configurador Inteligente',
-        subtitle: 'Consulte temperaturas, filamentos, suportes e perfis ideais para imprimir sem falhas e com qualidade máxima.',
+        subtitle:
+          'Consulte temperaturas, filamentos, suportes e perfis ideais para imprimir sem falhas e com qualidade máxima.',
         badge: 'PLATAFORMA',
         url: 'https://master3d.netlify.app/',
         ctaLabel: 'Abrir PrintMaster 3D',
@@ -129,7 +135,8 @@ export const DEFAULT_DAILY_CAMPAIGNS: DailyCampaignConfig[] = [
       {
         id: 'acel-pacote-completo',
         title: 'Leve Todos os Produtos Acima — 60% OFF',
-        subtitle: 'Pacote completo com todos os guias, calculadora de lucro, 15 nichos e atualizações para lucrar antes.',
+        subtitle:
+          'Pacote completo com todos os guias, calculadora de lucro, 15 nichos e atualizações para lucrar antes.',
         price: 'R$ 21,90',
         badge: '60% OFF',
         url: 'https://appdigitalhub.com.br/c/A6C9B8F7',
@@ -138,7 +145,8 @@ export const DEFAULT_DAILY_CAMPAIGNS: DailyCampaignConfig[] = [
       {
         id: 'acel-sem-erros',
         title: 'Impressão 3D Sem Erros',
-        subtitle: 'Guia técnico completo para evitar entupimentos, empenamentos e desperdício de filamento.',
+        subtitle:
+          'Guia técnico completo para evitar entupimentos, empenamentos e desperdício de filamento.',
         price: 'R$ 5,90',
         badge: 'ACELERADOR',
         url: 'https://appdigitalhub.com.br/c/0BD366A8',
@@ -147,7 +155,8 @@ export const DEFAULT_DAILY_CAMPAIGNS: DailyCampaignConfig[] = [
       {
         id: 'acel-calculadora',
         title: 'Calculadora — Pare de Vender Sem Lucro',
-        subtitle: 'Calcule custo de filamento, energia, taxas de marketplace e margem real por peça.',
+        subtitle:
+          'Calcule custo de filamento, energia, taxas de marketplace e margem real por peça.',
         price: 'R$ 7,90',
         badge: 'ACELERADOR',
         url: 'https://appdigitalhub.com.br/c/46C5304F',

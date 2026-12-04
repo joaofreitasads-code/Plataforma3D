@@ -696,7 +696,7 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
   // First-run atomic Admin Passcode Claim (only available for owner email when ADMIN_PASSCODE env is unset and nothing claimed yet)
   app.post('/api/admin/auth/claim', jsonParser, (req, res) => {
     const ip = getClientIp(req);
-    if (!checkRateLimit(`claim:${ip}`, 5, LOGIN_RATE_WINDOW_MS)) {
+    if (!checkRateLimit(`claim:${ip}`, 20, LOGIN_RATE_WINDOW_MS)) {
       res.status(429).json({ error: 'Muitas tentativas. Aguarde alguns minutos.' });
       return;
     }
