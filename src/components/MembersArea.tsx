@@ -9,6 +9,7 @@ import { ModelCard } from './ModelCard';
 import { ResilientImg } from './ResilientImg';
 import { CategoryItem } from '../data/categoriesData';
 import { Sidebar, TabKey } from './Sidebar';
+import { PWAInstallButton } from './PWAInstallButton';
 import { MemberUser } from '../types/auth';
 
 // Lazy-load secondary tabs and modals so initial catalog render is ultra-light
@@ -97,13 +98,23 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
     return clean ? clean.split(/\s+/)[0] : 'Membro';
   }, [currentUser?.name]);
 
-  // Envia notificação de boas-vindas convidando a conhecer os Aceleradores de Resultados assim que o membro entra
+  // Envia notificação de boas-vindas alinhada aos 3 alertas diários (Produtos, Plataformas Exclusivas e Aceleradores)
   useEffect(() => {
     const timer = globalThis.setTimeout(() => {
       setShowAcceleratorNotice(true);
     }, 450);
     return () => globalThis.clearTimeout(timer);
   }, []);
+
+  // Sincroniza e-mail do membro no banco de notificações diárias ao iniciar sessão
+  useEffect(() => {
+    if (!currentUser?.email) return;
+    fetch('/api/subscribers/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: currentUser.name, email: currentUser.email }),
+    }).catch(() => {});
+  }, [currentUser?.email, currentUser?.name]);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
@@ -446,8 +457,10 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           </div>
         </div>
 
-        {/* Right: Notifications & Meu Perfil Pill */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Right: Install App, Notifications & Meu Perfil Pill */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <PWAInstallButton variant="header" />
+
           <button
             type="button"
             onClick={() => setIsNotificationsModalOpen(true)}
@@ -1577,6 +1590,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
               <SettingsTab
                 favoriteCount={favorites.length}
                 onClearFavorites={() => setFavorites([])}
+                userEmail={currentUser.email}
               />
             </Suspense>
           )}
@@ -1606,71 +1620,92 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
               setActiveTab('aceleradores');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
+            onOpenPlatforms={() => {
+              setActiveTab('plataformas');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           />
         </Suspense>
       )}
 
-      {/* Notificação automática ao entrar: Aceleradores de Resultados */}
-      {showAcceleratorNotice && activeTab !== 'aceleradores' && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed top-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-2xl bg-[#131620]/95 backdrop-blur-xl border border-[#ff5500]/65 shadow-[0_20px_50px_rgba(0,0,0,0.75),0_0_28px_rgba(255,85,0,0.2)] p-4 sm:p-5 text-left transition-all duration-300"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff5500] to-[#ea580c] flex items-center justify-center text-white shadow-lg shadow-[#ff5500]/30 shrink-0">
-                <Rocket className="w-4 h-4 stroke-[2.5]" />
+      {/* Notificação automática alinhada aos 3 disparos diários (Manhã: Produtos / Tarde: Plataformas / Noite: Aceleradores) */}
+      {showAcceleratorNotice && activeTab !== 'aceleradores' && activeTab !== 'plataformas' && (() => {
+        const hour = new Date().getHours();
+        const isAfternoon = hour >= 12 && hour < 18;
+        const isNight = hour >= 18;
+        const targetTab: TabKey = isAfternoon ? 'plataformas' : 'aceleradores';
+        const noticeTitle = isAfternoon
+          ? 'Conheça as 3 Plataformas Exclusivas'
+          : isNight
+          ? 'Aceleradores de Resultados • 60% OFF'
+          : 'Produtos VIP para Imprimir e Lucrar';
+        const noticeDesc = isAfternoon
+          ? `Olá, ${firstName}! Gere anúncios com IA na Vitrine 3D PRO, controle lucros no Dashboard Financeiro e configure perfis perfeitos no PrintMaster 3D.`
+          : isNight
+          ? `Olá, ${firstName}! Evite falhas na impressão, use a calculadora de lucro real e garanta o Pacote Completo com 60% OFF hoje.`
+          : `Olá, ${firstName}! Confira os guias práticos, os 15 nichos mais lucrativos e os produtos oficiais disponíveis aqui dentro da Central 3D.`;
+
+        return (
+          <div
+            role="status"
+            aria-live="polite"
+            className="fixed top-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-2xl bg-[#131620]/95 backdrop-blur-xl border border-[#ff5500]/65 shadow-[0_20px_50px_rgba(0,0,0,0.75),0_0_28px_rgba(255,85,0,0.2)] p-4 sm:p-5 text-left transition-all duration-300"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff5500] to-[#ea580c] flex items-center justify-center text-white shadow-lg shadow-[#ff5500]/30 shrink-0">
+                  {isAfternoon ? <Layers className="w-4 h-4 stroke-[2.5]" /> : <Rocket className="w-4 h-4 stroke-[2.5]" />}
+                </div>
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#ff7733]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500] animate-pulse" />
+                    <span>Alerta Diário • Central 3D</span>
+                  </span>
+                  <h4 className="text-sm font-black text-white leading-tight">
+                    {noticeTitle}
+                  </h4>
+                </div>
               </div>
-              <div>
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#ff7733]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500] animate-pulse" />
-                  <span>Nova Notificação</span>
-                </span>
-                <h4 className="text-sm font-black text-white leading-tight">
-                  Conheça os Aceleradores de Resultados
-                </h4>
-              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowAcceleratorNotice(false)}
+                aria-label="Fechar notificação"
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-[#1e2330] transition cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4 stroke-[2.5]" />
+              </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowAcceleratorNotice(false)}
-              aria-label="Fechar notificação"
-              className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-[#1e2330] transition cursor-pointer shrink-0"
-            >
-              <X className="w-4 h-4 stroke-[2.5]" />
-            </button>
+            <p className="mt-2.5 text-xs text-neutral-300 leading-relaxed">
+              {noticeDesc}
+            </p>
+
+            <div className="mt-4 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab(targetTab);
+                  setShowAcceleratorNotice(false);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="flex-1 py-2.5 px-3.5 rounded-xl bg-[#ff5500] hover:bg-[#ff661a] text-white text-xs font-black uppercase tracking-wider shadow-md shadow-[#ff5500]/30 flex items-center justify-center gap-1.5 transition cursor-pointer"
+              >
+                <span>{isAfternoon ? 'Ver Plataformas' : 'Conhecer Agora'}</span>
+                <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowAcceleratorNotice(false)}
+                className="py-2.5 px-3 rounded-xl bg-[#1a1e2b] hover:bg-[#232838] border border-[#2a3042] text-neutral-300 hover:text-white text-xs font-bold transition cursor-pointer"
+              >
+                Depois
+              </button>
+            </div>
           </div>
-
-          <p className="mt-2.5 text-xs text-neutral-300 leading-relaxed">
-            Olá, <strong className="text-white font-bold">{firstName}</strong>! Confira os guias práticos, a calculadora de lucro, os 15 nichos mais lucrativos e o pacote completo com 60% OFF para acelerar suas vendas.
-          </p>
-
-          <div className="mt-4 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('aceleradores');
-                setShowAcceleratorNotice(false);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="flex-1 py-2.5 px-3.5 rounded-xl bg-[#ff5500] hover:bg-[#ff661a] text-white text-xs font-black uppercase tracking-wider shadow-md shadow-[#ff5500]/30 flex items-center justify-center gap-1.5 transition cursor-pointer"
-            >
-              <span>Conhecer Agora</span>
-              <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setShowAcceleratorNotice(false)}
-              className="py-2.5 px-3 rounded-xl bg-[#1a1e2b] hover:bg-[#232838] border border-[#2a3042] text-neutral-300 hover:text-white text-xs font-bold transition cursor-pointer"
-            >
-              Depois
-            </button>
-          </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 };

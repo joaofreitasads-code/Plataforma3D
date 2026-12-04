@@ -64,6 +64,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
     }
 
     setIsLoading(false);
+    fetch('/api/subscribers/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: trimmedName, email: trimmedEmail }),
+    }).catch(() => {});
     onLogin(user);
   };
 

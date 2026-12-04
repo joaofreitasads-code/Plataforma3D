@@ -1,5 +1,6 @@
 import React, { useState, lazy, Suspense } from 'react';
 import { MembersArea } from './components/MembersArea';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { MemberUser, STORAGE_USER_KEY } from './types/auth';
 
 const LoginScreen = lazy(() => import('./components/LoginScreen').then(m => ({ default: m.LoginScreen })));
@@ -36,13 +37,16 @@ export default function App() {
     setCurrentUser(null);
   };
 
-  if (!currentUser) {
-    return (
-      <Suspense fallback={<div className="min-h-screen bg-[#0b0c0e]" />}>
-        <LoginScreen onLogin={handleLogin} />
-      </Suspense>
-    );
-  }
-
-  return <MembersArea currentUser={currentUser} onLogout={handleLogout} />;
+  return (
+    <>
+      {!currentUser ? (
+        <Suspense fallback={<div className="min-h-screen bg-[#0b0c0e]" />}>
+          <LoginScreen onLogin={handleLogin} />
+        </Suspense>
+      ) : (
+        <MembersArea currentUser={currentUser} onLogout={handleLogout} />
+      )}
+      <OfflineIndicator />
+    </>
+  );
 }

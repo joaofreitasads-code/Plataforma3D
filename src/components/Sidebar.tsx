@@ -3,6 +3,7 @@ import {
   Home, Folder, Rocket, Layers, Flame, Star, Download, BookOpen, Clock, TrendingUp, Settings, Box
 } from 'lucide-react';
 import { MemberUser } from '../types/auth';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export type TabKey = 'catalog' | 'all-files' | 'aceleradores' | 'plataformas' | 'favorites' | 'downloads' | 'explicacoes' | 'calculator' | 'video-aula' | 'bonus' | 'recentes' | 'settings';
 
@@ -262,6 +263,9 @@ const SidebarComponent: React.FC<SidebarProps> = ({
           <Settings className="w-4 h-4 text-neutral-400 stroke-[2]" />
           <span>Configurações</span>
         </button>
+
+        {/* 10. Instalar no Celular (PWA) */}
+        <PWAInstallButton variant="sidebar" />
       </div>
 
       {/* Footer Info if user is logged */}

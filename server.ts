@@ -1,7 +1,9 @@
+import 'dotenv/config';
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
 import express from 'express';
+import { registerEmailAutomation } from './src/server/emailService.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = import.meta.dirname;
@@ -130,6 +132,8 @@ async function startServer() {
   const app = express();
   app.disable('x-powered-by');
 
+  registerEmailAutomation(app, ROOT_DIR);
+
   // Same-origin cached proxy for Google Drive / LH3 images (prevents browser/iframe 403/429 failures)
   app.get('/api/img', async (req, res) => {
     const rawId = typeof req.query.id === 'string' ? req.query.id.trim() : '';
@@ -160,9 +164,31 @@ async function startServer() {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       root: ROOT_DIR,
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false, ws: false },
       appType: 'spa',
     });
+
+    app.get('/@vite/client', async (req, res, next) => {
+      try {
+        const result = await vite.transformRequest('/@vite/client');
+        if (!result) return next();
+        const patchedCode = result.code
+          .replace(
+            'transport.connect(createHMRHandler(handleMessage));',
+            '/* HMR WebSocket disabled in preview */'
+          )
+          .replace(
+            'else throw new SendBeforeConnectError("send was called before connect");',
+            'else return;'
+          );
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.status(200).send(patchedCode);
+      } catch {
+        next();
+      }
+    });
+
     app.use(vite.middlewares);
   } else {
     const compressedCache = new Map<string, Buffer>();
@@ -248,8 +274,11 @@ async function startServer() {
         maxAge: '7d',
         index: false,
         setHeaders(res, filePath) {
-          if (filePath.endsWith('index.html')) {
+          if (filePath.endsWith('index.html') || filePath.endsWith('sw.js') || path.basename(filePath).startsWith('workbox-')) {
             res.setHeader('Cache-Control', 'no-cache');
+          } else if (filePath.endsWith('.webmanifest')) {
+            res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+            res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
           } else if (filePath.endsWith('.webp') || filePath.endsWith('.svg')) {
             res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
           }
