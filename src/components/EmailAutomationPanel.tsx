@@ -355,8 +355,8 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
             </div>
             <p className="text-xs text-neutral-400 leading-relaxed">
               {isClaimMode
-                ? 'Primeiro acesso: defina sua senha de administrador para gerenciar os 3 disparos diários (Produtos, Plataformas Exclusivas e Aceleradores de Resultados) e importar sua lista de clientes.'
-                : 'Digite sua senha de administrador para gerenciar os 3 envios automáticos por dia e a lista de clientes.'}
+                ? 'Primeiro acesso: ainda não há senha cadastrada. Invente e digite qualquer senha nova sua (mínimo 6 caracteres) para proteger e abrir o painel.'
+                : 'Digite a senha de administrador que você criou anteriormente (ou configurada em ADMIN_PASSCODE) para abrir o painel.'}
             </p>
           </div>
         </div>
@@ -368,16 +368,16 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
               type="password"
               value={passcodeInput}
               onChange={(e) => setPasscodeInput(e.target.value)}
-              placeholder={isClaimMode ? 'Crie uma senha admin (mín. 6 caracteres)' : 'Senha de administrador'}
+              placeholder={isClaimMode ? 'Crie qualquer senha nova (mín. 6 caracteres)' : 'Sua senha de administrador'}
               className="w-full bg-[#0c0e13] border border-[#242836] focus:border-[#ff5500] rounded-xl pl-10 pr-4 py-2.5 text-xs text-white outline-none"
             />
           </div>
           <button
             type="submit"
-            disabled={authLoading || passcodeInput.trim().length < 4}
+            disabled={authLoading || passcodeInput.trim().length < (isClaimMode ? 6 : 1)}
             className="px-5 py-2.5 rounded-xl bg-[#ff5500] hover:bg-[#ff661a] disabled:opacity-50 text-white text-xs font-black uppercase tracking-wider cursor-pointer transition shrink-0"
           >
-            {authLoading ? 'Verificando...' : isClaimMode ? 'Criar Senha e Acessar' : 'Acessar Painel'}
+            {authLoading ? 'Verificando...' : isClaimMode ? 'Criar Senha e Entrar' : 'Acessar Painel'}
           </button>
         </form>
 
