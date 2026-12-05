@@ -701,6 +701,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
       {activeSubTab === 'broadcast' && overview && adminToken && (
         <BroadcastComposer
           adminToken={adminToken}
+          clients={overview.subscribers.filter((s) => s.subscribed)}
           campaigns={overview.campaigns}
           notices={overview.notices || []}
           activeSubscribersCount={activeSubscribersCount}

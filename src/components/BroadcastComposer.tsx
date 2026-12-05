@@ -14,6 +14,8 @@ import {
   Layers,
   Rocket,
   Eye,
+  Search,
+  MousePointerClick,
 } from 'lucide-react';
 import type { CampaignOfferItem, DailyCampaignConfig, DailySlotId } from '../data/dailyNotifications';
 
@@ -43,7 +45,15 @@ interface BroadcastResult {
   queue?: SendQueueStatus | null;
 }
 
+export interface PickableClient {
+  email: string;
+  name: string;
+  source: string;
+}
+
 interface BroadcastComposerProps {
+  /** Clientes ativos para escolher um a um */
+  clients?: PickableClient[];
   adminToken: string;
   campaigns: DailyCampaignConfig[];
   notices: BroadcastNoticeAdmin[];
@@ -65,6 +75,7 @@ const EMPTY_CUSTOM = { title: '', subtitle: '', price: '', url: '', ctaLabel: 'C
 
 export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
   adminToken,
+  clients = [],
   campaigns,
   notices,
   activeSubscribersCount,
@@ -85,7 +96,39 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
   const [aiInstructions, setAiInstructions] = useState('');
   const [aiLoading, setAiLoading] = useState(false);
 
-  const [audience, setAudience] = useState<'all' | 'list'>('all');
+  const [audience, setAudience] = useState<'all' | 'pick' | 'list'>('all');
+  const [picked, setPicked] = useState<Set<string>>(() => new Set());
+  const [pickSearch, setPickSearch] = useState('');
+  const [pickSource, setPickSource] = useState<'all' | 'picked' | 'login' | 'import' | 'manual'>('all');
+  const filteredClients = useMemo(() => {
+    const q = pickSearch.trim().toLowerCase();
+    return clients.filter(
+      (c) =>
+        (pickSource === 'all' || (pickSource === 'picked' ? picked.has(c.email) : c.source === pickSource)) &&
+        (!q || c.email.toLowerCase().includes(q) || c.name.toLowerCase().includes(q))
+    );
+  }, [clients, pickSearch, pickSource, picked]);
+  const togglePick = (email: string) =>
+    setPicked((prev) => {
+      const next = new Set(prev);
+      if (next.has(email)) next.delete(email);
+      else next.add(email);
+      return next;
+    });
+  const setManyPicked = (emails: string[], on: boolean) =>
+    setPicked((prev) => {
+      const next = new Set(prev);
+      for (const e of emails) {
+        if (on) next.add(e);
+        else next.delete(e);
+      }
+      return next;
+    });
+  const pickedRecipientsText = () =>
+    clients
+      .filter((c) => picked.has(c.email))
+      .map((c) => `${c.name.replace(/[<>\n,;]/g, ' ')} <${c.email}>`)
+      .join('\n');
   const [recipientsText, setRecipientsText] = useState('');
   const [listCheck, setListCheck] = useState<{ validCount: number; blockedCount: number } | null>(null);
   const [saveToList, setSaveToList] = useState(true);
@@ -200,6 +243,7 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
       return 'Preencha assunto, título e texto (ou use "Escrever com IA").';
     if (!sendEmail && !showInApp) return 'Escolha pelo menos um canal de envio.';
     if (sendEmail && audience === 'list' && !recipientsText.trim()) return 'Cole ou envie a lista de clientes.';
+    if (sendEmail && audience === 'pick' && picked.size === 0) return 'Selecione pelo menos 1 cliente.';
     return null;
   };
 
@@ -235,8 +279,8 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
               introText,
               categoryTag,
               items: selectedItems,
-              audience,
-              recipientsText,
+              audience: audience === 'pick' ? 'list' : audience,
+              recipientsText: audience === 'pick' ? pickedRecipientsText() : recipientsText,
               sendEmail,
               showInApp,
               saveToList: audience === 'list' && saveToList,
@@ -291,6 +335,8 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
   const recipientsLabel =
     audience === 'all'
       ? `${activeSubscribersCount} cliente(s) ativo(s) da sua lista`
+      : audience === 'pick'
+      ? `${picked.size} cliente(s) selecionado(s)`
       : listCheck
       ? `${listCheck.validCount - listCheck.blockedCount} e-mail(s) da lista colada`
       : 'a lista colada';
@@ -429,12 +475,19 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
       {/* 3. Destinatários e canais */}
       <section className="p-4 rounded-2xl bg-[#11141c] border border-[#222736] space-y-3">
         <h4 className="text-xs font-black uppercase text-white">3. Para quem e por onde</h4>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <label className={`p-3 rounded-xl border cursor-pointer flex items-start gap-2.5 ${audience === 'all' ? 'bg-[#ff5500]/10 border-[#ff5500]/60' : 'bg-[#0d0f14] border-[#262b3b]'}`}>
             <input type="radio" checked={audience === 'all'} onChange={() => setAudience('all')} className="mt-0.5 accent-[#ff5500]" />
             <div>
               <div className="text-xs font-black text-white flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> Todos os clientes ativos</div>
               <div className="text-[11px] text-neutral-400">{activeSubscribersCount} cliente(s) na sua lista (aba Clientes)</div>
+            </div>
+          </label>
+          <label className={`p-3 rounded-xl border cursor-pointer flex items-start gap-2.5 ${audience === 'pick' ? 'bg-[#ff5500]/10 border-[#ff5500]/60' : 'bg-[#0d0f14] border-[#262b3b]'}`}>
+            <input type="radio" checked={audience === 'pick'} onChange={() => setAudience('pick')} className="mt-0.5 accent-[#ff5500]" />
+            <div>
+              <div className="text-xs font-black text-white flex items-center gap-1.5"><MousePointerClick className="w-3.5 h-3.5" /> Escolher clientes</div>
+              <div className="text-[11px] text-neutral-400">Marque um a um quem vai receber</div>
             </div>
           </label>
           <label className={`p-3 rounded-xl border cursor-pointer flex items-start gap-2.5 ${audience === 'list' ? 'bg-[#ff5500]/10 border-[#ff5500]/60' : 'bg-[#0d0f14] border-[#262b3b]'}`}>
@@ -445,6 +498,48 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
             </div>
           </label>
         </div>
+
+        {audience === 'pick' && (
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative flex-1 min-w-[180px]">
+                <Search className="w-3.5 h-3.5 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input className={`${inputCls} pl-8`} placeholder="Buscar por nome ou e-mail" value={pickSearch} onChange={(e) => setPickSearch(e.target.value)} />
+              </div>
+              <select className={`${inputCls.replace('w-full ', '')} w-auto`} value={pickSource} onChange={(e) => setPickSource(e.target.value as typeof pickSource)}>
+                <option value="all">Todas as origens</option>
+                <option value="picked">Só os selecionados</option>
+                <option value="import">Importados</option>
+                <option value="login">Fizeram login</option>
+                <option value="manual">Adicionados à mão</option>
+              </select>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" onClick={() => setManyPicked(filteredClients.map((c) => c.email), true)} className="px-3 py-1.5 rounded-xl bg-[#181b25] border border-[#262b3b] text-[11px] font-bold text-neutral-200 cursor-pointer">
+                Marcar {filteredClients.length === clients.length ? 'todos' : 'os filtrados'} ({filteredClients.length})
+              </button>
+              <button type="button" onClick={() => setManyPicked(filteredClients.map((c) => c.email), false)} className="px-3 py-1.5 rounded-xl bg-[#181b25] border border-[#262b3b] text-[11px] font-bold text-neutral-200 cursor-pointer">
+                Desmarcar {filteredClients.length === clients.length ? 'todos' : 'os filtrados'}
+              </button>
+              <span className="text-[11px] font-black text-[#ff7733]">{picked.size} selecionado(s)</span>
+            </div>
+            <div className="max-h-[320px] overflow-y-auto rounded-xl border border-[#262b3b] divide-y divide-[#1c2030]">
+              {filteredClients.length === 0 && <div className="p-3 text-[11px] text-neutral-500">Nenhum cliente encontrado.</div>}
+              {filteredClients.slice(0, 500).map((c) => (
+                <label key={c.email} className={`flex items-center gap-2.5 px-3 py-2 cursor-pointer ${picked.has(c.email) ? 'bg-[#ff5500]/10' : 'bg-[#0d0f14] hover:bg-[#141824]'}`}>
+                  <input type="checkbox" checked={picked.has(c.email)} onChange={() => togglePick(c.email)} className="accent-[#ff5500]" />
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-white truncate">{c.name}</div>
+                    <div className="text-[11px] text-neutral-400 truncate">{c.email}</div>
+                  </div>
+                </label>
+              ))}
+              {filteredClients.length > 500 && (
+                <div className="p-2 text-[11px] text-neutral-500">Mostrando 500 de {filteredClients.length}. Use a busca para achar os outros (ou "Marcar os filtrados").</div>
+              )}
+            </div>
+          </div>
+        )}
 
         {audience === 'list' && (
           <div className="space-y-2">
