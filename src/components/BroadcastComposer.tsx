@@ -269,6 +269,7 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
               items: selectedItems,
               audience: 'list',
               recipientsText: testEmail.trim(),
+              isTest: true,
               sendEmail: true,
               showInApp: false,
               saveToList: false,
