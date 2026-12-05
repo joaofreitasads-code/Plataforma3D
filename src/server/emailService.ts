@@ -1,6 +1,4 @@
 import crypto from 'crypto';
-import fs from 'fs';
-import path from 'path';
 import type { Express, Request, Response, NextFunction } from 'express';
 import express from 'express';
 import nodemailer from 'nodemailer';
@@ -12,6 +10,7 @@ import {
   type DailyCampaignConfig,
   type DailySlotId,
 } from '../data/dailyNotifications.ts';
+import { readJson, writeJson, getStorageLabel, isPersistentStorageConfigured } from './storage.ts';
 
 export interface SubscriberRecord {
   email: string;
@@ -43,15 +42,47 @@ interface AdminCredentialHash {
   claimedAt: string;
 }
 
+/** Aviso enviado por um disparo personalizado: aparece no sino de notificações da plataforma. */
+export interface BroadcastNotice {
+  id: string;
+  createdAt: string;
+  categoryTag: string;
+  subject: string;
+  headline: string;
+  introText: string;
+  items: CampaignOfferItem[];
+}
+
+/** Conteúdo de um disparo (um dos 3 turnos diários ou um disparo personalizado). */
+type CampaignContent = Pick<
+  DailyCampaignConfig,
+  'slotLabel' | 'categoryTag' | 'subject' | 'headline' | 'introText' | 'items'
+> & { id: DailySlotId | 'custom' };
+
 interface EmailAutomationStore {
   automationEnabled: boolean;
   subscribers: SubscriberRecord[];
   campaigns: DailyCampaignConfig[];
   logs: EmailDispatchLog[];
   adminCredentialHash: AdminCredentialHash | null;
+  notices: BroadcastNotice[];
+  /** Segredo gerado automaticamente quando SESSION_SECRET não está definido no ambiente. */
+  sessionSecret?: string;
 }
 
-const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+const STORE_KEY = 'email-automation';
+const MAX_NOTICES = 30;
+const MAX_BULK_LINES = 5000;
+
+// Em serverless cada execução pode ser uma instância nova: o segredo precisa ser estável.
+// Usa SESSION_SECRET do ambiente; senão, um segredo gerado uma vez e salvo no armazenamento.
+let runtimeSessionSecret = (process.env.SESSION_SECRET || '').trim();
+function getSessionSecret(): string {
+  if (!runtimeSessionSecret) {
+    runtimeSessionSecret = crypto.randomBytes(32).toString('hex');
+  }
+  return runtimeSessionSecret;
+}
 const EMAIL_REGEX = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
 const TIME_REGEX = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
@@ -175,7 +206,7 @@ function getConfiguredProvider(): {
 
 function signUnsubscribeToken(email: string): string {
   const normalized = email.trim().toLowerCase();
-  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(`unsub:${normalized}`).digest('base64url');
+  const sig = crypto.createHmac('sha256', getSessionSecret()).update(`unsub:${normalized}`).digest('base64url');
   const payload = Buffer.from(normalized, 'utf8').toString('base64url');
   return `${payload}.${sig}`;
 }
@@ -191,7 +222,7 @@ function verifyUnsubscribeToken(token: string): string | null {
     return null;
   }
   if (!EMAIL_REGEX.test(email)) return null;
-  const expected = crypto.createHmac('sha256', SESSION_SECRET).update(`unsub:${email}`).digest('base64url');
+  const expected = crypto.createHmac('sha256', getSessionSecret()).update(`unsub:${email}`).digest('base64url');
   const sigBuf = Buffer.from(sig);
   const expBuf = Buffer.from(expected);
   if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
@@ -212,17 +243,17 @@ function issueAdminToken(adminEmail: string): string {
     jti: crypto.randomBytes(12).toString('hex'),
   };
   const payload = Buffer.from(JSON.stringify(payloadObj), 'utf8').toString('base64url');
-  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(`admin:${payload}`).digest('base64url');
+  const sig = crypto.createHmac('sha256', getSessionSecret()).update(`admin:${payload}`).digest('base64url');
   return `${payload}.${sig}`;
 }
 
-function verifyAdminToken(authHeader: string | undefined): boolean {
+export function verifyAdminToken(authHeader: string | undefined): boolean {
   if (!authHeader || !authHeader.startsWith('Bearer ')) return false;
   const token = authHeader.slice('Bearer '.length).trim();
   const parts = token.split('.');
   if (parts.length !== 2) return false;
   const [payload, sig] = parts;
-  const expected = crypto.createHmac('sha256', SESSION_SECRET).update(`admin:${payload}`).digest('base64url');
+  const expected = crypto.createHmac('sha256', getSessionSecret()).update(`admin:${payload}`).digest('base64url');
   const sigBuf = Buffer.from(sig);
   const expBuf = Buffer.from(expected);
   if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
@@ -272,7 +303,7 @@ function cloneDefaultCampaigns(): DailyCampaignConfig[] {
 }
 
 function buildCampaignEmailHtml(
-  campaign: DailyCampaignConfig,
+  campaign: CampaignContent,
   recipientName: string,
   recipientEmail: string,
   baseAppUrl: string
@@ -387,52 +418,54 @@ function buildCampaignEmailHtml(
 </html>`;
 }
 
-export function registerEmailAutomation(app: Express, rootDir: string) {
-  const dataDir = path.resolve(rootDir, 'data');
-  const storePath = path.resolve(dataDir, 'email-automation.json');
-  if (!storePath.startsWith(dataDir + path.sep)) {
-    throw new Error('Invalid store path configuration');
-  }
+function normalizeStore(raw: Partial<EmailAutomationStore> | null): EmailAutomationStore {
+  return {
+    automationEnabled: typeof raw?.automationEnabled === 'boolean' ? raw.automationEnabled : true,
+    subscribers: Array.isArray(raw?.subscribers) ? raw!.subscribers : [],
+    campaigns:
+      Array.isArray(raw?.campaigns) && raw!.campaigns.length === 3 ? raw!.campaigns : cloneDefaultCampaigns(),
+    logs: Array.isArray(raw?.logs) ? raw!.logs.slice(0, 50) : [],
+    adminCredentialHash: raw?.adminCredentialHash || null,
+    notices: Array.isArray(raw?.notices) ? raw!.notices.slice(0, MAX_NOTICES) : [],
+    sessionSecret: typeof raw?.sessionSecret === 'string' ? raw.sessionSecret : undefined,
+  };
+}
 
-  const loadStore = (): EmailAutomationStore => {
+export interface EmailAutomationOptions {
+  /** Liga o agendador interno de 60s (servidor Node contínuo). Na Vercel quem dispara é o Cron. */
+  enableIntervalScheduler?: boolean;
+}
+
+export function registerEmailAutomation(app: Express, options: EmailAutomationOptions = {}) {
+  let store: EmailAutomationStore = normalizeStore(null);
+
+  const refreshStore = async () => {
     try {
-      if (fs.existsSync(storePath)) {
-        const raw = JSON.parse(fs.readFileSync(storePath, 'utf8')) as Partial<EmailAutomationStore>;
-        return {
-          automationEnabled: typeof raw.automationEnabled === 'boolean' ? raw.automationEnabled : true,
-          subscribers: Array.isArray(raw.subscribers) ? raw.subscribers : [],
-          campaigns:
-            Array.isArray(raw.campaigns) && raw.campaigns.length === 3
-              ? raw.campaigns
-              : cloneDefaultCampaigns(),
-          logs: Array.isArray(raw.logs) ? raw.logs.slice(0, 50) : [],
-          adminCredentialHash: raw.adminCredentialHash || null,
-        };
-      }
-    } catch {
-      // fall back to fresh default store
+      store = normalizeStore(await readJson<Partial<EmailAutomationStore>>(STORE_KEY));
+    } catch (err) {
+      console.error('Failed to load email automation store:', err);
     }
-    return {
-      automationEnabled: true,
-      subscribers: [],
-      campaigns: cloneDefaultCampaigns(),
-      logs: [],
-      adminCredentialHash: null,
-    };
+    if (!(process.env.SESSION_SECRET || '').trim()) {
+      if (!store.sessionSecret) {
+        store.sessionSecret = crypto.randomBytes(32).toString('hex');
+        await saveStore();
+      }
+      runtimeSessionSecret = store.sessionSecret;
+    }
   };
 
-  let store: EmailAutomationStore = loadStore();
-
-  const saveStore = () => {
+  const saveStore = async () => {
     try {
-      fs.mkdirSync(dataDir, { recursive: true });
-      const tmpPath = `${storePath}.tmp`;
-      fs.writeFileSync(tmpPath, JSON.stringify(store, null, 2), 'utf8');
-      fs.renameSync(tmpPath, storePath);
+      await writeJson(STORE_KEY, store);
     } catch (err) {
       console.error('Failed to persist email automation store:', err);
     }
   };
+
+  // Recarrega os dados antes de cada rota (cada execução serverless pode ser uma instância nova)
+  app.use(['/api/subscribers', '/api/unsubscribe', '/api/admin', '/api/notices', '/api/cron'], (_req, _res, next) => {
+    refreshStore().then(() => next(), next);
+  });
 
   const resolveAppBaseUrl = (req?: Request): string => {
     const envUrl = (process.env.APP_URL || '').trim();
@@ -511,8 +544,27 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
     });
   };
 
+  const sendViaResendBatch = async (
+    from: string,
+    messages: Array<{ to: string; subject: string; html: string }>
+  ): Promise<void> => {
+    const apiKey = (process.env.RESEND_API_KEY || '').trim();
+    const res = await fetch('https://api.resend.com/emails/batch', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(messages.map((m) => ({ from, to: [m.to], subject: m.subject, html: m.html }))),
+    });
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => '');
+      throw new Error(`Resend HTTP ${res.status}: ${errBody.slice(0, 160)}`);
+    }
+  };
+
   const dispatchCampaign = async (
-    campaign: DailyCampaignConfig,
+    campaign: CampaignContent,
     recipients: Array<{ email: string; name: string }>,
     mode: 'auto' | 'manual' | 'test',
     baseAppUrl: string
@@ -537,7 +589,7 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
         note: 'Nenhum cliente inscrito com e-mail ativo ainda.',
       };
       store.logs = [log, ...store.logs].slice(0, 50);
-      saveStore();
+      await saveStore();
       return log;
     }
 
@@ -554,10 +606,10 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
         provider: 'none',
         mode,
         status: 'not_configured',
-        note: 'Configure RESEND_API_KEY ou SMTP_USER + SMTP_PASS nos Secrets para enviar e-mails reais.',
+        note: 'Configure RESEND_API_KEY ou SMTP_USER + SMTP_PASS nas variáveis de ambiente da Vercel para enviar e-mails reais.',
       };
       store.logs = [log, ...store.logs].slice(0, 50);
-      saveStore();
+      await saveStore();
       return log;
     }
 
@@ -565,24 +617,47 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
     let failedCount = 0;
     let lastError = '';
 
-    for (const recipient of recipients) {
-      try {
-        const html = buildCampaignEmailHtml(campaign, recipient.name, recipient.email, baseAppUrl);
-        if (cfg.provider === 'resend') {
-          await sendViaResend(cfg.from, recipient.email, campaign.subject, html);
-        } else {
-          await sendViaSmtp(cfg.from, recipient.email, campaign.subject, html);
+    const markNotified = (email: string) => {
+      if (mode === 'test') return;
+      const existing = store.subscribers.find((s) => s.email === email);
+      if (existing) existing.lastNotifiedAt = timestamp;
+    };
+
+    if (cfg.provider === 'resend' && recipients.length > 1) {
+      // Resend aceita até 100 e-mails por chamada: bem mais rápido dentro do limite de tempo da Vercel
+      for (let i = 0; i < recipients.length; i += 100) {
+        const chunk = recipients.slice(i, i + 100);
+        try {
+          await sendViaResendBatch(
+            cfg.from,
+            chunk.map((r) => ({
+              to: r.email,
+              subject: campaign.subject,
+              html: buildCampaignEmailHtml(campaign, r.name, r.email, baseAppUrl),
+            }))
+          );
+          sentCount += chunk.length;
+          chunk.forEach((r) => markNotified(r.email));
+        } catch (err) {
+          failedCount += chunk.length;
+          lastError = err instanceof Error ? err.message : 'Erro desconhecido';
         }
-        sentCount += 1;
-        if (mode !== 'test') {
-          const existing = store.subscribers.find((s) => s.email === recipient.email);
-          if (existing) {
-            existing.lastNotifiedAt = timestamp;
+      }
+    } else {
+      for (const recipient of recipients) {
+        try {
+          const html = buildCampaignEmailHtml(campaign, recipient.name, recipient.email, baseAppUrl);
+          if (cfg.provider === 'resend') {
+            await sendViaResend(cfg.from, recipient.email, campaign.subject, html);
+          } else {
+            await sendViaSmtp(cfg.from, recipient.email, campaign.subject, html);
           }
+          sentCount += 1;
+          markNotified(recipient.email);
+        } catch (err) {
+          failedCount += 1;
+          lastError = err instanceof Error ? err.message : 'Erro desconhecido';
         }
-      } catch (err) {
-        failedCount += 1;
-        lastError = err instanceof Error ? err.message : 'Erro desconhecido';
       }
     }
 
@@ -602,7 +677,7 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
     };
 
     store.logs = [log, ...store.logs].slice(0, 50);
-    saveStore();
+    await saveStore();
     return log;
   };
 
@@ -619,7 +694,7 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
   };
 
   // Public member registration (auto-called on login without exposing subscriber list)
-  app.post('/api/subscribers/register', jsonParser, (req, res) => {
+  app.post('/api/subscribers/register', jsonParser, async (req, res) => {
     const ip = getClientIp(req);
     if (!checkRateLimit(`sub:${ip}`, 40, 10 * 60 * 1000)) {
       res.status(429).json({ error: 'Muitas solicitações. Tente em alguns minutos.' });
@@ -649,12 +724,12 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
         createdAt: new Date().toISOString(),
       });
     }
-    saveStore();
+    await saveStore();
     res.json({ ok: true, subscribed: existing ? existing.subscribed : true });
   });
 
   // Public one-click unsubscribe from email footer
-  app.get('/api/unsubscribe', (req, res) => {
+  app.get('/api/unsubscribe', async (req, res) => {
     const token = typeof req.query.token === 'string' ? req.query.token : '';
     const email = verifyUnsubscribeToken(token);
     if (!email) {
@@ -670,7 +745,7 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
     const record = store.subscribers.find((s) => s.email === email);
     if (record) {
       record.subscribed = false;
-      saveStore();
+      await saveStore();
     }
 
     res
@@ -684,7 +759,7 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
   });
 
   // Admin Auth Status
-  app.get('/api/admin/auth/status', (req, res) => {
+  app.get('/api/admin/auth/status', async (req, res) => {
     const envPasscode = (process.env.ADMIN_PASSCODE || '').trim();
     const envLocked = Boolean(envPasscode);
     const hasClaimedPasscode = Boolean(store.adminCredentialHash);
@@ -694,7 +769,7 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
   });
 
   // First-run atomic Admin Passcode Claim (only available for owner email when ADMIN_PASSCODE env is unset and nothing claimed yet)
-  app.post('/api/admin/auth/claim', jsonParser, (req, res) => {
+  app.post('/api/admin/auth/claim', jsonParser, async (req, res) => {
     const ip = getClientIp(req);
     if (!checkRateLimit(`claim:${ip}`, 5, LOGIN_RATE_WINDOW_MS)) {
       res.status(429).json({ error: 'Muitas tentativas. Aguarde alguns minutos.' });
@@ -724,13 +799,13 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
     }
 
     store.adminCredentialHash = hashPasscode(passcode);
-    saveStore();
+    await saveStore();
 
     res.json({ ok: true, token: issueAdminToken(allowedEmail) });
   });
 
   // Admin Login
-  app.post('/api/admin/auth/login', jsonParser, (req, res) => {
+  app.post('/api/admin/auth/login', jsonParser, async (req, res) => {
     const ip = getClientIp(req);
     if (!checkRateLimit(`login:${ip}`, LOGIN_RATE_MAX_ATTEMPTS, LOGIN_RATE_WINDOW_MS)) {
       res.status(429).json({ error: 'Muitas tentativas incorretas. Aguarde 10 minutos.' });
@@ -768,7 +843,7 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
   });
 
   // Admin Overview (subscribers, 3 daily campaigns, provider state, logs)
-  app.get('/api/admin/overview', requireAdmin, (_req, res) => {
+  app.get('/api/admin/overview', requireAdmin, async (_req, res) => {
     const cfg = getConfiguredProvider();
     const clock = getSaoPauloClock();
     res.json({
@@ -778,22 +853,24 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
       subscribers: store.subscribers,
       campaigns: store.campaigns,
       logs: store.logs,
+      notices: store.notices,
+      storage: { label: getStorageLabel(), persistent: isPersistentStorageConfigured() },
     });
   });
 
   // Toggle global daily automation
-  app.put('/api/admin/automation', jsonParser, requireAdmin, (req, res) => {
+  app.put('/api/admin/automation', jsonParser, requireAdmin, async (req, res) => {
     if (typeof req.body?.automationEnabled !== 'boolean') {
       res.status(400).json({ error: 'Parâmetro inválido.' });
       return;
     }
     store.automationEnabled = req.body.automationEnabled;
-    saveStore();
+    await saveStore();
     res.json({ ok: true, automationEnabled: store.automationEnabled });
   });
 
   // Update the 3 daily campaigns (time, enabled, subject, headline, introText, items)
-  app.put('/api/admin/campaigns/:slotId', jsonParser, requireAdmin, (req, res) => {
+  app.put('/api/admin/campaigns/:slotId', jsonParser, requireAdmin, async (req, res) => {
     const slotId = req.params.slotId as DailySlotId;
     const campaign = store.campaigns.find((c) => c.id === slotId);
     if (!campaign) {
@@ -846,17 +923,17 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
       }
     }
 
-    saveStore();
+    await saveStore();
     res.json({ ok: true, campaign });
   });
 
   // Add or batch-import client emails
-  app.post('/api/admin/subscribers', jsonParser, requireAdmin, (req, res) => {
+  app.post('/api/admin/subscribers', jsonParser, requireAdmin, async (req, res) => {
     const entries: Array<{ email: string; name?: string }> = [];
 
     if (typeof req.body?.bulkText === 'string') {
       const lines = req.body.bulkText.split(/[\r\n,;]+/);
-      for (const line of lines.slice(0, 1000)) {
+      for (const line of lines.slice(0, MAX_BULK_LINES)) {
         const trimmed = line.trim();
         if (!trimmed) continue;
         // Support "email" or "Nome <email>" or "Nome | email"
@@ -907,7 +984,7 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
       }
     }
 
-    saveStore();
+    await saveStore();
     res.json({
       ok: true,
       addedCount,
@@ -918,7 +995,7 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
   });
 
   // Toggle or remove subscriber
-  app.patch('/api/admin/subscribers', jsonParser, requireAdmin, (req, res) => {
+  app.patch('/api/admin/subscribers', jsonParser, requireAdmin, async (req, res) => {
     const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
     const record = store.subscribers.find((s) => s.email === email);
     if (!record) {
@@ -928,11 +1005,11 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
     if (typeof req.body?.subscribed === 'boolean') {
       record.subscribed = req.body.subscribed;
     }
-    saveStore();
+    await saveStore();
     res.json({ ok: true, subscriber: record });
   });
 
-  app.delete('/api/admin/subscribers/:email', requireAdmin, (req, res) => {
+  app.delete('/api/admin/subscribers/:email', requireAdmin, async (req, res) => {
     const email = decodeURIComponent(req.params.email || '').trim().toLowerCase();
     const before = store.subscribers.length;
     store.subscribers = store.subscribers.filter((s) => s.email !== email);
@@ -940,7 +1017,7 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
       res.status(404).json({ error: 'Cliente não encontrado.' });
       return;
     }
-    saveStore();
+    await saveStore();
     res.json({ ok: true });
   });
 
@@ -977,22 +1054,202 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
     const log = await dispatchCampaign(campaign, activeRecipients, 'manual', resolveAppBaseUrl(req));
     if (log.status === 'sent' || log.status === 'partial') {
       campaign.lastSentDate = getSaoPauloClock().dateStr;
-      saveStore();
+      await saveStore();
     }
     res.json({ ok: log.status === 'sent' || log.status === 'partial', log, campaign });
   });
 
-  // Automatic 3x/day scheduler (runs every 60s, checks America/Sao_Paulo clock)
+  // ---------------------------------------------------------------------------
+  // Disparo personalizado: escolhe produtos/plataformas/aceleradores e a lista de clientes
+  // ---------------------------------------------------------------------------
+  const parseRecipientsText = (text: string): Array<{ email: string; name: string }> => {
+    const out: Array<{ email: string; name: string }> = [];
+    const seen = new Set<string>();
+    for (const line of text.split(/\r?\n/).slice(0, MAX_BULK_LINES)) {
+      // Uma linha pode ter vários e-mails (separados por vírgula/;) ou "Nome, email" vindo de CSV
+      const emails = line.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi) || [];
+      for (const rawEmail of emails) {
+        const email = rawEmail.toLowerCase();
+        if (seen.has(email) || !EMAIL_REGEX.test(email) || email.length > 160) continue;
+        seen.add(email);
+        let name = '';
+        if (emails.length === 1) {
+          const angle = /^\s*"?([^"<,;|]+?)"?\s*<[^>]+>/.exec(line);
+          name = angle
+            ? angle[1]
+            : line
+                .replace(rawEmail, ' ')
+                .split(/[,;|\t]/)
+                .map((p) => p.replace(/["']/g, '').trim())
+                .find((p) => p && !/^\+?[\d\s().-]{6,}$/.test(p) && !/^(nome|name|email|e-mail)$/i.test(p)) || '';
+        }
+        out.push({ email, name: name.trim().slice(0, 80) || 'Cliente Central 3D' });
+      }
+    }
+    return out;
+  };
+
+  const sanitizeOfferItems = (rawItems: unknown): CampaignOfferItem[] | null => {
+    if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > 12) return null;
+    const items: CampaignOfferItem[] = [];
+    for (const rawItem of rawItems as Array<Record<string, unknown>>) {
+      if (!rawItem || typeof rawItem.title !== 'string' || typeof rawItem.url !== 'string') continue;
+      const cleanUrl = sanitizeHttpUrl(rawItem.url, '');
+      if (!cleanUrl) return null;
+      items.push({
+        id: typeof rawItem.id === 'string' ? rawItem.id.slice(0, 60) : `item-${items.length}`,
+        title: rawItem.title.trim().slice(0, 140),
+        subtitle: typeof rawItem.subtitle === 'string' ? rawItem.subtitle.trim().slice(0, 260) : '',
+        price: typeof rawItem.price === 'string' && rawItem.price.trim() ? rawItem.price.trim().slice(0, 30) : undefined,
+        badge: typeof rawItem.badge === 'string' && rawItem.badge.trim() ? rawItem.badge.trim().slice(0, 30) : undefined,
+        url: cleanUrl,
+        ctaLabel:
+          typeof rawItem.ctaLabel === 'string' && rawItem.ctaLabel.trim()
+            ? rawItem.ctaLabel.trim().slice(0, 40)
+            : 'Acessar Agora',
+      });
+    }
+    return items.length > 0 ? items : null;
+  };
+
+  // Pré-visualiza quantos destinatários válidos existem num texto colado/CSV
+  app.post('/api/admin/broadcast/parse', jsonParser, requireAdmin, async (req, res) => {
+    const text = typeof req.body?.recipientsText === 'string' ? req.body.recipientsText : '';
+    const parsed = parseRecipientsText(text);
+    const unsubscribed = new Set(store.subscribers.filter((s) => !s.subscribed).map((s) => s.email));
+    res.json({
+      ok: true,
+      validCount: parsed.length,
+      blockedCount: parsed.filter((r) => unsubscribed.has(r.email)).length,
+      sample: parsed.slice(0, 5),
+    });
+  });
+
+  app.post('/api/admin/broadcast', jsonParser, requireAdmin, async (req, res) => {
+    const body = req.body || {};
+    const subject = typeof body.subject === 'string' ? body.subject.trim().slice(0, 180) : '';
+    const headline = typeof body.headline === 'string' ? body.headline.trim().slice(0, 180) : '';
+    const introText = typeof body.introText === 'string' ? body.introText.trim().slice(0, 800) : '';
+    const categoryTag =
+      typeof body.categoryTag === 'string' && body.categoryTag.trim()
+        ? body.categoryTag.trim().slice(0, 60)
+        : 'NOVIDADES CENTRAL 3D';
+    const items = sanitizeOfferItems(body.items);
+    const audience: 'all' | 'list' = body.audience === 'list' ? 'list' : 'all';
+    const sendEmail = body.sendEmail !== false;
+    const showInApp = body.showInApp !== false;
+    const saveToList = body.saveToList === true;
+
+    if (!subject || !headline || !introText) {
+      res.status(400).json({ error: 'Preencha assunto, título e texto da mensagem.' });
+      return;
+    }
+    if (!items) {
+      res.status(400).json({ error: 'Escolha de 1 a 12 itens (produtos, plataformas ou aceleradores) com link válido.' });
+      return;
+    }
+    if (!sendEmail && !showInApp) {
+      res.status(400).json({ error: 'Escolha pelo menos um canal: e-mail ou notificação na plataforma.' });
+      return;
+    }
+
+    const content: CampaignContent = {
+      id: 'custom',
+      slotLabel: 'Disparo Personalizado',
+      categoryTag,
+      subject,
+      headline,
+      introText,
+      items,
+    };
+
+    let notice: BroadcastNotice | null = null;
+    if (showInApp) {
+      notice = {
+        id: `notice-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
+        createdAt: new Date().toISOString(),
+        categoryTag,
+        subject,
+        headline,
+        introText,
+        items,
+      };
+      store.notices = [notice, ...store.notices].slice(0, MAX_NOTICES);
+      await saveStore();
+    }
+
+    let log: EmailDispatchLog | null = null;
+    if (sendEmail) {
+      const unsubscribed = new Set(store.subscribers.filter((s) => !s.subscribed).map((s) => s.email));
+      let recipients: Array<{ email: string; name: string }>;
+      if (audience === 'list') {
+        const parsed = parseRecipientsText(typeof body.recipientsText === 'string' ? body.recipientsText : '');
+        // Quem cancelou a inscrição nunca recebe de novo, mesmo estando na lista colada
+        recipients = parsed.filter((r) => !unsubscribed.has(r.email));
+        if (saveToList) {
+          for (const r of recipients) {
+            const existing = store.subscribers.find((s) => s.email === r.email);
+            if (existing) {
+              if (r.name !== 'Cliente Central 3D') existing.name = r.name;
+            } else {
+              store.subscribers.unshift({
+                email: r.email,
+                name: r.name,
+                source: 'import',
+                subscribed: true,
+                createdAt: new Date().toISOString(),
+              });
+            }
+          }
+          await saveStore();
+        }
+      } else {
+        recipients = store.subscribers.filter((s) => s.subscribed).map((s) => ({ email: s.email, name: s.name }));
+      }
+      log = await dispatchCampaign(content, recipients, 'manual', resolveAppBaseUrl(req));
+    }
+
+    res.json({
+      ok: !log || log.status === 'sent' || log.status === 'partial',
+      log,
+      notice,
+      subscribers: store.subscribers,
+      logs: store.logs,
+      notices: store.notices,
+    });
+  });
+
+  app.delete('/api/admin/notices/:id', requireAdmin, async (req, res) => {
+    const before = store.notices.length;
+    store.notices = store.notices.filter((n) => n.id !== req.params.id);
+    if (store.notices.length === before) {
+      res.status(404).json({ error: 'Aviso não encontrado.' });
+      return;
+    }
+    await saveStore();
+    res.json({ ok: true, notices: store.notices });
+  });
+
+  // Público: avisos exibidos no sino de notificações da área de membros
+  app.get('/api/notices', async (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ notices: store.notices.slice(0, 15) });
+  });
+
+  // ---------------------------------------------------------------------------
+  // Disparos automáticos (3x ao dia, horário de Brasília)
+  // ---------------------------------------------------------------------------
   let schedulerBusy = false;
-  const runScheduledCheck = async () => {
-    if (schedulerBusy || !store.automationEnabled) return;
+  const runScheduledCheck = async (maxLateMinutes: number): Promise<string[]> => {
+    const dispatched: string[] = [];
+    if (schedulerBusy || !store.automationEnabled) return dispatched;
     const cfg = getConfiguredProvider();
-    if (cfg.provider === 'none') return;
+    if (cfg.provider === 'none') return dispatched;
 
     const activeRecipients = store.subscribers
       .filter((s) => s.subscribed)
       .map((s) => ({ email: s.email, name: s.name }));
-    if (activeRecipients.length === 0) return;
+    if (activeRecipients.length === 0) return dispatched;
 
     schedulerBusy = true;
     try {
@@ -1002,29 +1259,42 @@ export function registerEmailAutomation(app: Express, rootDir: string) {
         if (campaign.lastSentDate === clock.dateStr) continue;
 
         const targetMinutes = parseMinutes(campaign.time);
-        // Dispatch inside a 180-minute window after scheduled time so late server boots don't replay past slots out of order
-        if (clock.minutes >= targetMinutes && clock.minutes <= targetMinutes + 180) {
+        if (clock.minutes >= targetMinutes && clock.minutes <= targetMinutes + maxLateMinutes) {
           campaign.lastSentDate = clock.dateStr;
-          saveStore();
+          await saveStore();
           await dispatchCampaign(campaign, activeRecipients, 'auto', resolveAppBaseUrl());
+          dispatched.push(campaign.id);
         }
       }
     } finally {
       schedulerBusy = false;
     }
+    return dispatched;
   };
 
-  const bootTimer = setTimeout(() => {
-    void runScheduledCheck();
-  }, 8_000);
-  if (typeof bootTimer.unref === 'function') {
-    bootTimer.unref();
-  }
+  // Chamado pelo Vercel Cron (ver vercel.json). A Vercel envia "Authorization: Bearer <CRON_SECRET>".
+  app.get('/api/cron/dispatch', async (req, res) => {
+    const cronSecret = (process.env.CRON_SECRET || '').trim();
+    const auth = String(req.headers.authorization || '');
+    if (!cronSecret || !timingSafeCompareStrings(auth, `Bearer ${cronSecret}`)) {
+      res.status(401).json({ error: 'Não autorizado.' });
+      return;
+    }
+    // O Cron pode atrasar: envia qualquer turno do dia que ainda não saiu
+    const dispatched = await runScheduledCheck(24 * 60);
+    res.json({ ok: true, dispatched });
+  });
 
-  const timer = setInterval(() => {
-    void runScheduledCheck();
-  }, 60_000);
-  if (typeof timer.unref === 'function') {
-    timer.unref();
+  if (options.enableIntervalScheduler) {
+    const tick = () => {
+      // Janela de 180 min após o horário para um servidor que reiniciou tarde não reenviar turnos antigos
+      refreshStore()
+        .then(() => runScheduledCheck(180))
+        .catch((err) => console.error('Scheduler error:', err));
+    };
+    const bootTimer = setTimeout(tick, 8_000);
+    if (typeof bootTimer.unref === 'function') bootTimer.unref();
+    const timer = setInterval(tick, 60_000);
+    if (typeof timer.unref === 'function') timer.unref();
   }
 }

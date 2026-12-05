@@ -2,12 +2,29 @@ import React from 'react';
 import { X, Rocket, ArrowRight, Layers, ShoppingBag } from 'lucide-react';
 import { VIP_DRIVE_MAIN_URL } from '../data/catalogMeta';
 import { DAILY_APP_NOTICES } from '../data/dailyNotifications';
+import type { BroadcastNotice } from '../hooks/useBroadcastNotices';
 
 interface NotificationsModalProps {
   isOpen: boolean;
   onClose: () => void;
   onOpenAccelerators?: () => void;
   onOpenPlatforms?: () => void;
+  /** Avisos enviados pelo dono no "Disparo Personalizado" */
+  broadcastNotices?: BroadcastNotice[];
+}
+
+function formatNoticeDate(iso: string): string {
+  try {
+    return new Intl.DateTimeFormat('pt-BR', {
+      day: '2-digit',
+      month: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'America/Sao_Paulo',
+    }).format(new Date(iso));
+  } catch {
+    return '';
+  }
 }
 
 export const NotificationsModal: React.FC<NotificationsModalProps> = ({
@@ -15,6 +32,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
   onClose,
   onOpenAccelerators,
   onOpenPlatforms,
+  broadcastNotices = [],
 }) => {
   if (!isOpen) return null;
 
@@ -75,6 +93,46 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
         </div>
 
         <div className="p-5 space-y-3.5 max-h-[70vh] overflow-y-auto">
+          {broadcastNotices.map((b) => (
+            <div
+              key={b.id}
+              className="p-3.5 rounded-2xl border border-[#ff6600] bg-gradient-to-br from-[#ff5500]/15 to-[#181a20] shadow-md shadow-[#ff6600]/15 text-left"
+            >
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <span className="text-[10px] font-mono font-black uppercase text-white bg-[#ff6600] px-2 py-0.5 rounded-full">
+                  {b.categoryTag}
+                </span>
+                <span className="text-[10px] font-mono text-neutral-400">{formatNoticeDate(b.createdAt)}</span>
+              </div>
+              <h4 className="text-xs font-black text-white mb-1 uppercase">{b.headline}</h4>
+              <p className="text-[11px] text-neutral-300 leading-relaxed font-medium whitespace-pre-line">{b.introText}</p>
+              <div className="mt-3 space-y-2">
+                {b.items.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-3 rounded-xl bg-[#13151a] border border-[#262933] hover:border-[#ff6600]/70 px-3 py-2 transition"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-black text-white truncate">{item.title}</div>
+                      {(item.badge || item.price) && (
+                        <div className="text-[10px] font-bold text-[#ff8a3d] uppercase">
+                          {[item.badge, item.price].filter(Boolean).join(' • ')}
+                        </div>
+                      )}
+                    </div>
+                    <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-black uppercase text-white bg-[#ff5500] rounded-lg px-2.5 py-1.5">
+                      {item.ctaLabel || 'Ver'}
+                      <ArrowRight className="w-3 h-3" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+
           {DAILY_APP_NOTICES.map((n) => {
             const Icon =
               n.slotId === 'afternoon'

@@ -22,6 +22,7 @@ import {
   type DailyCampaignConfig,
   type DailySlotId,
 } from '../data/dailyNotifications';
+import { BroadcastComposer, type BroadcastNoticeAdmin } from './BroadcastComposer';
 
 interface SubscriberItem {
   email: string;
@@ -58,6 +59,8 @@ interface AdminOverviewData {
   subscribers: SubscriberItem[];
   campaigns: DailyCampaignConfig[];
   logs: DispatchLogItem[];
+  notices?: BroadcastNoticeAdmin[];
+  storage?: { label: string; persistent: boolean };
 }
 
 interface AuthStatus {
@@ -84,7 +87,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
   const [loadingOverview, setLoadingOverview] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
-  const [activeSubTab, setActiveSubTab] = useState<'campaigns' | 'subscribers' | 'logs'>('campaigns');
+  const [activeSubTab, setActiveSubTab] = useState<'broadcast' | 'campaigns' | 'subscribers' | 'logs'>('broadcast');
   const [editingSlot, setEditingSlot] = useState<DailyCampaignConfig | null>(null);
   const [previewCampaign, setPreviewCampaign] = useState<DailyCampaignConfig | null>(null);
 
@@ -472,7 +475,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
             <span>Falta conectar seu provedor de envio (Gmail SMTP ou Resend)</span>
           </div>
           <p className="text-neutral-300 leading-relaxed">
-            Para que os e-mails reais cheguem na caixa de entrada dos clientes todos os dias às 09:00, 14:00 e 19:30, adicione em <strong className="text-white">Settings → Secrets</strong> no AI Studio:
+            Para que os e-mails reais cheguem na caixa de entrada dos clientes, adicione na Vercel em <strong className="text-white">Settings → Environment Variables</strong> e faça um novo deploy:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1 font-mono text-[11px]">
             <div className="p-2.5 rounded-xl bg-[#0d0f14] border border-[#252a38]">
@@ -497,8 +500,34 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
         </div>
       )}
 
+      {overview?.storage && !overview.storage.persistent && (
+        <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/35 text-xs text-rose-200 space-y-1.5">
+          <div className="flex items-center gap-2 font-black uppercase text-rose-300">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            <span>Banco de dados não conectado</span>
+          </div>
+          <p className="text-neutral-300 leading-relaxed">
+            Sem banco de dados, a lista de clientes, a senha e os avisos se perdem na Vercel. No painel da Vercel abra{' '}
+            <strong className="text-white">Storage → Create Database → Upstash (Redis)</strong>, conecte a este projeto e faça um novo deploy.
+          </p>
+        </div>
+      )}
+
       {/* Sub-navigation */}
       <div className="flex items-center gap-2 border-b border-[#202430] pb-3 flex-wrap">
+        <button
+          type="button"
+          onClick={() => setActiveSubTab('broadcast')}
+          className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition ${
+            activeSubTab === 'broadcast'
+              ? 'bg-[#ff5500] text-white'
+              : 'bg-[#181b25] text-neutral-300 hover:text-white'
+          }`}
+        >
+          <Send className="w-3.5 h-3.5" />
+          <span>Disparo Personalizado</span>
+        </button>
+
         <button
           type="button"
           onClick={() => setActiveSubTab('campaigns')}
@@ -538,6 +567,20 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
           <span>Histórico ({overview?.logs.length || 0})</span>
         </button>
       </div>
+
+      {/* TAB 0: DISPARO PERSONALIZADO (lista de clientes + produtos, plataformas e aceleradores) */}
+      {activeSubTab === 'broadcast' && overview && adminToken && (
+        <BroadcastComposer
+          adminToken={adminToken}
+          campaigns={overview.campaigns}
+          notices={overview.notices || []}
+          activeSubscribersCount={activeSubscribersCount}
+          defaultTestEmail={testEmail}
+          providerReady={overview.provider.provider !== 'none'}
+          showToast={showToast}
+          onChanged={() => void fetchOverview(adminToken)}
+        />
+      )}
 
       {/* TAB 1: 3 DAILY CAMPAIGNS */}
       {activeSubTab === 'campaigns' && overview && (
