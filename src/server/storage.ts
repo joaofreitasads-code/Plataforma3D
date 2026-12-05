@@ -88,3 +88,69 @@ export async function writeJson(key: string, value: unknown): Promise<void> {
   await fs.promises.writeFile(tmp, JSON.stringify(value, null, 2), 'utf8');
   await fs.promises.rename(tmp, file);
 }
+
+// ---------------------------------------------------------------------------
+// Trava simples para que só uma execução processe a fila de envio por vez
+// ---------------------------------------------------------------------------
+const memoryLocks = new Map<string, number>();
+
+export async function acquireLock(key: string, ttlSeconds: number): Promise<string | null> {
+  const token = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const cfg = getRedisConfig();
+  if (cfg) {
+    const result = await redisCommand(cfg, ['SET', key, token, 'NX', 'EX', ttlSeconds]);
+    return result === 'OK' ? token : null;
+  }
+  const now = Date.now();
+  const expires = memoryLocks.get(key);
+  if (expires && expires > now) return null;
+  memoryLocks.set(key, now + ttlSeconds * 1000);
+  return token;
+}
+
+export async function releaseLock(key: string, token: string): Promise<void> {
+  const cfg = getRedisConfig();
+  if (cfg) {
+    // Só apaga se a trava ainda for desta execução
+    await redisCommand(cfg, [
+      'EVAL',
+      "if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) else return 0 end",
+      1,
+      key,
+      token,
+    ]).catch(() => undefined);
+    return;
+  }
+  memoryLocks.delete(key);
+}
+
+// ---------------------------------------------------------------------------
+// Lista "caixa de entrada" atômica: novos disparos entram aqui sem disputar a fila
+// ---------------------------------------------------------------------------
+export async function pushToList(key: string, value: unknown): Promise<void> {
+  const cfg = getRedisConfig();
+  if (cfg) {
+    await redisCommand(cfg, ['RPUSH', key, JSON.stringify(value)]);
+    return;
+  }
+  const current = (await readJson<unknown[]>(key)) || [];
+  current.push(value);
+  await writeJson(key, current);
+}
+
+export async function popAllFromList<T>(key: string): Promise<T[]> {
+  const cfg = getRedisConfig();
+  if (cfg) {
+    const out: T[] = [];
+    for (;;) {
+      const batch = await redisCommand(cfg, ['LPOP', key, 50]);
+      if (!Array.isArray(batch) || batch.length === 0) break;
+      for (const item of batch) out.push(JSON.parse(String(item)) as T);
+      if (batch.length < 50) break;
+    }
+    return out;
+  }
+  const current = (await readJson<T[]>(key)) || [];
+  if (current.length > 0) await writeJson(key, []);
+  return current;
+}
