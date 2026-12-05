@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
 import express from 'express';
-import { registerEmailAutomation } from './src/server/emailService.ts';
+import { registerApiRoutes } from './src/server/apiApp.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = import.meta.dirname;
@@ -132,7 +132,7 @@ async function startServer() {
   const app = express();
   app.disable('x-powered-by');
 
-  registerEmailAutomation(app, ROOT_DIR);
+  registerApiRoutes(app, { enableIntervalScheduler: true });
 
   // Same-origin cached proxy for Google Drive / LH3 images (prevents browser/iframe 403/429 failures)
   app.get('/api/img', async (req, res) => {

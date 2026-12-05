@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef, useDeferredValue, useCallback, startTransition, lazy, Suspense } from 'react';
+import { useBroadcastNotices } from '../hooks/useBroadcastNotices';
 import {
   Search, Bell, Heart, Menu, X, Box, LogOut,
   Crown, Download, ExternalLink, User, Trophy, Lock, Rocket, ArrowRight, Layers
@@ -20,6 +21,7 @@ const BonusSectionsGrid = lazy(() => import('./BonusSectionsGrid').then(m => ({ 
 const CategoriesTab = lazy(() => import('./CategoriesTab').then(m => ({ default: m.CategoriesTab })));
 const ProfitCalculator = lazy(() => import('./ProfitCalculator').then(m => ({ default: m.ProfitCalculator })));
 const SettingsTab = lazy(() => import('./SettingsTab').then(m => ({ default: m.SettingsTab })));
+const AIAssistant = lazy(() => import('./AIAssistant').then(m => ({ default: m.AIAssistant })));
 const StepByStepGuideTab = lazy(() => import('./StepByStepGuideTab').then(m => ({ default: m.StepByStepGuideTab })));
 
 interface MembersAreaProps {
@@ -231,6 +233,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
   const [selectedModel, setSelectedModel] = useState<ModelItem | null>(null);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
   const [isNotificationsModalOpen, setIsNotificationsModalOpen] = useState(false);
+  const { notices: broadcastNotices, unseenCount: unseenNoticesCount, markAllSeen: markNoticesSeen } = useBroadcastNotices();
 
   // Sync favorites to localStorage
   useEffect(() => {
@@ -463,12 +466,21 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
 
           <button
             type="button"
-            onClick={() => setIsNotificationsModalOpen(true)}
+            onClick={() => {
+              setIsNotificationsModalOpen(true);
+              markNoticesSeen();
+            }}
             className="w-10 h-10 rounded-full bg-[#131620] hover:bg-[#1a1e2b] text-neutral-300 hover:text-white border border-[#222736] flex items-center justify-center transition cursor-pointer relative"
             title="Notificações"
           >
             <Bell className="w-4 h-4 stroke-[2]" />
-            <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[#ff5500] ring-2 ring-[#131620]" />
+            {unseenNoticesCount > 0 ? (
+              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#ff5500] text-white text-[10px] font-black flex items-center justify-center ring-2 ring-[#0b0c0e]">
+                {unseenNoticesCount > 9 ? '9+' : unseenNoticesCount}
+              </span>
+            ) : (
+              <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[#ff5500] ring-2 ring-[#131620]" />
+            )}
           </button>
 
           <div className="relative" ref={userMenuRef}>
@@ -1597,6 +1609,17 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
         </main>
       </div>
 
+      {/* Assistente de IA (renderizado antes dos modais para o modal do modelo abrir por cima) */}
+      <Suspense fallback={null}>
+        <AIAssistant
+          memberName={currentUser?.name || ''}
+          onOpenModel={handleOpenModel}
+          onOpenChange={(open) => {
+            if (open) setShowAcceleratorNotice(false);
+          }}
+        />
+      </Suspense>
+
       {/* 3. MODAIS (Lazy-loaded on open) */}
       {isDetailModalOpen && selectedModel && (
         <Suspense fallback={null}>
@@ -1616,6 +1639,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           <NotificationsModal
             isOpen={isNotificationsModalOpen}
             onClose={() => setIsNotificationsModalOpen(false)}
+            broadcastNotices={broadcastNotices}
             onOpenAccelerators={() => {
               setActiveTab('aceleradores');
               window.scrollTo({ top: 0, behavior: 'smooth' });

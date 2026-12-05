@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.vercel/
+api/_generated/
+data/
+.env*
+.screens/
