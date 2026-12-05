@@ -27,11 +27,20 @@ export interface BroadcastNoticeAdmin {
   items: CampaignOfferItem[];
 }
 
+export interface SendQueueStatus {
+  pending: number;
+  jobs: Array<{ id: string; subject: string; total: number; sent: number; failed: number; createdAt: string }>;
+  dailyCount: number;
+  dailyLimit: number;
+  limitReached: boolean;
+}
+
 interface BroadcastResult {
   ok?: boolean;
   error?: string;
   log?: { status: string; sentCount: number; failedCount: number; totalRecipients: number; note?: string } | null;
   notice?: BroadcastNoticeAdmin | null;
+  queue?: SendQueueStatus | null;
 }
 
 interface BroadcastComposerProps {
@@ -42,7 +51,8 @@ interface BroadcastComposerProps {
   defaultTestEmail: string;
   providerReady: boolean;
   showToast: (type: 'ok' | 'err', text: string) => void;
-  onChanged: () => void;
+  /** Chamado após um disparo; recebe o andamento da fila de envio quando houver. */
+  onChanged: (queue?: SendQueueStatus | null) => void;
 }
 
 const GROUPS: Array<{ slot: DailySlotId; label: string; icon: React.ElementType }> = [
@@ -243,6 +253,10 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
       if (data.log) {
         if (data.log.status === 'not_configured') parts.push('E-mail não enviado: provedor de e-mail não configurado.');
         else if (data.log.status === 'no_recipients') parts.push('Nenhum destinatário válido.');
+        else if (data.log.status === 'queued' || data.log.status === 'sending')
+          parts.push(
+            `E-mails: ${data.log.sentCount} de ${data.log.totalRecipients} enviados até agora; o restante continua na fila de envio.`
+          );
         else
           parts.push(
             `E-mails: ${data.log.sentCount} enviado(s)${data.log.failedCount ? `, ${data.log.failedCount} falha(s)` : ''}.`
@@ -252,7 +266,7 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
       showToast(data.ok === false ? 'err' : 'ok', parts.join(' ') || 'Disparo concluído.');
       if (mode === 'real') {
         setConfirmOpen(false);
-        onChanged();
+        onChanged(data.queue);
       }
     } catch (err) {
       showToast('err', err instanceof Error ? err.message : 'Falha no disparo.');

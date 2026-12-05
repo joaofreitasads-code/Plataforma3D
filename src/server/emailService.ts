@@ -10,7 +10,16 @@ import {
   type DailyCampaignConfig,
   type DailySlotId,
 } from '../data/dailyNotifications.ts';
-import { readJson, writeJson, getStorageLabel, isPersistentStorageConfigured } from './storage.ts';
+import {
+  readJson,
+  writeJson,
+  getStorageLabel,
+  isPersistentStorageConfigured,
+  acquireLock,
+  releaseLock,
+  pushToList,
+  popAllFromList,
+} from './storage.ts';
 
 export interface SubscriberRecord {
   email: string;
@@ -32,7 +41,7 @@ export interface EmailDispatchLog {
   failedCount: number;
   provider: 'resend' | 'smtp' | 'none';
   mode: 'auto' | 'manual' | 'test';
-  status: 'sent' | 'partial' | 'not_configured' | 'no_recipients' | 'error';
+  status: 'sent' | 'partial' | 'not_configured' | 'no_recipients' | 'error' | 'queued' | 'sending' | 'canceled';
   note?: string;
 }
 
@@ -71,6 +80,50 @@ interface EmailAutomationStore {
 }
 
 const STORE_KEY = 'email-automation';
+const QUEUE_KEY = 'email-queue';
+const QUEUE_LOCK_KEY = 'email-queue-lock';
+const QUEUE_INBOX_KEY = 'email-queue-inbox';
+
+/** Um disparo grande é enviado aos poucos: respeita o limite diário do provedor e o tempo da Vercel. */
+interface QueueJob {
+  id: string;
+  logId: string;
+  createdAt: string;
+  mode: 'auto' | 'manual';
+  content: CampaignContent;
+  baseUrl: string;
+  recipients: Array<{ email: string; name: string }>;
+  cursor: number;
+  sent: number;
+  failed: number;
+  lastError?: string;
+}
+
+interface QueueState {
+  jobs: QueueJob[];
+  daily: { date: string; count: number };
+}
+
+export interface QueueStatus {
+  pending: number;
+  jobs: Array<{ id: string; subject: string; total: number; sent: number; failed: number; createdAt: string }>;
+  dailyCount: number;
+  dailyLimit: number;
+  limitReached: boolean;
+}
+
+/** Limite diário de e-mails. Gmail comum aceita ~500/dia; Resend grátis, 100/dia. */
+function getDailyLimit(provider: 'resend' | 'smtp' | 'none'): number {
+  const fromEnv = Number(process.env.EMAIL_DAILY_LIMIT);
+  if (Number.isFinite(fromEnv) && fromEnv > 0) return Math.floor(fromEnv);
+  if (provider === 'resend') return 95;
+  if (provider === 'smtp') {
+    const user = (process.env.SMTP_USER || '').toLowerCase();
+    const host = (process.env.SMTP_HOST || '').toLowerCase();
+    return user.endsWith('@gmail.com') || host.includes('gmail') ? 450 : 1000;
+  }
+  return 0;
+}
 const MAX_NOTICES = 30;
 const MAX_BULK_LINES = 5000;
 
@@ -526,6 +579,9 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
     const key = `${smtpHost}:${smtpPort}:${smtpUser}`;
     if (!cachedSmtpTransporter || cachedSmtpKey !== key) {
       cachedSmtpTransporter = nodemailer.createTransport({
+        // Reaproveita a conexão: enviar centenas de e-mails fica bem mais rápido
+        pool: true,
+        maxConnections: 3,
         host: smtpHost,
         port: smtpPort,
         secure: smtpPort === 465,
@@ -679,6 +735,192 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
     store.logs = [log, ...store.logs].slice(0, 50);
     await saveStore();
     return log;
+  };
+
+  // ---------------------------------------------------------------------------
+  // Fila de envio
+  // ---------------------------------------------------------------------------
+  const loadQueue = async (): Promise<QueueState> => {
+    try {
+      const raw = await readJson<Partial<QueueState>>(QUEUE_KEY);
+      return {
+        jobs: Array.isArray(raw?.jobs) ? raw!.jobs : [],
+        daily: raw?.daily && typeof raw.daily.count === 'number' ? raw.daily : { date: '', count: 0 },
+      };
+    } catch {
+      return { jobs: [], daily: { date: '', count: 0 } };
+    }
+  };
+
+  const summarizeQueue = (queue: QueueState): QueueStatus => {
+    const cfg = getConfiguredProvider();
+    const today = getSaoPauloClock().dateStr;
+    const dailyCount = queue.daily.date === today ? queue.daily.count : 0;
+    const dailyLimit = getDailyLimit(cfg.provider);
+    return {
+      pending: queue.jobs.reduce((acc, j) => acc + (j.recipients.length - j.cursor), 0),
+      jobs: queue.jobs.map((j) => ({
+        id: j.id,
+        subject: j.content.subject,
+        total: j.recipients.length,
+        sent: j.sent,
+        failed: j.failed,
+        createdAt: j.createdAt,
+      })),
+      dailyCount,
+      dailyLimit,
+      limitReached: dailyCount >= dailyLimit,
+    };
+  };
+
+  /** Atualiza o registro do histórico de um disparo da fila (relendo os dados para não sobrescrever nada). */
+  const updateQueueLog = async (job: QueueJob, status: EmailDispatchLog['status']) => {
+    await refreshStore();
+    const log = store.logs.find((l) => l.id === job.logId);
+    if (!log) return;
+    log.sentCount = job.sent;
+    log.failedCount = job.failed;
+    log.status = status;
+    log.note = job.lastError;
+    await saveStore();
+  };
+
+  /** Coloca um disparo na fila. Retorna o registro criado no histórico. */
+  const enqueueCampaign = async (
+    content: CampaignContent,
+    recipients: Array<{ email: string; name: string }>,
+    mode: 'auto' | 'manual',
+    baseAppUrl: string
+  ): Promise<EmailDispatchLog> => {
+    const cfg = getConfiguredProvider();
+    if (recipients.length === 0 || cfg.provider === 'none') {
+      // Registra no histórico o motivo de não enviar
+      return dispatchCampaign(content, recipients, mode, baseAppUrl);
+    }
+    const log: EmailDispatchLog = {
+      id: `log-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
+      timestamp: new Date().toISOString(),
+      slotId: content.id,
+      slotLabel: content.slotLabel,
+      subject: content.subject,
+      totalRecipients: recipients.length,
+      sentCount: 0,
+      failedCount: 0,
+      provider: cfg.provider,
+      mode,
+      status: 'queued',
+    };
+    store.logs = [log, ...store.logs].slice(0, 50);
+    await saveStore();
+
+    await pushToList(QUEUE_INBOX_KEY, {
+      id: `job-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
+      logId: log.id,
+      createdAt: log.timestamp,
+      mode,
+      content,
+      baseUrl: baseAppUrl,
+      recipients,
+      cursor: 0,
+      sent: 0,
+      failed: 0,
+    } satisfies QueueJob);
+    return log;
+  };
+
+  /** Envia o próximo pedaço da fila dentro do tempo e do limite diário. */
+  const processQueue = async (budgetMs: number): Promise<QueueStatus> => {
+    const lockToken = await acquireLock(QUEUE_LOCK_KEY, Math.ceil(budgetMs / 1000) + 20);
+    if (!lockToken) {
+      // Outra execução já está enviando: só informa o andamento
+      return summarizeQueue(await loadQueue());
+    }
+    const startedAt = Date.now();
+    const queue = await loadQueue();
+    try {
+      const incoming = await popAllFromList<QueueJob>(QUEUE_INBOX_KEY);
+      if (incoming.length > 0) {
+        queue.jobs.push(...incoming);
+        await writeJson(QUEUE_KEY, queue);
+      }
+      const cfg = getConfiguredProvider();
+      if (cfg.provider === 'none') return summarizeQueue(queue);
+      const today = getSaoPauloClock().dateStr;
+      if (queue.daily.date !== today) queue.daily = { date: today, count: 0 };
+      const dailyLimit = getDailyLimit(cfg.provider);
+      const unsubscribed = new Set(store.subscribers.filter((s) => !s.subscribed).map((s) => s.email));
+
+      let sinceSave = 0;
+      while (queue.jobs.length > 0 && Date.now() - startedAt < budgetMs && queue.daily.count < dailyLimit) {
+        const job = queue.jobs[0];
+        if (job.cursor === 0 && job.sent === 0) await updateQueueLog(job, 'sending');
+
+        const chunkSize = Math.min(cfg.provider === 'resend' ? 100 : 6, dailyLimit - queue.daily.count);
+        const chunk = job.recipients
+          .slice(job.cursor, job.cursor + chunkSize)
+          .filter((r) => !unsubscribed.has(r.email));
+        const advanced = Math.min(chunkSize, job.recipients.length - job.cursor);
+
+        if (chunk.length > 0) {
+          if (cfg.provider === 'resend') {
+            try {
+              await sendViaResendBatch(
+                cfg.from,
+                chunk.map((r) => ({
+                  to: r.email,
+                  subject: job.content.subject,
+                  html: buildCampaignEmailHtml(job.content, r.name, r.email, job.baseUrl),
+                }))
+              );
+              job.sent += chunk.length;
+            } catch (err) {
+              job.failed += chunk.length;
+              job.lastError = err instanceof Error ? err.message : 'Erro desconhecido';
+            }
+          } else {
+            const results = await Promise.allSettled(
+              chunk.map((r) =>
+                sendViaSmtp(
+                  cfg.from,
+                  r.email,
+                  job.content.subject,
+                  buildCampaignEmailHtml(job.content, r.name, r.email, job.baseUrl)
+                )
+              )
+            );
+            for (const result of results) {
+              if (result.status === 'fulfilled') job.sent += 1;
+              else {
+                job.failed += 1;
+                job.lastError = result.reason instanceof Error ? result.reason.message : 'Erro desconhecido';
+              }
+            }
+          }
+          queue.daily.count += chunk.length;
+        }
+        job.cursor += advanced;
+
+        if (job.cursor >= job.recipients.length) {
+          queue.jobs.shift();
+          await writeJson(QUEUE_KEY, queue);
+          sinceSave = 0;
+          await updateQueueLog(
+            job,
+            job.failed === 0 ? 'sent' : job.sent > 0 ? 'partial' : 'error'
+          );
+        } else if (++sinceSave >= 5) {
+          await writeJson(QUEUE_KEY, queue);
+          sinceSave = 0;
+        }
+      }
+      await writeJson(QUEUE_KEY, queue);
+      if (queue.jobs[0] && queue.jobs[0].sent + queue.jobs[0].failed > 0) {
+        await updateQueueLog(queue.jobs[0], 'sending');
+      }
+      return summarizeQueue(queue);
+    } finally {
+      await releaseLock(QUEUE_LOCK_KEY, lockToken);
+    }
   };
 
   // JSON parser scoped only to API routes handled here
@@ -855,6 +1097,7 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
       logs: store.logs,
       notices: store.notices,
       storage: { label: getStorageLabel(), persistent: isPersistentStorageConfigured() },
+      queue: summarizeQueue(await loadQueue()),
     });
   });
 
@@ -1051,12 +1294,17 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
       .filter((s) => s.subscribed)
       .map((s) => ({ email: s.email, name: s.name }));
 
-    const log = await dispatchCampaign(campaign, activeRecipients, 'manual', resolveAppBaseUrl(req));
-    if (log.status === 'sent' || log.status === 'partial') {
-      campaign.lastSentDate = getSaoPauloClock().dateStr;
+    const log = await enqueueCampaign(campaign, activeRecipients, 'manual', resolveAppBaseUrl(req));
+    const ok = log.status === 'queued';
+    if (ok) {
+      await refreshStore();
+      const fresh = store.campaigns.find((c) => c.id === slotId);
+      if (fresh) fresh.lastSentDate = getSaoPauloClock().dateStr;
       await saveStore();
     }
-    res.json({ ok: log.status === 'sent' || log.status === 'partial', log, campaign });
+    const queue = ok ? await processQueue(35_000) : summarizeQueue(await loadQueue());
+    await refreshStore();
+    res.json({ ok, log: store.logs.find((l) => l.id === log.id) || log, campaign, queue });
   });
 
   // ---------------------------------------------------------------------------
@@ -1206,12 +1454,21 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
       } else {
         recipients = store.subscribers.filter((s) => s.subscribed).map((s) => ({ email: s.email, name: s.name }));
       }
-      log = await dispatchCampaign(content, recipients, 'manual', resolveAppBaseUrl(req));
+      log = await enqueueCampaign(content, recipients, 'manual', resolveAppBaseUrl(req));
+    }
+
+    let queue: QueueStatus | null = null;
+    if (log && log.status === 'queued') {
+      queue = await processQueue(35_000);
+      await refreshStore();
+      const logId = log.id;
+      log = store.logs.find((l) => l.id === logId) || log;
     }
 
     res.json({
-      ok: !log || log.status === 'sent' || log.status === 'partial',
+      ok: !log || ['sent', 'partial', 'queued', 'sending'].includes(log.status),
       log,
+      queue,
       notice,
       subscribers: store.subscribers,
       logs: store.logs,
@@ -1228,6 +1485,40 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
     }
     await saveStore();
     res.json({ ok: true, notices: store.notices });
+  });
+
+  // Continua o envio da fila (o painel chama em sequência enquanto mostra o progresso)
+  app.post('/api/admin/queue/process', requireAdmin, async (_req, res) => {
+    const queue = await processQueue(40_000);
+    await refreshStore();
+    res.json({ ok: true, queue, logs: store.logs });
+  });
+
+  app.get('/api/admin/queue', requireAdmin, async (_req, res) => {
+    res.json({ ok: true, queue: summarizeQueue(await loadQueue()) });
+  });
+
+  app.delete('/api/admin/queue/:id', requireAdmin, async (req, res) => {
+    const lockToken = await acquireLock(QUEUE_LOCK_KEY, 15);
+    if (!lockToken) {
+      res.status(409).json({ error: 'A fila está enviando agora. Tente de novo em alguns segundos.' });
+      return;
+    }
+    try {
+      const queue = await loadQueue();
+      const job = queue.jobs.find((j) => j.id === req.params.id);
+      if (!job) {
+        res.status(404).json({ error: 'Envio não encontrado na fila.' });
+        return;
+      }
+      queue.jobs = queue.jobs.filter((j) => j.id !== job.id);
+      await writeJson(QUEUE_KEY, queue);
+      job.lastError = `Cancelado: ${job.recipients.length - job.cursor} e-mail(s) não enviados.`;
+      await updateQueueLog(job, 'canceled');
+      res.json({ ok: true, queue: summarizeQueue(queue) });
+    } finally {
+      await releaseLock(QUEUE_LOCK_KEY, lockToken);
+    }
   });
 
   // Público: avisos exibidos no sino de notificações da área de membros
@@ -1262,7 +1553,7 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
         if (clock.minutes >= targetMinutes && clock.minutes <= targetMinutes + maxLateMinutes) {
           campaign.lastSentDate = clock.dateStr;
           await saveStore();
-          await dispatchCampaign(campaign, activeRecipients, 'auto', resolveAppBaseUrl());
+          await enqueueCampaign(campaign, activeRecipients, 'auto', resolveAppBaseUrl());
           dispatched.push(campaign.id);
         }
       }
@@ -1280,9 +1571,11 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
       res.status(401).json({ error: 'Não autorizado.' });
       return;
     }
-    // O Cron pode atrasar: envia qualquer turno do dia que ainda não saiu
+    // O Cron pode atrasar: coloca na fila qualquer turno do dia que ainda não saiu,
+    // depois envia o que couber (inclusive o que sobrou do limite diário de ontem)
     const dispatched = await runScheduledCheck(24 * 60);
-    res.json({ ok: true, dispatched });
+    const queue = await processQueue(45_000);
+    res.json({ ok: true, dispatched, queue });
   });
 
   if (options.enableIntervalScheduler) {
@@ -1290,6 +1583,7 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
       // Janela de 180 min após o horário para um servidor que reiniciou tarde não reenviar turnos antigos
       refreshStore()
         .then(() => runScheduledCheck(180))
+        .then(() => processQueue(40_000))
         .catch((err) => console.error('Scheduler error:', err));
     };
     const bootTimer = setTimeout(tick, 8_000);

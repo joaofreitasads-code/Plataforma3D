@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Mail,
   Send,
@@ -22,7 +22,7 @@ import {
   type DailyCampaignConfig,
   type DailySlotId,
 } from '../data/dailyNotifications';
-import { BroadcastComposer, type BroadcastNoticeAdmin } from './BroadcastComposer';
+import { BroadcastComposer, type BroadcastNoticeAdmin, type SendQueueStatus } from './BroadcastComposer';
 
 interface SubscriberItem {
   email: string;
@@ -44,7 +44,7 @@ interface DispatchLogItem {
   failedCount: number;
   provider: 'resend' | 'smtp' | 'none';
   mode: 'auto' | 'manual' | 'test';
-  status: 'sent' | 'partial' | 'not_configured' | 'no_recipients' | 'error';
+  status: 'sent' | 'partial' | 'not_configured' | 'no_recipients' | 'error' | 'queued' | 'sending' | 'canceled';
   note?: string;
 }
 
@@ -61,6 +61,7 @@ interface AdminOverviewData {
   logs: DispatchLogItem[];
   notices?: BroadcastNoticeAdmin[];
   storage?: { label: string; persistent: boolean };
+  queue?: SendQueueStatus;
 }
 
 interface AuthStatus {
@@ -98,6 +99,9 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
   const [newSubName, setNewSubName] = useState('');
   const [newSubEmail, setNewSubEmail] = useState('');
   const [bulkImportText, setBulkImportText] = useState('');
+  const [queueStatus, setQueueStatus] = useState<SendQueueStatus | null>(null);
+  const [queueRunning, setQueueRunning] = useState(false);
+  const queueRunningRef = useRef(false);
   const [showBulkImport, setShowBulkImport] = useState(false);
 
   const showToast = useCallback((type: 'ok' | 'err', text: string) => {
@@ -242,6 +246,73 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
     }
   };
 
+  // ---- Fila de envio: o painel continua enviando em partes enquanto estiver aberto
+  useEffect(() => {
+    if (overview?.queue) setQueueStatus(overview.queue);
+  }, [overview?.queue]);
+
+  useEffect(
+    () => () => {
+      queueRunningRef.current = false;
+    },
+    []
+  );
+
+  const runQueue = useCallback(async () => {
+    if (!adminToken || queueRunningRef.current) return;
+    queueRunningRef.current = true;
+    setQueueRunning(true);
+    try {
+      while (queueRunningRef.current) {
+        const res = await fetch('/api/admin/queue/process', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${adminToken}` },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.queue) {
+          showToast('err', data.error || 'Envio pausado. Clique em "Continuar envio" para tentar de novo.');
+          break;
+        }
+        setQueueStatus(data.queue as SendQueueStatus);
+        if (data.queue.pending === 0) {
+          showToast('ok', 'Todos os e-mails da fila foram enviados!');
+          break;
+        }
+        if (data.queue.limitReached) {
+          showToast('ok', 'Limite diário de e-mails atingido. O restante sai automaticamente amanhã a partir das 09:00.');
+          break;
+        }
+      }
+    } finally {
+      queueRunningRef.current = false;
+      setQueueRunning(false);
+      void fetchOverview(adminToken);
+    }
+  }, [adminToken, showToast, fetchOverview]);
+
+  const handleQueueAfterDispatch = (queue?: SendQueueStatus | null) => {
+    if (!queue) return;
+    setQueueStatus(queue);
+    if (queue.pending > 0 && !queue.limitReached) void runQueue();
+  };
+
+  const handleCancelQueueJob = async (jobId: string) => {
+    if (!adminToken) return;
+    queueRunningRef.current = false;
+    const res = await fetch(`/api/admin/queue/${encodeURIComponent(jobId)}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${adminToken}` },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      setQueueStatus(data.queue);
+      showToast('ok', 'Envio cancelado. Os e-mails que faltavam não serão enviados.');
+      void fetchOverview(adminToken);
+    } else {
+      showToast('err', data.error || 'Não foi possível cancelar agora.');
+    }
+  };
+
   const handleSendNowToAll = async (campaign: DailyCampaignConfig) => {
     if (!adminToken) return;
     setConfirmBlastSlot(null);
@@ -257,11 +328,12 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
       });
       const data = await res.json().catch(() => ({}));
       if (data.ok) {
-        showToast('ok', `Enviado para ${data.log?.sentCount || 0} cliente(s)!`);
+        showToast('ok', `Disparo iniciado: ${data.log?.sentCount || 0} de ${data.log?.totalRecipients || 0} enviados até agora.`);
       } else {
         showToast('err', data.log?.note || data.error || 'Não foi possível disparar agora.');
       }
       await fetchOverview(adminToken);
+      handleQueueAfterDispatch(data.queue);
     } finally {
       setSendingSlotId(null);
     }
@@ -513,6 +585,63 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
         </div>
       )}
 
+      {/* Fila de envio (disparos grandes saem em partes) */}
+      {queueStatus && queueStatus.jobs.length > 0 && (
+        <div className="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/35 text-xs space-y-3">
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <div className="flex items-center gap-2 font-black uppercase text-sky-300">
+              <Send className="w-4 h-4 shrink-0" />
+              <span>{queueRunning ? 'Enviando e-mails...' : 'Fila de envio'}</span>
+            </div>
+            <span className="text-neutral-300 font-semibold">
+              Hoje: {queueStatus.dailyCount} de {queueStatus.dailyLimit} e-mails (limite diário)
+            </span>
+          </div>
+          {queueStatus.jobs.map((job) => {
+            const done = job.sent + job.failed;
+            const pct = job.total > 0 ? Math.round((done / job.total) * 100) : 0;
+            return (
+              <div key={job.id} className="space-y-1.5">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-white font-bold truncate">{job.subject}</span>
+                  <span className="text-neutral-300 shrink-0">
+                    {job.sent} de {job.total} enviados{job.failed ? ` • ${job.failed} falha(s)` : ''}
+                  </span>
+                </div>
+                <div className="h-2 rounded-full bg-[#0d0f14] overflow-hidden">
+                  <div className="h-full bg-[#ff5500] transition-all" style={{ width: `${pct}%` }} />
+                </div>
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => void handleCancelQueueJob(job.id)}
+                    className="text-[11px] font-bold text-rose-300 hover:text-rose-200 cursor-pointer"
+                  >
+                    Cancelar este envio
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+          {queueStatus.limitReached ? (
+            <p className="text-amber-200">
+              Limite diário atingido para proteger sua conta de e-mail. O restante sai automaticamente amanhã a partir das 09:00
+              (Brasília). Você pode fechar esta página.
+            </p>
+          ) : queueRunning ? (
+            <p className="text-neutral-300">Mantenha esta página aberta para enviar mais rápido. Se fechar, o envio continua no próximo horário automático.</p>
+          ) : (
+            <button
+              type="button"
+              onClick={() => void runQueue()}
+              className="px-3.5 py-2 rounded-xl bg-[#ff5500] text-white text-[11px] font-black uppercase cursor-pointer"
+            >
+              Continuar envio agora
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Sub-navigation */}
       <div className="flex items-center gap-2 border-b border-[#202430] pb-3 flex-wrap">
         <button
@@ -578,7 +707,10 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
           defaultTestEmail={testEmail}
           providerReady={overview.provider.provider !== 'none'}
           showToast={showToast}
-          onChanged={() => void fetchOverview(adminToken)}
+          onChanged={(queue) => {
+            void fetchOverview(adminToken);
+            handleQueueAfterDispatch(queue);
+          }}
         />
       )}
 
@@ -829,6 +961,10 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
                     className={`inline-block px-2 py-0.5 rounded text-[10px] font-black uppercase ${
                       log.status === 'sent'
                         ? 'bg-emerald-500/15 text-emerald-300'
+                        : log.status === 'queued' || log.status === 'sending'
+                        ? 'bg-sky-500/15 text-sky-300'
+                        : log.status === 'canceled'
+                        ? 'bg-neutral-700/40 text-neutral-300'
                         : log.status === 'not_configured'
                         ? 'bg-amber-500/15 text-amber-300'
                         : 'bg-rose-500/15 text-rose-300'
