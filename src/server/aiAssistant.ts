@@ -1,4 +1,13 @@
-import { GoogleGenAI, Type, type Content, type FunctionDeclaration, type Part } from '@google/genai';
+import {
+  GoogleGenAI,
+  ThinkingLevel,
+  Type,
+  type Content,
+  type FunctionDeclaration,
+  type GenerateContentConfig,
+  type GenerateContentParameters,
+  type Part,
+} from '@google/genai';
 import type { Express, Request } from 'express';
 import express from 'express';
 import { ALL_MODELS, SECTIONS, type ModelItem } from '../data/modelsData.ts';
@@ -16,7 +25,7 @@ import { verifyAdminToken } from './emailService.ts';
  *
  * Variáveis de ambiente:
  *   GEMINI_API_KEY  (obrigatória) – chave do Google AI Studio
- *   GEMINI_MODEL    (opcional)    – padrão "gemini-flash-latest"
+ *   GEMINI_MODEL    (opcional)    – padrão "gemini-flash-lite-latest" (rápido e com cota grátis maior)
  */
 
 const MAX_HISTORY_MESSAGES = 16;
@@ -37,13 +46,42 @@ function getApiKey(): string {
 }
 
 function getModelName(): string {
-  return (process.env.GEMINI_MODEL || '').trim() || 'gemini-flash-latest';
+  return (process.env.GEMINI_MODEL || '').trim() || 'gemini-flash-lite-latest';
 }
+
+// A função da Vercel tem até 60s: cada chamada ao Google tem limite de 20s e não repete sozinha
+const CALL_TIMEOUT_MS = 20_000;
+const CHAT_DEADLINE_MS = 42_000;
 
 let cachedClient: GoogleGenAI | null = null;
 function getClient(): GoogleGenAI {
-  if (!cachedClient) cachedClient = new GoogleGenAI({ apiKey: getApiKey() });
+  if (!cachedClient) {
+    cachedClient = new GoogleGenAI({
+      apiKey: getApiKey(),
+      httpOptions: { timeout: CALL_TIMEOUT_MS, retryOptions: { attempts: 1 } },
+    });
+  }
   return cachedClient;
+}
+
+// Pensamento mínimo deixa a resposta muito mais rápida. Se o modelo escolhido não aceitar
+// esse ajuste, a chamada é refeita sem ele (e não tenta de novo nas próximas).
+let thinkingConfigSupported = true;
+async function generate(params: GenerateContentParameters) {
+  const ai = getClient();
+  if (thinkingConfigSupported) {
+    try {
+      return await ai.models.generateContent({
+        ...params,
+        config: { ...(params.config as GenerateContentConfig), thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL } },
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (!/thinking/i.test(msg)) throw err;
+      thinkingConfigSupported = false;
+    }
+  }
+  return ai.models.generateContent(params);
 }
 
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
@@ -214,7 +252,7 @@ interface ChatTurn {
 }
 
 async function runChat(history: ChatTurn[], memberName: string) {
-  const ai = getClient();
+  const startedAt = Date.now();
   const contents: Content[] = history.map((turn) => ({
     role: turn.role === 'assistant' ? 'model' : 'user',
     parts: [{ text: turn.text }],
@@ -228,14 +266,16 @@ async function runChat(history: ChatTurn[], memberName: string) {
     : SYSTEM_PROMPT;
 
   for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
-    const response = await ai.models.generateContent({
+    // Perto do limite de tempo: pede a resposta final sem novas buscas
+    const allowTools = round < MAX_TOOL_ROUNDS && Date.now() - startedAt < CHAT_DEADLINE_MS - CALL_TIMEOUT_MS;
+    const response = await generate({
       model: getModelName(),
       contents,
       config: {
         systemInstruction,
         temperature: 0.6,
         maxOutputTokens: 1024,
-        tools: round < MAX_TOOL_ROUNDS ? [{ functionDeclarations: TOOLS }] : undefined,
+        tools: allowTools ? [{ functionDeclarations: TOOLS }] : undefined,
       },
     });
 
@@ -376,7 +416,7 @@ export function registerAiAssistant(app: Express) {
     const extra = typeof req.body?.instructions === 'string' ? req.body.instructions.slice(0, 500) : '';
 
     try {
-      const response = await getClient().models.generateContent({
+      const response = await generate({
         model: getModelName(),
         contents: [
           {
