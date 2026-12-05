@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   AlertTriangle,
   Eye,
-  EyeOff,
   Plus,
   Trash2,
   Power,
@@ -17,7 +16,6 @@ import {
   History,
   X,
   Save,
-  RefreshCw,
 } from 'lucide-react';
 import {
   OWNER_ADMIN_EMAIL,
@@ -78,10 +76,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
   // Admin token is kept strictly in React memory (never persisted in localStorage/sessionStorage)
   const [adminToken, setAdminToken] = useState<string | null>(null);
   const [authStatus, setAuthStatus] = useState<AuthStatus | null>(null);
-  const [authStatusLoading, setAuthStatusLoading] = useState(true);
-  const [authStatusError, setAuthStatusError] = useState(false);
   const [passcodeInput, setPasscodeInput] = useState('');
-  const [showPasscode, setShowPasscode] = useState(false);
   const [authError, setAuthError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
 
@@ -109,32 +104,20 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
     }, 5000);
   }, []);
 
-  const fetchAuthStatus = useCallback(async (attempt = 0) => {
-    setAuthStatusLoading(true);
-    setAuthStatusError(false);
+  const fetchAuthStatus = useCallback(async () => {
     try {
       const res = await fetch('/api/admin/auth/status');
       if (res.ok) {
         const data = (await res.json()) as AuthStatus;
         setAuthStatus(data);
-        setAuthStatusLoading(false);
-        return;
       }
     } catch {
-      // handled below with retry
+      // ignore network error
     }
-    if (attempt < 2) {
-      globalThis.setTimeout(() => {
-        void fetchAuthStatus(attempt + 1);
-      }, 900);
-      return;
-    }
-    setAuthStatusError(true);
-    setAuthStatusLoading(false);
   }, []);
 
   useEffect(() => {
-    void fetchAuthStatus(0);
+    void fetchAuthStatus();
   }, [fetchAuthStatus]);
 
   const fetchOverview = useCallback(
@@ -163,60 +146,22 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError('');
-
-    let currentStatus = authStatus;
-    if (!currentStatus) {
-      try {
-        const statusRes = await fetch('/api/admin/auth/status');
-        if (statusRes.ok) {
-          currentStatus = (await statusRes.json()) as AuthStatus;
-          setAuthStatus(currentStatus);
-          setAuthStatusError(false);
-        }
-      } catch {
-        // handled below
-      }
-    }
-
-    if (!currentStatus) {
-      setAuthError('Não foi possível conectar ao servidor agora. Clique em "Atualizar Status" e tente novamente.');
-      return;
-    }
-
-    const trimmedPasscode = passcodeInput.trim();
-    const isClaim = !currentStatus.configured;
-
-    if (isClaim && trimmedPasscode.length < 6) {
-      setAuthError(
-        `Digite uma senha nova com pelo menos 6 caracteres (você digitou ${trimmedPasscode.length}).`
-      );
-      return;
-    }
-    if (!isClaim && trimmedPasscode.length === 0) {
-      setAuthError('Digite sua senha de administrador.');
-      return;
-    }
-
     setAuthLoading(true);
     try {
-      const endpoint = isClaim ? '/api/admin/auth/claim' : '/api/admin/auth/login';
+      const endpoint = authStatus?.configured ? '/api/admin/auth/login' : '/api/admin/auth/claim';
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: defaultEmail || '', passcode: trimmedPasscode }),
+        body: JSON.stringify({ email: defaultEmail || '', passcode: passcodeInput }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.token) {
-        if (res.status === 409) {
-          await fetchAuthStatus(0);
-        }
         setAuthError(data.error || 'Falha na autenticação.');
         return;
       }
       setPasscodeInput('');
-      setShowPasscode(false);
       setAdminToken(data.token);
-      await fetchAuthStatus(0);
+      await fetchAuthStatus();
       await fetchOverview(data.token);
     } catch {
       setAuthError('Erro de conexão com o servidor.');
@@ -392,9 +337,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
   }
 
   if (!adminToken) {
-    const isClaimMode = authStatus ? !authStatus.configured : false;
-    const trimmedLen = passcodeInput.trim().length;
-
+    const isClaimMode = authStatus && !authStatus.configured;
     return (
       <div className="bg-[#13151a] border border-[#262933] rounded-3xl p-6 space-y-4">
         <div className="flex items-start gap-3">
@@ -411,73 +354,32 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
               </span>
             </div>
             <p className="text-xs text-neutral-400 leading-relaxed">
-              {authStatus === null
-                ? authStatusError
-                  ? 'Não foi possível verificar o status do painel com o servidor.'
-                  : 'Verificando status de acesso do proprietário...'
-                : isClaimMode
+              {isClaimMode
                 ? 'Primeiro acesso: ainda não há senha cadastrada. Invente e digite qualquer senha nova sua (mínimo 6 caracteres) para proteger e abrir o painel.'
                 : 'Digite a senha de administrador que você criou anteriormente (ou configurada em ADMIN_PASSCODE) para abrir o painel.'}
             </p>
           </div>
         </div>
 
-        {authStatus === null ? (
-          <div className="flex items-center gap-3 pt-1">
-            {authStatusLoading ? (
-              <span className="text-xs text-neutral-400">Conectando ao servidor...</span>
-            ) : (
-              <button
-                type="button"
-                onClick={() => void fetchAuthStatus(0)}
-                className="px-4 py-2 rounded-xl bg-[#ff5500] hover:bg-[#ff661a] text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-                <span>Atualizar Status</span>
-              </button>
-            )}
+        <form onSubmit={handleAuthSubmit} className="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <div className="relative flex-1">
+            <Lock className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="password"
+              value={passcodeInput}
+              onChange={(e) => setPasscodeInput(e.target.value)}
+              placeholder={isClaimMode ? 'Crie qualquer senha nova (mín. 6 caracteres)' : 'Sua senha de administrador'}
+              className="w-full bg-[#0c0e13] border border-[#242836] focus:border-[#ff5500] rounded-xl pl-10 pr-4 py-2.5 text-xs text-white outline-none"
+            />
           </div>
-        ) : (
-          <form onSubmit={handleAuthSubmit} className="space-y-2 pt-1">
-            <div className="flex flex-col sm:flex-row gap-2.5">
-              <div className="relative flex-1">
-                <Lock className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type={showPasscode ? 'text' : 'password'}
-                  value={passcodeInput}
-                  onChange={(e) => {
-                    setPasscodeInput(e.target.value);
-                    if (authError) setAuthError('');
-                  }}
-                  autoComplete={isClaimMode ? 'new-password' : 'current-password'}
-                  placeholder={isClaimMode ? 'Crie qualquer senha nova (mín. 6 caracteres)' : 'Sua senha de administrador'}
-                  className="w-full bg-[#0c0e13] border border-[#242836] focus:border-[#ff5500] rounded-xl pl-10 pr-10 py-2.5 text-xs text-white outline-none"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPasscode((v) => !v)}
-                  title={showPasscode ? 'Ocultar senha' : 'Mostrar senha'}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white cursor-pointer"
-                >
-                  {showPasscode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-              <button
-                type="submit"
-                disabled={authLoading}
-                className="px-5 py-2.5 rounded-xl bg-[#ff5500] hover:bg-[#ff661a] disabled:opacity-50 text-white text-xs font-black uppercase tracking-wider cursor-pointer transition shrink-0"
-              >
-                {authLoading ? 'Salvando...' : isClaimMode ? 'Criar Senha e Entrar' : 'Acessar Painel'}
-              </button>
-            </div>
-
-            {isClaimMode && (
-              <p className="text-[11px] text-neutral-400">
-                Use letras, números ou símbolos (mínimo 6 caracteres • digitado: {trimmedLen}/6).
-              </p>
-            )}
-          </form>
-        )}
+          <button
+            type="submit"
+            disabled={authLoading || passcodeInput.trim().length < (isClaimMode ? 6 : 1)}
+            className="px-5 py-2.5 rounded-xl bg-[#ff5500] hover:bg-[#ff661a] disabled:opacity-50 text-white text-xs font-black uppercase tracking-wider cursor-pointer transition shrink-0"
+          >
+            {authLoading ? 'Verificando...' : isClaimMode ? 'Criar Senha e Entrar' : 'Acessar Painel'}
+          </button>
+        </form>
 
         {authError && (
           <p className="text-xs font-bold text-rose-400">{authError}</p>
