@@ -1439,7 +1439,11 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
       } else {
         recipients = store.subscribers.filter((s) => s.subscribed).map((s) => ({ email: s.email, name: s.name }));
       }
-      log = await enqueueCampaign(content, recipients, 'manual', resolveAppBaseUrl(req));
+      // Teste vai direto (não entra na fila nem conta no limite do dia)
+      log =
+        body.isTest === true && recipients.length <= 3
+          ? await dispatchCampaign(content, recipients, 'test', resolveAppBaseUrl(req))
+          : await enqueueCampaign(content, recipients, 'manual', resolveAppBaseUrl(req));
     }
 
     let queue: QueueStatus | null = null;
