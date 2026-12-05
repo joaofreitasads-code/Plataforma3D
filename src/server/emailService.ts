@@ -1175,23 +1175,8 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
     const entries: Array<{ email: string; name?: string }> = [];
 
     if (typeof req.body?.bulkText === 'string') {
-      const lines = req.body.bulkText.split(/[\r\n,;]+/);
-      for (const line of lines.slice(0, MAX_BULK_LINES)) {
-        const trimmed = line.trim();
-        if (!trimmed) continue;
-        // Support "email" or "Nome <email>" or "Nome | email"
-        const angleMatch = /^(.+?)\s*<([^>]+)>$/.exec(trimmed);
-        if (angleMatch) {
-          entries.push({ name: angleMatch[1].trim(), email: angleMatch[2].trim().toLowerCase() });
-        } else {
-          const emailMatch = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.exec(trimmed);
-          if (emailMatch) {
-            const candidateEmail = emailMatch[0].toLowerCase();
-            const leftoverName = trimmed.replace(emailMatch[0], '').replace(/[|:\-]/g, ' ').trim();
-            entries.push({ email: candidateEmail, name: leftoverName || 'Cliente Central 3D' });
-          }
-        }
-      }
+      // Aceita CSV ("Nome;E-mail;..."), "Nome <email>", "Nome, email" ou só e-mails
+      for (const r of parseRecipientsText(req.body.bulkText)) entries.push(r);
     } else if (typeof req.body?.email === 'string') {
       entries.push({
         email: req.body.email.trim().toLowerCase(),
