@@ -97,11 +97,15 @@ interface QueueJob {
   sent: number;
   failed: number;
   lastError?: string;
+  /** Destinatários devolvidos ao fim da lista por limite do provedor */
+  requeued?: number;
 }
 
 interface QueueState {
   jobs: QueueJob[];
   daily: { date: string; count: number };
+  /** Provedor (ex.: Gmail) recusou por limite: espera até este horário para tentar de novo */
+  pausedUntil?: string;
 }
 
 export interface QueueStatus {
@@ -110,6 +114,7 @@ export interface QueueStatus {
   dailyCount: number;
   dailyLimit: number;
   limitReached: boolean;
+  pausedUntil?: string;
 }
 
 /** Limite diário de e-mails. Gmail comum aceita ~500/dia; Resend grátis, 100/dia. */
@@ -120,7 +125,7 @@ function getDailyLimit(provider: 'resend' | 'smtp' | 'none'): number {
   if (provider === 'smtp') {
     const user = (process.env.SMTP_USER || '').toLowerCase();
     const host = (process.env.SMTP_HOST || '').toLowerCase();
-    return user.endsWith('@gmail.com') || host.includes('gmail') ? 450 : 1000;
+    return user.endsWith('@gmail.com') || host.includes('gmail') ? 400 : 1000;
   }
   return 0;
 }
@@ -762,14 +767,16 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
       jobs: queue.jobs.map((j) => ({
         id: j.id,
         subject: j.content.subject,
-        total: j.recipients.length,
+        total: j.recipients.length - (j.requeued || 0),
         sent: j.sent,
         failed: j.failed,
         createdAt: j.createdAt,
       })),
       dailyCount,
       dailyLimit,
-      limitReached: dailyCount >= dailyLimit,
+      pausedUntil: queue.pausedUntil && Date.parse(queue.pausedUntil) > Date.now() ? queue.pausedUntil : undefined,
+      limitReached:
+        dailyCount >= dailyLimit || Boolean(queue.pausedUntil && Date.parse(queue.pausedUntil) > Date.now()),
     };
   };
 
@@ -829,6 +836,9 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
   };
 
   /** Envia o próximo pedaço da fila dentro do tempo e do limite diário. */
+  const isSendingLimitError = (message: string) =>
+    /5\.4\.5|sending limit|limit exceeded|rate.?limit|too many|quota|429/i.test(message);
+
   const processQueue = async (budgetMs: number): Promise<QueueStatus> => {
     const lockToken = await acquireLock(QUEUE_LOCK_KEY, Math.ceil(budgetMs / 1000) + 20);
     if (!lockToken) {
@@ -851,7 +861,15 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
       const unsubscribed = new Set(store.subscribers.filter((s) => !s.subscribed).map((s) => s.email));
 
       let sinceSave = 0;
-      while (queue.jobs.length > 0 && Date.now() - startedAt < budgetMs && queue.daily.count < dailyLimit) {
+      const pausedNow = Boolean(queue.pausedUntil && Date.parse(queue.pausedUntil) > Date.now());
+      let providerLimitHit = false;
+      while (
+        queue.jobs.length > 0 &&
+        !pausedNow &&
+        !providerLimitHit &&
+        Date.now() - startedAt < budgetMs &&
+        queue.daily.count < dailyLimit
+      ) {
         const job = queue.jobs[0];
         if (job.cursor === 0 && job.sent === 0) await updateQueueLog(job, 'sending');
 
@@ -874,8 +892,16 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
               );
               job.sent += chunk.length;
             } catch (err) {
-              job.failed += chunk.length;
-              job.lastError = err instanceof Error ? err.message : 'Erro desconhecido';
+              const message = err instanceof Error ? err.message : 'Erro desconhecido';
+              job.lastError = message;
+              if (isSendingLimitError(message)) {
+                // Limite do provedor: devolve o lote para a fila e para por hoje
+                job.recipients.push(...chunk);
+                job.requeued = (job.requeued || 0) + chunk.length;
+                providerLimitHit = true;
+              } else {
+                job.failed += chunk.length;
+              }
             }
           } else {
             const results = await Promise.allSettled(
@@ -888,15 +914,26 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
                 )
               )
             );
-            for (const result of results) {
-              if (result.status === 'fulfilled') job.sent += 1;
-              else {
-                job.failed += 1;
-                job.lastError = result.reason instanceof Error ? result.reason.message : 'Erro desconhecido';
+            results.forEach((result, idx) => {
+              if (result.status === 'fulfilled') {
+                job.sent += 1;
+                queue.daily.count += 1;
+                return;
               }
-            }
+              const message = result.reason instanceof Error ? result.reason.message : 'Erro desconhecido';
+              job.lastError = message;
+              if (isSendingLimitError(message)) {
+                // Gmail recusou por limite diário: não é falha, tenta de novo amanhã
+                job.recipients.push(chunk[idx]);
+                job.requeued = (job.requeued || 0) + 1;
+                providerLimitHit = true;
+              } else {
+                job.failed += 1;
+                queue.daily.count += 1;
+              }
+            });
           }
-          queue.daily.count += chunk.length;
+          if (cfg.provider === 'resend' && !providerLimitHit) queue.daily.count += chunk.length;
         }
         job.cursor += advanced;
 
@@ -913,6 +950,7 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
           sinceSave = 0;
         }
       }
+      if (providerLimitHit) queue.pausedUntil = new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString();
       await writeJson(QUEUE_KEY, queue);
       if (queue.jobs[0] && queue.jobs[0].sent + queue.jobs[0].failed > 0) {
         await updateQueueLog(queue.jobs[0], 'sending');
