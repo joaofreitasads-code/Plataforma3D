@@ -96,6 +96,16 @@ export const MONSTER_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/
 
 export const SECTIONS: SectionCategory[] = [
   {
+    id: "sec-mini-catolicos",
+    title: "SESSÃO MINI CATÓLICOS NA MESA (SANTOS, ANJOS & ARTE SACRA)",
+    shortTitle: "MINI CATÓLICOS",
+    iconType: "sparkles",
+    accentColor: "text-sky-300",
+    description: "Coleção Mini Católicos na Mesa com 11 miniaturas fofas: São José com Menino Jesus, Padre Pio, São Miguel Arcanjo, Sagrado Coração de Jesus, Nossa Senhora Aparecida, Carlo Acutis, São Bento, São Camilo de Lellis, Anjo da Guarda e Moisés, com fotos reais e arquivos 3MF coloridos (AMS) e cor única.",
+    count: 11,
+    driveFolderUrl: "https://drive.google.com/drive/folders/1crMoGdiUTRPoNxRY_aFr1VBGZPdoDwOJ?usp=sharing",
+  },
+  {
     id: "sec-gta6",
     title: "SESSÃO GTA 6 & VICE CITY 3D (FIGURES, DOCKS, LIGHTBOXES & CHAVEIROS)",
     shortTitle: "GTA 6 3D",

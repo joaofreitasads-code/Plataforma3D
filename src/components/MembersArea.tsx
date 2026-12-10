@@ -755,6 +755,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                         : selectedSessionFilter === 'sec-canecas-gamer' ? 'Canecas Gamer 3D'
                         : selectedSessionFilter === 'sec-pokemon' ? 'Coleção Pokémon 3D'
                         : selectedSessionFilter === 'sec-pocket-pals' ? 'Pocket Pals Articulados'
+                        : selectedSessionFilter === 'sec-mini-catolicos' ? 'Mini Católicos na Mesa'
                         : selectedSessionFilter === 'sec-estadios' ? 'Estádios de Futebol 3D'
                         : selectedSessionFilter === 'sec-portacopos' ? 'Porta Copos & Utensílios'
                         : selectedSessionFilter === 'sec-mascotes' ? 'Mascotes de Futebol 3D'
