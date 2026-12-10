@@ -38,6 +38,14 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
 
   const EXTRA_NOTICES = [
     {
+      id: 'extra-mini-catolicos',
+      tag: 'MINI CATÓLICOS NA MESA',
+      title: '11 Novos Mini Católicos com Fotos e Arquivos 3MF',
+      desc: 'São José com Menino Jesus, Padre Pio, São Miguel Arcanjo, Sagrado Coração, N. Sra. Aparecida, Carlo Acutis, São Bento, São Camilo, Anjo da Guarda e Moisés.',
+      time: 'Novidade',
+      isNew: true,
+    },
+    {
       id: 'extra-1',
       tag: 'POKÉMON 3D',
       title: '38 Modelos Clássicos Adicionados com Fotos e STLs',

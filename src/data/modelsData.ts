@@ -28475,6 +28475,7 @@ export const MASCOTES_MODELS: ModelItem[] = [
 ];
 
 import { FRONT_DASHBOARD_MODELS } from './frontDashboardModels';
+import { MINI_CATOLICOS_MODELS } from './miniCatolicosModels';
 import { GTA6_MODELS } from './gta6Models';
 import { CANECAS_MODELS } from './canecasModels';
 import { RPG_MODELS } from './rpgModels';
@@ -28487,6 +28488,7 @@ import { VIRAIS_MODELS } from './viraisModels';
 import { POCKET_PALS_MODELS } from './pocketPalsModels';
 
 export const ALL_MODELS: ModelItem[] = [
+  ...MINI_CATOLICOS_MODELS,
   ...FRONT_DASHBOARD_MODELS,
   ...GTA6_MODELS,
   ...CANECAS_MODELS,
