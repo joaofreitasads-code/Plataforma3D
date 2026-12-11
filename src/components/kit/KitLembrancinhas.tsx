@@ -20,8 +20,8 @@ export const FerramentasVitrine: React.FC = () => {
     <div className={single ? 'grid grid-cols-1 gap-4' : 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4'}>
       {DIGITAL_PRODUCTS.map((p) => (
         <article key={p.id} className={`rounded-2xl bg-[#11141c] border border-[#222736] overflow-hidden ${single ? 'grid grid-cols-1 lg:grid-cols-2' : 'flex flex-col'}`}>
-          <div className="relative">
-            <img src={p.cover} alt={p.title} loading="lazy" className={`w-full aspect-[16/10] object-cover bg-[#0d0f14] ${single ? 'lg:h-full' : ''}`} />
+          <div className={`relative ${single ? 'bg-[#e6dfd3] flex items-center' : ''}`}>
+            <img src={p.cover} alt={p.title} loading="lazy" className="w-full aspect-[16/10] object-cover bg-[#0d0f14]" />
             <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-[#facc15]/60 text-[#facc15] text-[10px] font-black uppercase flex items-center gap-1">
               <Lock className="w-3 h-3" /> {p.price}
             </span>
