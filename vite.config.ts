@@ -53,8 +53,10 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
+          // Página de entrega dos produtos fica fora do app instalado
+          globIgnores: ['**/entrega.html'],
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
-          navigateFallbackDenylist: [/^\/api\//],
+          navigateFallbackDenylist: [/^\/api\//, /^\/entrega(\/|\.html|$)/],
           cleanupOutdatedCaches: true,
           runtimeCaching: [
             {
@@ -106,6 +108,10 @@ export default defineConfig(() => {
       target: 'es2020',
       chunkSizeWarningLimit: 3000,
       rollupOptions: {
+        input: {
+          main: path.resolve(import.meta.dirname, 'index.html'),
+          entrega: path.resolve(import.meta.dirname, 'entrega.html'),
+        },
         output: {
           manualChunks(id) {
             if (id.includes('node_modules')) {

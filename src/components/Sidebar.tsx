@@ -126,7 +126,7 @@ const SidebarComponent: React.FC<SidebarProps> = ({
           </div>
         </button>
 
-        {/* Kit Lembrancinhas (produto da esteira) */}
+        {/* Ferramentas 3D (produtos de entrega única) */}
         <button
           type="button"
           onClick={() => onSelectTab('lembrancinhas')}
@@ -136,7 +136,7 @@ const SidebarComponent: React.FC<SidebarProps> = ({
         >
           <div className="flex items-center gap-3 min-w-0">
             <Gift className={`w-4 h-4 stroke-[2] shrink-0 ${activeTab === 'lembrancinhas' ? 'text-[#ff5500]' : 'text-neutral-400'}`} />
-            <span className="text-[13px] leading-tight">Kit Lembrancinhas</span>
+            <span className="text-[13px] leading-tight">Ferramentas 3D</span>
           </div>
           <span className="text-[9px] font-black px-2 py-0.5 rounded-md bg-[#facc15] text-black uppercase tracking-wider">
             NOVO

@@ -6,7 +6,6 @@ import {
 } from 'lucide-react';
 import { ModelItem, VIP_DRIVE_MAIN_URL } from '../data/catalogMeta';
 import { FRONT_DASHBOARD_MODELS } from '../data/frontDashboardModels';
-import { MINI_CATOLICOS_MODELS } from '../data/miniCatolicosModels';
 import { ModelCard } from './ModelCard';
 import { ResilientImg } from './ResilientImg';
 import { CategoryItem } from '../data/categoriesData';
@@ -923,10 +922,10 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
             </Suspense>
           )}
 
-          {/* VIEW: KIT LEMBRANCINHAS (produto da esteira) */}
+          {/* VIEW: FERRAMENTAS 3D (vitrine dos produtos de entrega única) */}
           {activeTab === 'lembrancinhas' && (
             <Suspense fallback={TabLoadingFallback}>
-              <KitLembrancinhas email={currentUser.email} models={MINI_CATOLICOS_MODELS} onOpenModel={handleOpenModel} />
+              <KitLembrancinhas />
             </Suspense>
           )}
 
