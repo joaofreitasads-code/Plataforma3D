@@ -497,6 +497,10 @@ export interface EmailAutomationOptions {
 export function registerEmailAutomation(app: Express, options: EmailAutomationOptions = {}) {
   let store: EmailAutomationStore = normalizeStore(null);
 
+  const NOTICES_KEY = 'email-notices';
+  let lastNoticesJson = '';
+  let noticesCache: { at: number; notices: unknown[] } | null = null;
+
   const refreshStore = async () => {
     try {
       store = normalizeStore(await readJson<Partial<EmailAutomationStore>>(STORE_KEY));
@@ -515,13 +519,20 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
   const saveStore = async () => {
     try {
       await writeJson(STORE_KEY, store);
+      // Cópia pequena só dos avisos: /api/notices (consultado por todos os membros) lê só isso
+      const noticesJson = JSON.stringify(store.notices.slice(0, 15));
+      if (noticesJson !== lastNoticesJson) {
+        await writeJson(NOTICES_KEY, store.notices.slice(0, 15));
+        lastNoticesJson = noticesJson;
+      }
+      noticesCache = { at: Date.now(), notices: store.notices.slice(0, 15) };
     } catch (err) {
       console.error('Failed to persist email automation store:', err);
     }
   };
 
   // Recarrega os dados antes de cada rota (cada execução serverless pode ser uma instância nova)
-  app.use(['/api/subscribers', '/api/unsubscribe', '/api/admin', '/api/notices', '/api/cron'], (_req, _res, next) => {
+  app.use(['/api/subscribers', '/api/unsubscribe', '/api/admin', '/api/cron'], (_req, _res, next) => {
     refreshStore().then(() => next(), next);
   });
 
@@ -992,10 +1003,18 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
 
     const safeName = rawName || 'Membro VIP';
     const existing = store.subscribers.find((s) => s.email === rawEmail);
+    let changed = false;
     if (existing) {
-      existing.name = safeName;
-      if (forceResubscribe) existing.subscribed = true;
+      if (existing.name !== safeName && (existing.source === 'login' || existing.name === 'Cliente Central 3D')) {
+        existing.name = safeName;
+        changed = true;
+      }
+      if (forceResubscribe && !existing.subscribed) {
+        existing.subscribed = true;
+        changed = true;
+      }
     } else {
+      changed = true;
       store.subscribers.unshift({
         email: rawEmail,
         name: safeName,
@@ -1004,7 +1023,7 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
         createdAt: new Date().toISOString(),
       });
     }
-    await saveStore();
+    if (changed) await saveStore();
     res.json({ ok: true, subscribed: existing ? existing.subscribed : true });
   });
 
@@ -1550,8 +1569,25 @@ export function registerEmailAutomation(app: Express, options: EmailAutomationOp
 
   // Público: avisos exibidos no sino de notificações da área de membros
   app.get('/api/notices', async (_req, res) => {
-    res.setHeader('Cache-Control', 'no-store');
-    res.json({ notices: store.notices.slice(0, 15) });
+    // Cache de 3 min por instância + CDN: evita ler o banco a cada membro conectado
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=120, stale-while-revalidate=300');
+    if (noticesCache && Date.now() - noticesCache.at < 3 * 60 * 1000) {
+      res.json({ notices: noticesCache.notices });
+      return;
+    }
+    try {
+      let notices = await readJson<unknown[]>(NOTICES_KEY);
+      if (!notices) {
+        // Primeira vez: cria a chave pequena a partir do banco completo
+        await refreshStore();
+        notices = store.notices.slice(0, 15);
+        await writeJson(NOTICES_KEY, notices).catch(() => undefined);
+      }
+      noticesCache = { at: Date.now(), notices };
+      res.json({ notices });
+    } catch {
+      res.json({ notices: noticesCache?.notices || [] });
+    }
   });
 
   // ---------------------------------------------------------------------------

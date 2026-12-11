@@ -179,11 +179,16 @@ function summarizeModel(m: ModelItem) {
   };
 }
 
+let offersCache: { at: number; campaigns: DailyCampaignConfig[] } | null = null;
+
 async function loadOffers(): Promise<Record<OfferKind, CampaignOfferItem[]>> {
   let campaigns: DailyCampaignConfig[] = DEFAULT_DAILY_CAMPAIGNS;
-  try {
+  if (offersCache && Date.now() - offersCache.at < 10 * 60 * 1000) {
+    campaigns = offersCache.campaigns;
+  } else try {
     const stored = await readJson<{ campaigns?: DailyCampaignConfig[] }>('email-automation');
     if (stored?.campaigns && stored.campaigns.length === 3) campaigns = stored.campaigns;
+    offersCache = { at: Date.now(), campaigns };
   } catch {
     // usa as ofertas padrão
   }
