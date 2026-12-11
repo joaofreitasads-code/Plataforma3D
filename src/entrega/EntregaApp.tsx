@@ -1,11 +1,8 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { Loader2, Bookmark, Lock } from 'lucide-react';
 import { DIGITAL_PRODUCTS, type DigitalProduct } from '../data/digitalProducts';
-import { MINI_CATOLICOS_MODELS } from '../data/miniCatolicosModels';
 
-const KitLembrancinhasContent = lazy(() => import('../components/kit/KitContent'));
-const KeychainGenerator = lazy(() => import('../components/kit/gen/KeychainGenerator'));
-const TopperGenerator = lazy(() => import('../components/kit/gen/TopperGenerator'));
+const KitEmbalagens = lazy(() => import('../components/embalagens/KitEmbalagens'));
 
 async function sha256(text: string) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -27,16 +24,6 @@ const Loading = () => (
   <div className="p-10 flex items-center justify-center gap-2 text-sm text-neutral-400">
     <Loader2 className="w-4 h-4 animate-spin" /> Carregando...
   </div>
-);
-
-const Section: React.FC<{ title: string; subtitle: string; children: React.ReactNode }> = ({ title, subtitle, children }) => (
-  <section className="rounded-2xl bg-[#11141c] border border-[#222736] p-4 sm:p-6 space-y-4">
-    <div>
-      <h2 className="text-base font-black text-white">{title}</h2>
-      <p className="text-xs text-neutral-400">{subtitle}</p>
-    </div>
-    {children}
-  </section>
 );
 
 const EntregaApp: React.FC = () => {
@@ -95,24 +82,14 @@ const EntregaApp: React.FC = () => {
             </div>
 
             <Suspense fallback={<Loading />}>
-              {product.id === 'lembrancinhas' && <KitLembrancinhasContent models={MINI_CATOLICOS_MODELS} />}
-              {product.id === 'chaveiro' && (
-                <Section title="Gerador de Chaveiro com Nome" subtitle="Digite o nome, veja em 3D e baixe o STL. Pode gerar quantos quiser.">
-                  <KeychainGenerator />
-                </Section>
-              )}
-              {product.id === 'topo-bolo' && (
-                <Section title="Gerador de Topo de Bolo" subtitle="Escreva o nome ou a idade, ajuste o tamanho e baixe o STL com os palitos.">
-                  <TopperGenerator />
-                </Section>
-              )}
+              {product.id === 'embalagens' && <KitEmbalagens />}
             </Suspense>
           </>
         )}
       </main>
 
       <footer className="max-w-6xl mx-auto px-4 py-8 text-center text-[11px] text-neutral-600">
-        Central 3D • Os arquivos são gerados no seu próprio aparelho.
+        Central 3D • Seus arquivos são criados no seu próprio aparelho.
       </footer>
     </div>
   );
