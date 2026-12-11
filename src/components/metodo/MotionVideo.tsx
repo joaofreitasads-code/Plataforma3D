@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Play, Pause, SkipBack, SkipForward, Maximize, Minimize, Check, X, Lightbulb, AlertTriangle, Wrench, ArrowRight, ShieldCheck, Sparkles, RotateCcw } from 'lucide-react';
+import { Play, Pause, SkipBack, SkipForward, Maximize, Minimize, Check, X, Lightbulb, AlertTriangle, Wrench, ArrowRight, ShieldCheck, Sparkles, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { Rocket, Store, ShoppingBag, Search, Calculator, Camera, Package, TrendingUp } from 'lucide-react';
 import { ALL_LESSONS, MODULES, TOTAL_MINUTES, type Block, type Module } from './content';
 import { StoreScene } from './Scenes';
@@ -528,6 +528,36 @@ export const MotionVideo: React.FC<{
   const last = useRef<number | null>(null);
   const ended = useRef(false);
   const hideTimer = useRef<number | undefined>(undefined);
+  const audio = useRef<HTMLAudioElement>(null);
+  const [muted, setMuted] = useState(() => {
+    try {
+      return localStorage.getItem('mv-muted') === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    const a = audio.current;
+    if (!a) return;
+    a.volume = MUSIC_VOLUME;
+    if (playing && !muted) a.play().catch(() => {});
+    else a.pause();
+  }, [playing, muted]);
+
+  useEffect(() => {
+    if (t === 0 && audio.current) audio.current.currentTime = 0;
+  }, [t]);
+
+  const toggleMute = () =>
+    setMuted((m) => {
+      try {
+        localStorage.setItem('mv-muted', m ? '0' : '1');
+      } catch {
+        /* ignore */
+      }
+      return !m;
+    });
 
   useEffect(() => {
     if (!playing) {
@@ -632,6 +662,7 @@ export const MotionVideo: React.FC<{
 .mv-blob{position:absolute;width:60cqw;height:60cqw;border-radius:50%;filter:blur(8cqw);opacity:.35;transition:left 1.2s ease,top 1.2s ease;animation:mvDrift 9s ease-in-out infinite alternate}
 .mv-paused .mv-blob{animation-play-state:paused}
 `}</style>
+      {!bare && <audio ref={audio} src={MUSIC_SRC} loop preload="none" />}
       <div className={playing ? '' : 'mv-paused'}>
         <div className="mv-blob" style={{ left: blobPos[0], top: blobPos[1], background: color }} />
         <div className="mv-blob" style={{ left: blobPos[2], top: blobPos[3], background: '#fb923c', opacity: 0.18 }} />
@@ -662,7 +693,7 @@ export const MotionVideo: React.FC<{
           </span>
           <span className="relative mt-[2cqw] text-white font-extrabold text-[clamp(13px,2.4cqw,22px)]">{title || 'Assistir'}</span>
           <span className="relative mt-[0.6cqw] text-white/60 text-[clamp(11px,1.6cqw,15px)] font-semibold">
-            Videoaula animada • {fmt(starts.total)} • sem áudio
+            Videoaula animada • {fmt(starts.total)} • com trilha suave
           </span>
         </button>
       )}
@@ -719,6 +750,9 @@ export const MotionVideo: React.FC<{
                 {fmt(t)} / {fmt(starts.total)}
               </span>
               <span className="flex-1" />
+              <button type="button" onClick={toggleMute} className="w-9 h-9 rounded-full hover:bg-white/15 flex items-center justify-center" aria-label={muted ? 'Ativar música' : 'Silenciar música'}>
+                {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              </button>
               <button type="button" onClick={() => setRate((r) => (r === 1 ? 1.25 : r === 1.25 ? 1.5 : r === 1.5 ? 0.75 : 1))} className="h-8 px-2.5 rounded-full hover:bg-white/15 text-[12px] font-bold" aria-label="Velocidade">
                 {String(rate).replace('.', ',')}x
               </button>
@@ -737,5 +771,8 @@ export const MotionVideo: React.FC<{
     </div>
   );
 };
+
+export const MUSIC_SRC = '/audio/trilha-metodo.mp3';
+const MUSIC_VOLUME = 0.18;
 
 export const totalDuration = (scenes: Scene[]) => scenes.reduce((a, s) => a + s.dur, 0);
