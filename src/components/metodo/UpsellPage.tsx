@@ -49,6 +49,16 @@ const A = "/upsell";
 const INSTALLMENTS = 12;
 const INSTALLMENT_VALUE = "16,41";
 
+/* Downsell "última chance" (/metodo-ultima-chance) */
+const DOWNSELL_MINUTES = 10;
+const DOWNSELL_KEY = "metodo-downsell-start";
+const DOWNSELL_PRICE = "R$ 97";
+/** Link de checkout do Método por R$ 97. Vazio = botão aguardando o link. */
+const DOWNSELL_CHECKOUT = "";
+/** Parcelamento do downsell, ex.: "12x de R$ 9,74". Vazio = não mostra parcelas. */
+const DOWNSELL_INSTALLMENTS = "";
+const DOWNSELL_URL = "/metodo-ultima-chance";
+
 const ICONS: Record<Module["icon"], typeof Rocket> = {
   rocket: Rocket,
   shield: ShieldCheck,
@@ -149,18 +159,18 @@ const FAQ: Array<[string, string]> = [
   ],
 ];
 
-function useCountdown(enabled: boolean) {
+function useCountdown(enabled: boolean, key: string, minutes: number) {
   const [left, setLeft] = useState(() => {
     if (!enabled) return 0;
     let start = Date.now();
     try {
-      const saved = Number(localStorage.getItem(START_KEY));
+      const saved = Number(localStorage.getItem(key));
       if (saved && saved <= Date.now()) start = saved;
-      else localStorage.setItem(START_KEY, String(start));
+      else localStorage.setItem(key, String(start));
     } catch {
       /* sem armazenamento: conta a partir de agora */
     }
-    return Math.max(0, start + OFFER_MINUTES * 60000 - Date.now());
+    return Math.max(0, start + minutes * 60000 - Date.now());
   });
   useEffect(() => {
     if (left <= 0) return;
@@ -195,18 +205,35 @@ const Eyebrow: React.FC<{ children: React.ReactNode; color?: string }> = ({
 /**
  * Página do Método. mode 'upsell' (/metodo-oferta): logo depois de uma compra, com contador.
  * mode 'sales' (/metodo-ml-shopee): a mesma página, sem contador nem avisos de pedido.
+ * mode 'downsell' (/metodo-ultima-chance): última chance com R$ 100 de desconto por 10 minutos;
+ * quando o contador zera, o preço volta ao normal na mesma página.
  */
-const UpsellPage: React.FC<{ mode?: "upsell" | "sales" }> = ({
+const UpsellPage: React.FC<{ mode?: "upsell" | "sales" | "downsell" }> = ({
   mode = "upsell",
 }) => {
   const upsell = mode === "upsell";
+  const down = mode === "downsell";
+  const timed = upsell || down;
   const product = DIGITAL_PRODUCTS.find((p) => p.id === "metodo");
-  const url = product?.checkoutUrl || "";
-  const price = product?.price || "R$ 197";
-  const { left, mm, ss } = useCountdown(upsell);
+  const fullPrice = product?.price || "R$ 197";
+  const { left, mm, ss } = useCountdown(
+    timed,
+    down ? DOWNSELL_KEY : START_KEY,
+    down ? DOWNSELL_MINUTES : OFFER_MINUTES,
+  );
   const expired = left <= 0;
   /** Contador rodando: mostra a urgência. Depois que zera, a compra continua na mesma página. */
-  const urgent = upsell && !expired;
+  const urgent = timed && !expired;
+  /** Desconto de última chance valendo. */
+  const deal = down && !expired;
+  const url = deal ? DOWNSELL_CHECKOUT : product?.checkoutUrl || "";
+  const price = deal ? DOWNSELL_PRICE : fullPrice;
+  const inst = deal
+    ? DOWNSELL_INSTALLMENTS
+    : `${INSTALLMENTS}x de R$ ${INSTALLMENT_VALUE}`;
+  const ctaSub = deal
+    ? `De ${fullPrice} por apenas ${price}${inst ? ` ou ${inst}` : " à vista"}`
+    : `${inst} sem juros ou ${price} à vista`;
   const [declined, setDeclined] = useState(false);
   const [showBar, setShowBar] = useState(false);
   const [vsl, setVsl] = useState(false);
@@ -214,9 +241,11 @@ const UpsellPage: React.FC<{ mode?: "upsell" | "sales" }> = ({
   const [lapRef, lap] = useScrollProgress<HTMLDivElement>();
 
   useEffect(() => {
-    document.title = upsell
-      ? "Oferta exclusiva - Método Mercado Livre e Shopee 3D"
-      : "Método Mercado Livre e Shopee 3D - Venda suas peças impressas em 3D";
+    document.title = down
+      ? "Última chance - Método Mercado Livre e Shopee 3D por R$ 97"
+      : upsell
+        ? "Oferta exclusiva - Método Mercado Livre e Shopee 3D"
+        : "Método Mercado Livre e Shopee 3D - Venda suas peças impressas em 3D";
     document.body.style.background = "#05070d";
     const on = () => setShowBar(window.scrollY > 900);
     window.addEventListener("scroll", on, { passive: true });
@@ -268,20 +297,29 @@ const UpsellPage: React.FC<{ mode?: "upsell" | "sales" }> = ({
     className = "",
   }) => (
     <div className={`w-full max-w-xl mx-auto ${className}`}>
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fx-pulse fx-shine group flex flex-col items-center justify-center w-full rounded-2xl bg-gradient-to-b from-emerald-400 via-emerald-500 to-emerald-700 text-white px-6 py-4 ring-1 ring-emerald-300/50"
-      >
-        <span className="relative flex items-center gap-2 text-[17px] sm:text-[21px] font-extrabold tracking-tight text-center">
-          {label}{" "}
-          <ArrowRight className="w-5 h-5 shrink-0 group-hover:translate-x-1 transition-transform" />
-        </span>
-        <span className="relative text-[12.5px] font-semibold text-emerald-50/90 mt-0.5">
-          {INSTALLMENTS}x de R$ {INSTALLMENT_VALUE} sem juros ou {price} à vista
-        </span>
-      </a>
+      {!url ? (
+        <div className="flex flex-col items-center justify-center w-full rounded-2xl bg-white/10 ring-1 ring-white/15 text-white/80 px-6 py-4">
+          <span className="flex items-center gap-2 text-[16px] font-extrabold">
+            <Lock className="w-4 h-4" /> Link de pagamento em configuração
+          </span>
+          <span className="text-[12.5px] text-white/60 mt-0.5">{ctaSub}</span>
+        </div>
+      ) : (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="fx-pulse fx-shine group flex flex-col items-center justify-center w-full rounded-2xl bg-gradient-to-b from-emerald-400 via-emerald-500 to-emerald-700 text-white px-6 py-4 ring-1 ring-emerald-300/50"
+        >
+          <span className="relative flex items-center gap-2 text-[17px] sm:text-[21px] font-extrabold tracking-tight text-center">
+            {label}{" "}
+            <ArrowRight className="w-5 h-5 shrink-0 group-hover:translate-x-1 transition-transform" />
+          </span>
+          <span className="relative text-[12.5px] font-semibold text-emerald-50/90 mt-0.5">
+            {ctaSub}
+          </span>
+        </a>
+      )}
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mt-3 text-[12px] font-semibold text-slate-400">
         <span className="flex items-center gap-1">
           <Lock className="w-3.5 h-3.5" /> Compra segura
@@ -296,6 +334,62 @@ const UpsellPage: React.FC<{ mode?: "upsell" | "sales" }> = ({
     </div>
   );
 
+  const PriceBlock: React.FC<{ small?: boolean }> = ({ small }) =>
+    deal ? (
+      <div className="text-center">
+        <div className="text-[14px] text-slate-400">
+          De{" "}
+          <s className="text-slate-300 decoration-rose-500 decoration-2">
+            {fullPrice}
+          </s>{" "}
+          por apenas
+        </div>
+        <div className="flex items-start justify-center gap-1 mt-1 fx-glow-text">
+          <span
+            className={`font-extrabold text-amber-300 ${small ? "text-[22px] mt-3" : "text-[26px] sm:text-[30px] mt-4"}`}
+          >
+            R$
+          </span>
+          <span
+            className={`font-extrabold leading-none tracking-tight bg-gradient-to-b from-white to-amber-200 bg-clip-text text-transparent ${small ? "text-[72px] sm:text-[86px]" : "text-[92px] sm:text-[116px]"}`}
+          >
+            {price.replace(/[^\d,]/g, "")}
+          </span>
+        </div>
+        <div className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-500 text-white text-[13px] font-extrabold shadow-[0_0_24px_rgba(244,63,94,.6)]">
+          Você economiza R$ 100
+        </div>
+        <div className="text-[13.5px] text-slate-400 mt-2">
+          {inst ? `ou ${inst} • ` : ""}pagamento único, acesso vitalício
+        </div>
+      </div>
+    ) : (
+      <div className="text-center">
+        <div className="text-[14px] text-slate-400">
+          Acesso vitalício a tudo por apenas
+        </div>
+        <div className="flex items-start justify-center gap-1.5 mt-1 fx-glow-text">
+          <span
+            className={`font-extrabold text-amber-300 ${small ? "text-[18px] sm:text-[24px] mt-3 sm:mt-4" : "text-[20px] sm:text-[26px] mt-4 sm:mt-6"}`}
+          >
+            {INSTALLMENTS}x de R$
+          </span>
+          <span
+            className={`font-extrabold leading-none tracking-tight bg-gradient-to-b from-white to-amber-200 bg-clip-text text-transparent ${small ? "text-[60px] sm:text-[76px]" : "text-[78px] sm:text-[100px]"}`}
+          >
+            {INSTALLMENT_VALUE}
+          </span>
+        </div>
+        <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 ring-1 ring-emerald-400/40 text-emerald-300 text-[13px] font-extrabold">
+          <Check className="w-3.5 h-3.5" /> SEM JUROS
+        </div>
+        <div className="text-[13.5px] text-slate-400 mt-2">
+          ou <b className="text-white">{price}</b> à vista • pagamento único,
+          sem mensalidade
+        </div>
+      </div>
+    );
+
   const Decline: React.FC = () =>
     declined ? (
       <div className="max-w-xl mx-auto mt-6 rounded-2xl bg-white/5 ring-1 ring-white/10 p-5 text-center text-[14px] text-slate-300">
@@ -306,11 +400,14 @@ const UpsellPage: React.FC<{ mode?: "upsell" | "sales" }> = ({
     ) : (
       <button
         type="button"
-        onClick={() => setDeclined(true)}
+        onClick={() =>
+          upsell ? window.location.assign(DOWNSELL_URL) : setDeclined(true)
+        }
         className="block mx-auto mt-6 text-[13px] text-slate-500 underline underline-offset-4 hover:text-slate-300 max-w-md text-center"
       >
-        Não, obrigado. Prefiro continuar tentando sozinho, sem saber se estou
-        tendo lucro.
+        {deal
+          ? `Não, obrigado. Prefiro perder o desconto de R$ 100.`
+          : "Não, obrigado. Prefiro continuar tentando sozinho, sem saber se estou tendo lucro."}
       </button>
     );
 
@@ -331,22 +428,32 @@ ${FX_CSS}
       <div className="fx-grain" aria-hidden />
 
       {/* barra de urgência */}
-      {upsell && (
+      {timed && (
         <div className="sticky top-0 z-50 bg-gradient-to-r from-rose-600 via-red-600 to-orange-600 text-white shadow-[0_10px_30px_-10px_rgba(225,29,72,.7)]">
           <div className="max-w-5xl mx-auto px-3 py-2.5 flex items-center justify-center gap-2.5 text-[12.5px] sm:text-[14px] font-bold text-center">
             {expired ? (
               <span>
-                O tempo acabou, mas você ainda pode garantir seu acesso aqui
-                embaixo.
+                {down
+                  ? "O desconto acabou. Você ainda pode garantir pelo valor normal aqui embaixo."
+                  : "O tempo acabou, mas você ainda pode garantir seu acesso aqui embaixo."}
               </span>
             ) : (
               <>
                 <AlertTriangle className="w-4 h-4 shrink-0 fx-blink" />
                 <span>
-                  <span className="hidden sm:inline">
-                    Oferta exclusiva desta página.{" "}
-                  </span>
-                  Esta oferta some em
+                  {down ? (
+                    <>
+                      <span className="hidden sm:inline">Última chance: </span>
+                      R$ 100 de desconto acaba em
+                    </>
+                  ) : (
+                    <>
+                      <span className="hidden sm:inline">
+                        Oferta exclusiva desta página.{" "}
+                      </span>
+                      Esta oferta some em
+                    </>
+                  )}
                 </span>
                 <Timer />
               </>
@@ -374,11 +481,11 @@ ${FX_CSS}
         </div>
 
         {/* etapas */}
-        {upsell && (
+        {timed && (
           <div className="max-w-xl mx-auto px-4 pt-5 flex items-center justify-between text-[11px] sm:text-[12px] font-bold">
             {[
               ["Pedido confirmado", "done"],
-              ["Oferta única", "now"],
+              [down ? "Última chance" : "Oferta única", "now"],
               ["Seu acesso", "next"],
             ].map(([t, st], i) => (
               <React.Fragment key={t}>
@@ -406,25 +513,53 @@ ${FX_CSS}
           <Reveal v="scale">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400 text-slate-900 text-[12px] sm:text-[13px] font-extrabold uppercase tracking-wide shadow-[0_0_40px_rgba(251,191,36,.5)]">
               <Sparkles className="w-3.5 h-3.5" />{" "}
-              {upsell
-                ? "Espere! Não feche esta página"
-                : "Para quem tem impressora 3D"}
+              {deal
+                ? "Última chance • R$ 100 de desconto"
+                : timed
+                  ? "Espere! Não feche esta página"
+                  : "Para quem tem impressora 3D"}
             </span>
           </Reveal>
           <h1
             className="text-[31px] sm:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.05] mt-6 max-w-4xl mx-auto"
             style={{ perspective: 600 }}
           >
-            <WordReveal text="Você já tem a impressora 3D. Agora falta o que faz ela" />
-            <WordReveal
-              text="colocar dinheiro no seu bolso."
-              start={0.95}
-              className="bg-gradient-to-r from-amber-200 via-amber-300 to-orange-400 bg-clip-text text-transparent pb-1"
-            />
+            {deal ? (
+              <>
+                <WordReveal text="Espere! Última chance de ter o Método completo por" />
+                <WordReveal
+                  text="apenas R$ 97."
+                  start={0.75}
+                  className="bg-gradient-to-r from-amber-200 via-amber-300 to-orange-400 bg-clip-text text-transparent pb-1"
+                />
+              </>
+            ) : (
+              <>
+                <WordReveal text="Você já tem a impressora 3D. Agora falta o que faz ela" />
+                <WordReveal
+                  text="colocar dinheiro no seu bolso."
+                  start={0.95}
+                  className="bg-gradient-to-r from-amber-200 via-amber-300 to-orange-400 bg-clip-text text-transparent pb-1"
+                />
+              </>
+            )}
           </h1>
           <Reveal v="blur" d={1.2}>
             <p className="text-[16px] sm:text-[19px] text-slate-300 mt-5 max-w-2xl mx-auto leading-relaxed">
-              {urgent ? (
+              {deal ? (
+                <>
+                  Talvez {fullPrice} não fosse o momento, e tudo bem. Antes de
+                  você ir, liberamos o{" "}
+                  <b className="text-white">
+                    mesmo curso completo com R$ 100 de desconto
+                  </b>
+                  : as mesmas aulas, ferramentas e garantia, por{" "}
+                  <b className="text-white">
+                    {price}, só nos próximos {DOWNSELL_MINUTES} minutos
+                  </b>
+                  . Depois disso, o preço volta para {fullPrice}.
+                </>
+              ) : urgent ? (
                 <>
                   Seu pedido está confirmado. Antes de ir, liberamos para você,{" "}
                   <b className="text-white">
@@ -433,7 +568,7 @@ ${FX_CSS}
                   , o passo a passo completo para vender suas peças 3D todos os
                   dias no Mercado Livre e na Shopee.
                 </>
-              ) : upsell ? (
+              ) : timed ? (
                 <>
                   Seu pedido está confirmado. Antes de ir, conheça o passo a
                   passo completo para vender suas peças 3D todos os dias no
@@ -506,7 +641,7 @@ ${FX_CSS}
 
           <Reveal d={0.2} className="mt-16 sm:mt-20">
             <Cta />
-            {upsell && <Decline />}
+            {timed && <Decline />}
           </Reveal>
         </div>
       </section>
@@ -926,8 +1061,8 @@ ${FX_CSS}
           <Reveal v="blur" className="mt-7">
             <p className="text-[16px] sm:text-[19px] text-slate-300 leading-relaxed">
               Com a impressora que <b className="text-white">você já tem</b>.
-              Perto disso, {INSTALLMENTS}x de R$ {INSTALLMENT_VALUE} é o
-              investimento mais barato que você vai fazer na sua impressão 3D.
+              Perto disso, {deal ? price : inst} é o investimento mais barato
+              que você vai fazer na sua impressão 3D.
             </p>
             <p className="mt-3 text-[12px] text-slate-500">
               Exemplo ilustrativo para mostrar a conta. Não é promessa de ganho:
@@ -972,23 +1107,8 @@ ${FX_CSS}
                     </Reveal>
                   ))}
                 </div>
-                <div className="mt-8 text-[14px] text-slate-400">
-                  Acesso vitalício a tudo por apenas
-                </div>
-                <div className="flex items-start justify-center gap-1.5 mt-1 fx-glow-text">
-                  <span className="text-[20px] sm:text-[26px] font-extrabold text-amber-300 mt-4 sm:mt-6">
-                    {INSTALLMENTS}x de R$
-                  </span>
-                  <span className="text-[78px] sm:text-[100px] font-extrabold leading-none tracking-tight bg-gradient-to-b from-white to-amber-200 bg-clip-text text-transparent">
-                    {INSTALLMENT_VALUE}
-                  </span>
-                </div>
-                <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 ring-1 ring-emerald-400/40 text-emerald-300 text-[13px] font-extrabold">
-                  <Check className="w-3.5 h-3.5" /> SEM JUROS
-                </div>
-                <div className="text-[13.5px] text-slate-400 mt-2 mb-7">
-                  ou <b className="text-white">{price}</b> à vista • pagamento
-                  único, sem mensalidade
+                <div className="mt-8 mb-7">
+                  <PriceBlock />
                 </div>
                 <Cta />
               </div>
@@ -1006,13 +1126,28 @@ ${FX_CSS}
               <div className="relative">
                 <Clock className="w-10 h-10 mx-auto" />
                 <h2 className="text-[26px] sm:text-[38px] font-extrabold tracking-tight leading-tight mt-3">
-                  Por que só nesta página?
+                  {down ? "Por que tão barato?" : "Por que só nesta página?"}
                 </h2>
                 <p className="text-[15.5px] sm:text-[18px] text-white/90 mt-3 leading-relaxed max-w-xl mx-auto">
-                  Esta oferta foi preparada para quem acabou de comprar na
-                  Central 3D e aparece{" "}
-                  <b className="text-white">logo depois da compra</b>. Aproveite
-                  enquanto o contador está rodando e comece hoje mesmo.
+                  {down ? (
+                    <>
+                      Porque você acabou de comprar na Central 3D e a gente
+                      prefere ver você começando agora, com desconto, do que
+                      ficando sem o método. Quando o contador zerar,{" "}
+                      <b className="text-white">
+                        o preço volta para {fullPrice}
+                      </b>
+                      .
+                    </>
+                  ) : (
+                    <>
+                      Esta oferta foi preparada para quem acabou de comprar na
+                      Central 3D e aparece{" "}
+                      <b className="text-white">logo depois da compra</b>.
+                      Aproveite enquanto o contador está rodando e comece hoje
+                      mesmo.
+                    </>
+                  )}
                 </p>
                 <div className="mt-7">
                   <div className="text-[12px] font-extrabold tracking-[0.2em] uppercase text-white/80 mb-2">
@@ -1081,7 +1216,16 @@ ${FX_CSS}
             </h2>
           </Reveal>
           <div className="mt-7 space-y-3">
-            {FAQ.filter((_, k) => upsell || k > 0).map(([q, a], i) => (
+            {(down
+              ? ([
+                  [
+                    "É o mesmo curso da oferta anterior?",
+                    `Sim. As mesmas ${ALL_LESSONS.length} aulas, as 6 ferramentas, acesso vitalício e garantia de 7 dias. Só o preço é menor: ${DOWNSELL_PRICE} enquanto o contador estiver rodando.`,
+                  ],
+                  ...FAQ.slice(1),
+                ] as Array<[string, string]>)
+              : FAQ.filter((_, k) => upsell || k > 0)
+            ).map(([q, a], i) => (
               <Reveal key={q} d={0.05 * i}>
                 <div className="rounded-2xl bg-white/[0.04] ring-1 ring-white/10">
                   <button
@@ -1128,30 +1272,19 @@ ${FX_CSS}
               .
             </h2>
             <p className="text-[16px] sm:text-[19px] text-slate-300 mt-4">
-              {urgent
-                ? "Daqui a alguns minutos o contador zera. Sua impressora já está pronta. Falta você."
-                : "Sua impressora já está pronta. Falta só o método certo. Comece hoje."}
+              {deal
+                ? `Quando o contador zerar, o preço volta para ${fullPrice}. Sua impressora já está pronta. Falta você.`
+                : urgent
+                  ? "Daqui a alguns minutos o contador zera. Sua impressora já está pronta. Falta você."
+                  : "Sua impressora já está pronta. Falta só o método certo. Comece hoje."}
             </p>
           </Reveal>
           <Reveal v="scale" d={0.15} className="mt-9">
-            <div className="text-[13px] text-slate-400">
-              Acesso vitalício por apenas
-            </div>
-            <div className="flex items-start justify-center gap-1.5 mt-1 text-amber-300 fx-glow-text">
-              <span className="text-[18px] sm:text-[24px] font-extrabold mt-3 sm:mt-4">
-                {INSTALLMENTS}x de R$
-              </span>
-              <span className="text-[60px] sm:text-[76px] font-extrabold leading-none">
-                {INSTALLMENT_VALUE}
-              </span>
-            </div>
-            <div className="text-[13.5px] text-slate-400 mt-2">
-              sem juros • ou <b className="text-white">{price}</b> à vista
-            </div>
+            <PriceBlock small />
             <div className="mt-8">
               <Cta label="QUERO O MÉTODO AGORA" />
             </div>
-            {upsell && <Decline />}
+            {timed && <Decline />}
           </Reveal>
         </div>
       </section>
@@ -1171,7 +1304,16 @@ ${FX_CSS}
           <div className="max-w-xl mx-auto flex items-center gap-3">
             <div className="leading-tight">
               <div className="text-[15px] font-extrabold whitespace-nowrap">
-                {INSTALLMENTS}x R$ {INSTALLMENT_VALUE}
+                {deal ? (
+                  <>
+                    <s className="text-[11px] text-slate-500 mr-1">
+                      {fullPrice}
+                    </s>
+                    {price}
+                  </>
+                ) : (
+                  `${INSTALLMENTS}x R$ ${INSTALLMENT_VALUE}`
+                )}
               </div>
               {urgent ? (
                 <div className="text-[11px] text-rose-400 font-bold flex items-center gap-1">
@@ -1184,8 +1326,8 @@ ${FX_CSS}
               )}
             </div>
             <a
-              href={url}
-              target="_blank"
+              href={url || "#oferta"}
+              target={url ? "_blank" : undefined}
               rel="noopener noreferrer"
               className="fx-shine flex-1 h-12 rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-extrabold text-[15px] flex items-center justify-center gap-1.5"
             >

@@ -9,7 +9,8 @@ const UpsellPage = lazy(() => import('../components/metodo/UpsellPage'));
 
 const pathNow = () => window.location.pathname.replace(/\/+$/, '');
 const isUpsellPage = () => pathNow() === '/metodo-oferta';
-const isSalesPage = () => pathNow() === '/metodo-ml-shopee' || isUpsellPage();
+const isDownsellPage = () => pathNow() === '/metodo-ultima-chance';
+const isSalesPage = () => pathNow() === '/metodo-ml-shopee' || isUpsellPage() || isDownsellPage();
 
 async function sha256(text: string) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -50,7 +51,7 @@ const EntregaApp: React.FC = () => {
   if (isSalesPage()) {
     return (
       <Suspense fallback={<Loading />}>
-        <UpsellPage mode={isUpsellPage() ? 'upsell' : 'sales'} />
+        <UpsellPage mode={isUpsellPage() ? 'upsell' : isDownsellPage() ? 'downsell' : 'sales'} />
       </Suspense>
     );
   }
