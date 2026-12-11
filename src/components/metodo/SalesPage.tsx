@@ -269,9 +269,14 @@ const SalesPage: React.FC = () => {
               ))}
             </ul>
             <div className="mt-8">
-              <div className="text-[13px] text-slate-500 font-semibold">Pagamento único</div>
-              <div className="text-[56px] sm:text-[64px] font-extrabold tracking-tight leading-none mt-1">{price}</div>
-              <div className="text-[13px] text-slate-500 mt-2">ou parcelado no cartão, conforme as opções do checkout</div>
+              <div className="text-[13px] text-slate-500 font-semibold">Acesso vitalício por apenas</div>
+              <div className="flex items-start justify-center gap-1.5 mt-1">
+                <span className="text-[20px] font-extrabold mt-3">12x de R$</span>
+                <span className="text-[56px] sm:text-[64px] font-extrabold tracking-tight leading-none">16,41</span>
+              </div>
+              <div className="text-[13.5px] text-slate-500 mt-2">
+                sem juros • ou <b className="text-slate-900">{price}</b> à vista
+              </div>
             </div>
             <div className="mt-7">
               <Cta big className="w-full" />
