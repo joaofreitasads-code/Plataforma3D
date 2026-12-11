@@ -11,7 +11,7 @@
  * Para começar a vender: cole o link do checkout em `checkoutUrl`.
  */
 export interface DigitalProduct {
-  id: 'embalagens';
+  id: 'embalagens' | 'filament';
   /** Parte legível do link de entrega: /entrega/<slug>/<código> */
   slug: string;
   title: string;
@@ -43,5 +43,25 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
       'Imagem da embalagem montada para divulgar no Instagram',
     ],
     tokenHash: 'a617d0d6f63974511d87bf4451d1cbd558b86c4da7d0c49ec9954b9341dde947',
+  },
+  {
+    id: 'filament',
+    slug: 'prime-filament',
+    title: 'Prime Filament',
+    price: 'R$ 37',
+    checkoutUrl: '',
+    cover: '/produtos/prime-filament.webp',
+    pitch:
+      'O app de controle de estoque de filamentos: veja quanto tem de cada cor, dê baixa no que imprimir, saiba o custo de cada peça e receba a lista de compras pronta. Funciona no celular e no computador.',
+    includes: [
+      'Painel com estoque em kg, dinheiro parado e consumo do mês',
+      'Prateleira visual com o nível de cada carretel',
+      'Baixa por gramas do fatiador ou pesando na balança',
+      'Lista de compras automática e envio pelo WhatsApp',
+      'Etiquetas em PDF para os carretéis, com temperaturas',
+      'Calculadora de preço da peça (filamento, energia e lucro)',
+      'Guia de materiais, histórico, planilha e backup',
+    ],
+    tokenHash: 'bb77f7f525217b3a478676fa849cca8847981b0f7bc741c7e02117ec802ce6fb',
   },
 ];

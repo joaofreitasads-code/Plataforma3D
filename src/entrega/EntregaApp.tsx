@@ -3,6 +3,7 @@ import { Loader2, Bookmark, Lock } from 'lucide-react';
 import { DIGITAL_PRODUCTS, type DigitalProduct } from '../data/digitalProducts';
 
 const KitEmbalagens = lazy(() => import('../components/embalagens/KitEmbalagens'));
+const PrimeFilament = lazy(() => import('../components/filament/PrimeFilament'));
 
 async function sha256(text: string) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -38,6 +39,14 @@ const EntregaApp: React.FC = () => {
   useEffect(() => {
     if (product) document.title = `${product.title} - Central 3D`;
   }, [product]);
+
+  if (product?.id === 'filament') {
+    return (
+      <Suspense fallback={<Loading />}>
+        <PrimeFilament />
+      </Suspense>
+    );
+  }
 
   return (
     <div className="min-h-screen font-['Montserrat',sans-serif] bg-[radial-gradient(ellipse_at_top,_#1b1408_0%,_#0b0c0e_55%)]">
