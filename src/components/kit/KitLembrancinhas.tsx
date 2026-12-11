@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, ExternalLink, Lock, Mail } from 'lucide-react';
+import { Check, ExternalLink, Lock, LockOpen, Mail } from 'lucide-react';
 import { DIGITAL_PRODUCTS } from '../../data/digitalProducts';
 
 /**
@@ -21,7 +21,21 @@ export const FerramentasVitrine: React.FC = () => {
       {DIGITAL_PRODUCTS.map((p) => (
         <article key={p.id} className={`rounded-2xl bg-[#11141c] border border-[#222736] overflow-hidden ${single ? 'grid grid-cols-1 lg:grid-cols-2' : 'flex flex-col'}`}>
           <div className={`relative ${single ? 'bg-[#e6dfd3] flex items-center' : ''}`}>
-            {p.locked ? (
+            {p.unlocked ? (
+              <a href={p.checkoutUrl} target="_blank" rel="noopener noreferrer" className="group block relative" aria-label={`Acessar ${p.title}`}>
+                <img
+                  src={p.cover}
+                  alt={p.title}
+                  loading="lazy"
+                  className={`w-full aspect-[16/10] bg-[#020617] ${p.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`}
+                />
+                <span className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <span className="w-14 h-14 rounded-full bg-emerald-500 border-2 border-white/80 flex items-center justify-center shadow-[0_0_24px_rgba(16,185,129,0.8)] group-hover:scale-110 transition">
+                    <LockOpen className="w-7 h-7 text-white" />
+                  </span>
+                </span>
+              </a>
+            ) : p.locked ? (
               <a href={p.checkoutUrl} target="_blank" rel="noopener noreferrer" className="group block relative" aria-label={`Desbloquear ${p.title}`}>
                 <img
                   src={p.cover}
@@ -42,9 +56,15 @@ export const FerramentasVitrine: React.FC = () => {
             ) : (
               <img src={p.cover} alt={p.title} loading="lazy" className={`w-full aspect-[16/10] bg-[#0d0f14] ${p.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`} />
             )}
-            <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-[#facc15]/60 text-[#facc15] text-[10px] font-black uppercase flex items-center gap-1 pointer-events-none">
-              <Lock className="w-3 h-3" /> {p.price || 'Bloqueado'}
-            </span>
+            {p.unlocked ? (
+              <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-emerald-500/90 border border-emerald-300 text-white text-[10px] font-black uppercase flex items-center gap-1 pointer-events-none">
+                <LockOpen className="w-3 h-3" /> Liberado para você
+              </span>
+            ) : (
+              <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-[#facc15]/60 text-[#facc15] text-[10px] font-black uppercase flex items-center gap-1 pointer-events-none">
+                <Lock className="w-3 h-3" /> {p.price || 'Bloqueado'}
+              </span>
+            )}
           </div>
           <div className="p-4 sm:p-5 flex-1 flex flex-col gap-3">
             <h3 className={`${single ? 'text-2xl' : 'text-lg'} font-black text-white leading-tight`}>{p.title}</h3>
@@ -56,7 +76,16 @@ export const FerramentasVitrine: React.FC = () => {
                 </li>
               ))}
             </ul>
-            {p.salesUrl ? (
+            {p.unlocked ? (
+              <a
+                href={p.checkoutUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-black uppercase flex items-center justify-center gap-2"
+              >
+                <LockOpen className="w-4 h-4" /> Acessar aplicativos <ExternalLink className="w-4 h-4" />
+              </a>
+            ) : p.salesUrl ? (
               <a
                 href={p.salesUrl}
                 target="_blank"
