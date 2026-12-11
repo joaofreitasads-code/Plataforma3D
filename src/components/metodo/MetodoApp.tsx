@@ -341,7 +341,7 @@ const MetodoApp: React.FC = () => {
         </div>
         <h1 className="text-[28px] sm:text-[36px] font-extrabold tracking-tight text-slate-900 leading-[1.12]">{l.title}</h1>
         <p className="text-[15.5px] text-slate-500 mt-2">{l.summary}</p>
-        <div className="flex items-center gap-4 mt-3 text-[12.5px] text-slate-400 font-semibold">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 whitespace-nowrap mt-3 text-[12.5px] text-slate-400 font-semibold">
           <span className="flex items-center gap-1.5">
             <Clock className="w-4 h-4" /> {l.minutes} min
           </span>
