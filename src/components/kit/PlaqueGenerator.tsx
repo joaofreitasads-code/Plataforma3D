@@ -100,11 +100,12 @@ export const PlaqueGenerator: React.FC<{ preset?: PlaquePreset | null }> = ({ pr
         widthMm,
         border,
         hole,
+        boldenMm: fontId === 'elegante' ? 0.3 : 0,
       });
     } catch {
       return null;
     }
-  }, [fonts, line1, line2, widthMm, border, hole]);
+  }, [fonts, fontId, line1, line2, widthMm, border, hole]);
 
   // Prévia 3D
   useEffect(() => {

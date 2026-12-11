@@ -13,7 +13,7 @@ export const KeychainGenerator: React.FC = () => {
   const result: SilhouetteResult | null = useMemo(() => {
     if (!fonts) return null;
     try {
-      return buildKeychain({ text: text.slice(0, 20), font: fonts[0], textWidthMm: width, baseThicknessMm: thick });
+      return buildKeychain({ text: text.slice(0, 20), font: fonts[0], textWidthMm: width, baseThicknessMm: thick, boldenMm: fontId === 'elegante' ? 0.3 : 0 });
     } catch {
       return null;
     }
@@ -50,6 +50,11 @@ export const KeychainGenerator: React.FC = () => {
         {result && (
           <div className="text-[11px] text-neutral-400">
             Tamanho final: <strong className="text-white">{result.widthMm.toFixed(0)} × {result.heightMm.toFixed(0)} mm</strong>, {result.totalThicknessMm.toFixed(1).replace('.', ',')} mm de espessura.
+          </div>
+        )}
+        {result && result.heightMm < 15 && (
+          <div className="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl p-2.5">
+            ⚠️ Nome comprido: as letras ficaram pequenas. Aumente a largura ou use só o primeiro nome.
           </div>
         )}
         <DownloadButtons base={result?.base} text={result?.text} fileBase={`chaveiro-${slug(text, 'nome')}`} label="Baixar STL do chaveiro" />
