@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useRef, useDeferredValue, useCallb
 import { useBroadcastNotices } from '../hooks/useBroadcastNotices';
 import {
   Search, Bell, Heart, Menu, X, Box, LogOut,
-  Crown, Download, ExternalLink, User, Trophy, Lock, Rocket, ArrowRight, Layers
+  Crown, Download, ExternalLink, User, Trophy, Lock, LockOpen, Rocket, ArrowRight, Layers
 } from 'lucide-react';
 import { ModelItem, VIP_DRIVE_MAIN_URL } from '../data/catalogMeta';
 import { FRONT_DASHBOARD_MODELS } from '../data/frontDashboardModels';
@@ -621,6 +621,43 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           {/* VIEW: CATALOG */}
           {activeTab === 'catalog' && (
             <div className="space-y-8">
+              {/* Combo Maker 3D (liberado) */}
+              <a
+                href="https://aplicativos3d.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative flex flex-col sm:flex-row items-center gap-5 sm:gap-8 rounded-3xl border border-[#2b4bff]/40 bg-gradient-to-r from-[#060b24] via-[#0a1238] to-[#060b24] p-4 sm:p-6 overflow-hidden shadow-[0_0_40px_rgba(43,75,255,0.25)] hover:border-[#facc15]/70 hover:shadow-[0_0_50px_rgba(250,204,21,0.25)] transition-all"
+              >
+                <div className="relative w-full max-w-[340px] sm:w-64 sm:max-w-none shrink-0 rounded-2xl overflow-hidden border border-[#2b4bff]/40">
+                  <img
+                    src="/combo-maker-3d.webp"
+                    alt="Combo Maker 3D: Gestão Financeira 3D, Vitrine 3D PRO, PrintMaster 3D e ModelaAI 3D"
+                    width={800}
+                    height={800}
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-300"
+                  />
+                  <div className="absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-emerald-500 border-2 border-white/80 flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.8)]">
+                    <LockOpen className="w-7 h-7 text-white" />
+                  </div>
+                </div>
+                <div className="flex-1 space-y-3 text-center sm:text-left">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 text-xs font-black uppercase tracking-wider">
+                    <LockOpen className="w-3.5 h-3.5" /> Desbloqueado para você
+                  </div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                    Combo Maker <span className="text-[#facc15]">3D</span>
+                  </h2>
+                  <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed max-w-xl">
+                    Gestão Financeira 3D, Vitrine 3D PRO, PrintMaster 3D e ModelaAI 3D: os 4 aplicativos liberados no seu acesso.
+                  </p>
+                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#facc15] text-black text-sm font-black uppercase group-hover:bg-[#fde047] transition-colors">
+                    <LockOpen className="w-4 h-4" /> Acessar aplicativos <ExternalLink className="w-4 h-4" />
+                  </span>
+                </div>
+              </a>
+
               {/* Top Hero Banner */}
               <div className="relative rounded-3xl bg-gradient-to-r from-[#141720] via-[#12151e] to-[#181b24] border border-[#222736] p-6 sm:p-8 overflow-hidden shadow-xl">
                 <div className="absolute left-1/3 -top-24 w-96 h-96 bg-[#ff5500]/10 rounded-full blur-3xl pointer-events-none" />
