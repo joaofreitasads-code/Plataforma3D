@@ -408,7 +408,7 @@ ${FX_CSS}
               <Sparkles className="w-3.5 h-3.5" />{" "}
               {upsell
                 ? "Espere! Não feche esta página"
-                : "Para quem tem impressora 3D e quer vender"}
+                : "Para quem tem impressora 3D"}
             </span>
           </Reveal>
           <h1
