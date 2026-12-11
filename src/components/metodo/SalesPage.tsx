@@ -6,6 +6,7 @@ import {
 import { ALL_LESSONS, MODULES, TOTAL_MINUTES, type Module } from './content';
 import { StoreScene } from './Scenes';
 import { VideoEmbed } from './Video';
+import { MotionVideo, vslScenes } from './MotionVideo';
 import { DIGITAL_PRODUCTS } from '../../data/digitalProducts';
 
 /** Link do vídeo de vendas (YouTube, Vimeo, Drive ou .mp4). Vazio = mostra a ilustração. */
@@ -58,6 +59,14 @@ const SalesPage: React.FC = () => {
         <Lock className="w-4 h-4" /> Inscrições abrem em breve
       </span>
     );
+
+  if (window.location.hash === '#render') {
+    return (
+      <div className="fixed inset-0 bg-[#0b1222]">
+        <MotionVideo scenes={vslScenes(price)} bare autoPlay onEnd={() => ((window as unknown as { __mvDone: boolean }).__mvDone = true)} />
+      </div>
+    );
+  }
 
   return (
     <div className="sp-root bg-white text-slate-900" style={{ fontFamily: 'SPSans, system-ui, sans-serif' }}>
@@ -117,7 +126,13 @@ const SalesPage: React.FC = () => {
               </span>
             </div>
           </div>
-          <div>{SALES_VIDEO ? <VideoEmbed url={SALES_VIDEO} title="Conheça o método" /> : <StoreScene className="w-full max-w-[560px] mx-auto sp-float" />}</div>
+          <div>
+            {SALES_VIDEO ? (
+              <VideoEmbed url={SALES_VIDEO} title="Conheça o método" />
+            ) : (
+              <MotionVideo scenes={vslScenes(price)} title="Assista: conheça o método" poster={<StoreScene className="absolute inset-0 w-full h-full opacity-30" />} />
+            )}
+          </div>
         </div>
       </section>
 
