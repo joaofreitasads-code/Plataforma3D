@@ -17,7 +17,7 @@ export const FerramentasVitrine: React.FC = () => {
       </p>
     </div>
 
-    <div className={single ? 'grid grid-cols-1 gap-4' : 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4'}>
+    <div className={single ? 'grid grid-cols-1 gap-4' : 'grid grid-cols-1 md:grid-cols-2 gap-5'}>
       {DIGITAL_PRODUCTS.map((p) => (
         <article key={p.id} className={`rounded-2xl bg-[#11141c] border border-[#222736] overflow-hidden ${single ? 'grid grid-cols-1 lg:grid-cols-2' : 'flex flex-col'}`}>
           <div className={`relative ${single ? 'bg-[#e6dfd3] flex items-center' : ''}`}>
