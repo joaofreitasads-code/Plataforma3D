@@ -145,7 +145,7 @@ export function welcomeScenes(): Scene[] {
   ];
 }
 
-export function vslScenes(price = 'R$ 97'): Scene[] {
+export function vslScenes(price = 'R$ 197'): Scene[] {
   const tools: Array<[string, string]> = [
     ['Calculadora de preço', 'Lucro real no ML e na Shopee'],
     ['Gerador de títulos', 'Aparece na busca'],
