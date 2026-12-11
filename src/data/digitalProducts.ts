@@ -11,7 +11,7 @@
  * Para começar a vender: cole o link do checkout em `checkoutUrl`.
  */
 export interface DigitalProduct {
-  id: 'embalagens' | 'filament';
+  id: 'embalagens' | 'filament' | 'fichas';
   /** Parte legível do link de entrega: /entrega/<slug>/<código> */
   slug: string;
   title: string;
@@ -20,8 +20,12 @@ export interface DigitalProduct {
   cover: string;
   pitch: string;
   includes: string[];
-  /** SHA-256 do código secreto do link de entrega */
+  /** SHA-256 do código secreto do link de entrega ('' = produto externo, sem entrega aqui) */
   tokenHash: string;
+  /** Mostra cadeado: o clique leva para a página de venda externa */
+  locked?: boolean;
+  /** Capa quadrada: mostra inteira, sem cortar */
+  coverFit?: 'contain';
 }
 
 export const DIGITAL_PRODUCTS: DigitalProduct[] = [
@@ -63,5 +67,24 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
       'Guia de materiais, histórico, planilha e backup',
     ],
     tokenHash: 'bb77f7f525217b3a478676fa849cca8847981b0f7bc741c7e02117ec802ce6fb',
+  },
+  {
+    id: 'fichas',
+    slug: 'fichas-3d',
+    title: '+100 Fichas de Configuração 3D',
+    price: '',
+    checkoutUrl: 'https://fichas3d-six.vercel.app/',
+    cover: '/produtos/fichas-3d.webp',
+    coverFit: 'contain',
+    locked: true,
+    pitch:
+      'Mais de 100 fichas prontas com as configurações certas para cada filamento: é só copiar no fatiador e imprimir sem erro.',
+    includes: [
+      'Temperatura do bico e da mesa para cada material',
+      'Velocidade, altura de camada, retração e ventilação',
+      'PLA, PETG, ABS, ASA, TPU, fibra de carbono e muito mais',
+      'Acesso imediato e garantia de 14 dias',
+    ],
+    tokenHash: '',
   },
 ];

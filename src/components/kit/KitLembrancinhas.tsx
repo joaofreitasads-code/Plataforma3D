@@ -21,9 +21,25 @@ export const FerramentasVitrine: React.FC = () => {
       {DIGITAL_PRODUCTS.map((p) => (
         <article key={p.id} className={`rounded-2xl bg-[#11141c] border border-[#222736] overflow-hidden ${single ? 'grid grid-cols-1 lg:grid-cols-2' : 'flex flex-col'}`}>
           <div className={`relative ${single ? 'bg-[#e6dfd3] flex items-center' : ''}`}>
-            <img src={p.cover} alt={p.title} loading="lazy" className="w-full aspect-[16/10] object-cover bg-[#0d0f14]" />
-            <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-[#facc15]/60 text-[#facc15] text-[10px] font-black uppercase flex items-center gap-1">
-              <Lock className="w-3 h-3" /> {p.price}
+            {p.locked ? (
+              <a href={p.checkoutUrl} target="_blank" rel="noopener noreferrer" className="group block relative" aria-label={`Desbloquear ${p.title}`}>
+                <img
+                  src={p.cover}
+                  alt={p.title}
+                  loading="lazy"
+                  className={`w-full aspect-[16/10] bg-[#020617] ${p.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`}
+                />
+                <span className="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition flex items-center justify-center">
+                  <span className="w-16 h-16 rounded-full bg-black/75 border-2 border-[#facc15] flex items-center justify-center shadow-[0_0_30px_rgba(250,204,21,0.45)] group-hover:scale-110 transition">
+                    <Lock className="w-7 h-7 text-[#facc15]" />
+                  </span>
+                </span>
+              </a>
+            ) : (
+              <img src={p.cover} alt={p.title} loading="lazy" className={`w-full aspect-[16/10] bg-[#0d0f14] ${p.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`} />
+            )}
+            <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-[#facc15]/60 text-[#facc15] text-[10px] font-black uppercase flex items-center gap-1 pointer-events-none">
+              <Lock className="w-3 h-3" /> {p.price || 'Bloqueado'}
             </span>
           </div>
           <div className="p-4 sm:p-5 flex-1 flex flex-col gap-3">
@@ -43,7 +59,15 @@ export const FerramentasVitrine: React.FC = () => {
                 rel="noopener noreferrer"
                 className="py-3 rounded-xl bg-[#facc15] hover:bg-[#fde047] text-black text-sm font-black uppercase flex items-center justify-center gap-2"
               >
-                Quero por {p.price} <ExternalLink className="w-4 h-4" />
+                {p.locked ? (
+                  <>
+                    <Lock className="w-4 h-4" /> Desbloquear acesso
+                  </>
+                ) : (
+                  <>
+                    Quero por {p.price} <ExternalLink className="w-4 h-4" />
+                  </>
+                )}
               </a>
             ) : (
               <span className="py-3 rounded-xl bg-[#2a2f40] text-neutral-300 text-sm font-black uppercase text-center">Lançamento em breve • {p.price}</span>
