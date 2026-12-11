@@ -7,6 +7,7 @@ import { ALL_LESSONS, MODULES, TOTAL_MINUTES, WELCOME_VIDEO, type Block, type Mo
 import { Answers, Checklist, DescriptionGenerator, Ideas, PriceCalculator, TitleGenerator, cx } from './Tools';
 import { StoreScene } from './Scenes';
 import { VideoEmbed } from './Video';
+import { MotionVideo, lessonScenes, welcomeScenes } from './MotionVideo';
 
 const KEY = 'metodo-3d-v1';
 type Saved = { done: string[]; checks: string[]; last: string };
@@ -31,12 +32,13 @@ export const TOOLS: Array<{ id: ToolId; title: string; text: string; icon: typeo
   { id: 'checklist', title: 'Checklist de lançamento', text: 'Tudo o que precisa estar pronto', icon: ListChecks, color: '#ef4444' },
 ];
 
-type Route = { kind: 'inicio' } | { kind: 'aula'; id: string } | { kind: 'ferramenta'; id: ToolId };
+type Route = { kind: 'inicio' } | { kind: 'aula'; id: string } | { kind: 'ferramenta'; id: ToolId } | { kind: 'render'; id: string };
 
 const parse = (): Route => {
   const h = decodeURIComponent(window.location.hash.replace(/^#\/?/, ''));
   const [k, id] = h.split('/');
   if (k === 'aula' && ALL_LESSONS.some((l) => l.id === id)) return { kind: 'aula', id };
+  if (k === 'render' && (id === 'boas-vindas-video' || ALL_LESSONS.some((l) => l.id === id))) return { kind: 'render', id };
   if (k === 'ferramenta' && TOOLS.some((t) => t.id === id)) return { kind: 'ferramenta', id: id as ToolId };
   return { kind: 'inicio' };
 };
@@ -209,6 +211,15 @@ const MetodoApp: React.FC = () => {
 
   const toggleDone = (id: string) => setSaved((s) => ({ ...s, done: s.done.includes(id) ? s.done.filter((x) => x !== id) : [...s.done, id] }));
 
+  if (route.kind === 'render') {
+    const v = route.id === 'boas-vindas-video' ? { scenes: welcomeScenes(), color: '#fbbf24' } : lessonScenes(route.id);
+    return (
+      <div className="fixed inset-0 bg-[#0b1222]">
+        <MotionVideo {...v} bare autoPlay onEnd={() => ((window as unknown as { __mvDone: boolean }).__mvDone = true)} />
+      </div>
+    );
+  }
+
   /* ---------- menu ---------- */
   const sidebar = (
     <div className="h-full flex flex-col bg-[#0b1222] text-white">
@@ -334,16 +345,16 @@ const MetodoApp: React.FC = () => {
           <span className="flex items-center gap-1.5">
             <Clock className="w-4 h-4" /> {l.minutes} min
           </span>
-          <span className="flex items-center gap-1.5">{l.video ? <PlayCircle className="w-4 h-4" /> : <BookOpen className="w-4 h-4" />} {l.video ? 'Videoaula + material' : 'Aula em texto'}</span>
+          <span className="flex items-center gap-1.5">
+            <PlayCircle className="w-4 h-4" /> {l.video ? 'Videoaula + material' : 'Videoaula animada + material'}
+          </span>
           <span>
             Aula {idx + 1} de {ALL_LESSONS.length}
           </span>
         </div>
-        {l.video && (
-          <div className="mt-6">
-            <VideoEmbed url={l.video} title={l.title} />
-          </div>
-        )}
+        <div className="mt-6">
+          {l.video ? <VideoEmbed url={l.video} title={l.title} /> : <MotionVideo key={l.id} {...lessonScenes(l.id)} title={l.title} />}
+        </div>
         <div className="mt-7 rounded-[28px] bg-white border border-slate-200/80 p-5 sm:p-8 space-y-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_24px_50px_-36px_rgba(15,23,42,0.4)]">
           {l.blocks.map((b, i) => (
             <BlockView key={i} b={b} go={go} />
@@ -448,7 +459,7 @@ const MetodoApp: React.FC = () => {
               </div>
             </div>
             <div className="px-6 pb-6 lg:p-6">
-              {WELCOME_VIDEO ? <VideoEmbed url={WELCOME_VIDEO} title="Boas-vindas" /> : <StoreScene className="w-full max-w-[520px] mx-auto" />}
+              {WELCOME_VIDEO ? <VideoEmbed url={WELCOME_VIDEO} title="Boas-vindas" /> : <MotionVideo scenes={welcomeScenes()} title="Assista primeiro: boas-vindas" poster={<StoreScene className="absolute inset-0 w-full h-full opacity-25" />} />}
             </div>
           </div>
         </section>
