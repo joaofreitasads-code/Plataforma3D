@@ -23,7 +23,6 @@ import {
   type DailySlotId,
 } from '../data/dailyNotifications';
 import { BroadcastComposer, type BroadcastNoticeAdmin, type SendQueueStatus } from './BroadcastComposer';
-import { ProductAdminPanel } from './kit/ProductAdminPanel';
 
 interface SubscriberItem {
   email: string;
@@ -89,7 +88,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
   const [loadingOverview, setLoadingOverview] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
-  const [activeSubTab, setActiveSubTab] = useState<'broadcast' | 'campaigns' | 'subscribers' | 'logs' | 'produtos'>('broadcast');
+  const [activeSubTab, setActiveSubTab] = useState<'broadcast' | 'campaigns' | 'subscribers' | 'logs'>('broadcast');
   const [editingSlot, setEditingSlot] = useState<DailyCampaignConfig | null>(null);
   const [previewCampaign, setPreviewCampaign] = useState<DailyCampaignConfig | null>(null);
 
@@ -697,20 +696,8 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
           <span>Histórico ({overview?.logs.length || 0})</span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => setActiveSubTab('produtos')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition ${
-            activeSubTab === 'produtos'
-              ? 'bg-[#ff5500] text-white'
-              : 'bg-[#181b25] text-neutral-300 hover:text-white'
-          }`}
-        >
-          <span>🎁 Kit Lembrancinhas</span>
-        </button>
       </div>
 
-      {activeSubTab === 'produtos' && adminToken && <ProductAdminPanel adminToken={adminToken} showToast={showToast} />}
 
       {/* TAB 0: DISPARO PERSONALIZADO (lista de clientes + produtos, plataformas e aceleradores) */}
       {activeSubTab === 'broadcast' && overview && adminToken && (

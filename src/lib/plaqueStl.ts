@@ -33,7 +33,7 @@ export interface PlaqueResult {
 
 const CURVE_SEGMENTS = 6;
 
-function textToShapes(font: Font, text: string, size: number): THREE.Shape[] {
+export function textToShapes(font: Font, text: string, size: number): THREE.Shape[] {
   // Monta letra a letra (algumas fontes cursivas quebram o layout automático do opentype)
   const commands: Array<{ type: string; x?: number; y?: number; x1?: number; y1?: number; x2?: number; y2?: number }> = [];
   const scale = size / font.unitsPerEm;
@@ -70,13 +70,13 @@ function textToShapes(font: Font, text: string, size: number): THREE.Shape[] {
   return (sp.toShapes as (isCCW?: boolean) => THREE.Shape[])(false);
 }
 
-function shapesBounds(shapes: THREE.Shape[]) {
+export function shapesBounds(shapes: THREE.Shape[]) {
   const box = new THREE.Box2();
   for (const s of shapes) for (const p of s.getPoints(CURVE_SEGMENTS)) box.expandByPoint(p);
   return box;
 }
 
-function transformShapes(shapes: THREE.Shape[], scale: number, dx: number, dy: number): THREE.Shape[] {
+export function transformShapes(shapes: THREE.Shape[], scale: number, dx: number, dy: number): THREE.Shape[] {
   const m = new THREE.Matrix3().set(scale, 0, dx, 0, scale, dy, 0, 0, 1);
   return shapes.map((s) => {
     const pts = s.extractPoints(CURVE_SEGMENTS);
@@ -103,7 +103,7 @@ function roundedRect(x: number, y: number, w: number, h: number, r: number, reve
   return reverse ? pts.reverse() : pts;
 }
 
-function circle(cx: number, cy: number, r: number): THREE.Vector2[] {
+export function circle(cx: number, cy: number, r: number): THREE.Vector2[] {
   const pts: THREE.Vector2[] = [];
   for (let i = 0; i < 32; i++) {
     const a = -(i / 32) * Math.PI * 2;

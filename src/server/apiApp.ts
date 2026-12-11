@@ -1,7 +1,6 @@
 import express from 'express';
 import { registerEmailAutomation } from './emailService.ts';
 import { registerAiAssistant } from './aiAssistant.ts';
-import { registerProducts } from './products.ts';
 
 /**
  * Rotas /api da Central 3D (disparos, notificações e IA).
@@ -10,7 +9,6 @@ import { registerProducts } from './products.ts';
 export function registerApiRoutes(app: express.Express, options: { enableIntervalScheduler?: boolean } = {}) {
   registerEmailAutomation(app, options);
   registerAiAssistant(app);
-  registerProducts(app);
 }
 
 export function createApiApp(): express.Express {
