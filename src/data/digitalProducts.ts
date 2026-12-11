@@ -49,7 +49,7 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
     slug: 'prime-filament',
     title: 'Prime Filament',
     price: 'R$ 37',
-    checkoutUrl: '',
+    checkoutUrl: 'https://appdigitalhub.com.br/c/EE27E26C',
     cover: '/produtos/prime-filament.webp',
     pitch:
       'O app de controle de estoque de filamentos: veja quanto tem de cada cor, dê baixa no que imprimir, saiba o custo de cada peça e receba a lista de compras pronta. Funciona no celular e no computador.',
