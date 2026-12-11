@@ -5,7 +5,6 @@ import { DIGITAL_PRODUCTS, type DigitalProduct } from '../data/digitalProducts';
 const KitEmbalagens = lazy(() => import('../components/embalagens/KitEmbalagens'));
 const PrimeFilament = lazy(() => import('../components/filament/PrimeFilament'));
 const MetodoApp = lazy(() => import('../components/metodo/MetodoApp'));
-const SalesPage = lazy(() => import('../components/metodo/SalesPage'));
 const UpsellPage = lazy(() => import('../components/metodo/UpsellPage'));
 
 const pathNow = () => window.location.pathname.replace(/\/+$/, '');
@@ -51,7 +50,7 @@ const EntregaApp: React.FC = () => {
   if (isSalesPage()) {
     return (
       <Suspense fallback={<Loading />}>
-        {isUpsellPage() ? <UpsellPage /> : <SalesPage />}
+        <UpsellPage mode={isUpsellPage() ? 'upsell' : 'sales'} />
       </Suspense>
     );
   }
