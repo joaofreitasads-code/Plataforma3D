@@ -4,6 +4,10 @@ import { DIGITAL_PRODUCTS, type DigitalProduct } from '../data/digitalProducts';
 
 const KitEmbalagens = lazy(() => import('../components/embalagens/KitEmbalagens'));
 const PrimeFilament = lazy(() => import('../components/filament/PrimeFilament'));
+const MetodoApp = lazy(() => import('../components/metodo/MetodoApp'));
+const SalesPage = lazy(() => import('../components/metodo/SalesPage'));
+
+const isSalesPage = () => window.location.pathname.replace(/\/+$/, '') === '/metodo-ml-shopee';
 
 async function sha256(text: string) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -31,6 +35,7 @@ const EntregaApp: React.FC = () => {
   const [product, setProduct] = useState<DigitalProduct | null | undefined>(undefined);
 
   useEffect(() => {
+    if (isSalesPage()) return;
     resolveProduct()
       .then(setProduct)
       .catch(() => setProduct(null));
@@ -39,6 +44,22 @@ const EntregaApp: React.FC = () => {
   useEffect(() => {
     if (product) document.title = `${product.title} - Central 3D`;
   }, [product]);
+
+  if (isSalesPage()) {
+    return (
+      <Suspense fallback={<Loading />}>
+        <SalesPage />
+      </Suspense>
+    );
+  }
+
+  if (product?.id === 'metodo') {
+    return (
+      <Suspense fallback={<Loading />}>
+        <MetodoApp />
+      </Suspense>
+    );
+  }
 
   if (product?.id === 'filament') {
     return (

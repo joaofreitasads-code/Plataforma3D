@@ -35,6 +35,10 @@ export const FerramentasVitrine: React.FC = () => {
                   </span>
                 </span>
               </a>
+            ) : p.salesUrl ? (
+              <a href={p.salesUrl} target="_blank" rel="noopener" className="block" aria-label={`Conhecer ${p.title}`}>
+                <img src={p.cover} alt={p.title} loading="lazy" className={`w-full aspect-[16/10] bg-[#0d0f14] ${p.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`} />
+              </a>
             ) : (
               <img src={p.cover} alt={p.title} loading="lazy" className={`w-full aspect-[16/10] bg-[#0d0f14] ${p.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`} />
             )}
@@ -52,7 +56,16 @@ export const FerramentasVitrine: React.FC = () => {
                 </li>
               ))}
             </ul>
-            {p.checkoutUrl ? (
+            {p.salesUrl ? (
+              <a
+                href={p.salesUrl}
+                target="_blank"
+                rel="noopener"
+                className="py-3 rounded-xl bg-gradient-to-r from-[#facc15] to-[#fb923c] hover:brightness-110 text-black text-sm font-black uppercase flex items-center justify-center gap-2"
+              >
+                Conhecer o método • {p.price} <ExternalLink className="w-4 h-4" />
+              </a>
+            ) : p.checkoutUrl ? (
               <a
                 href={p.checkoutUrl}
                 target="_blank"
