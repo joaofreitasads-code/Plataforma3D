@@ -1,6 +1,6 @@
 import React from 'react';
 import { 
-  Home, Folder, Rocket, Layers, Flame, Star, Download, BookOpen, Clock, TrendingUp, Settings, Box, Gift
+  Home, Folder, Rocket, Layers, Flame, Star, Download, BookOpen, Clock, TrendingUp, Settings, Box, ShoppingBag
 } from 'lucide-react';
 import { MemberUser } from '../types/auth';
 import { PWAInstallButton } from './PWAInstallButton';
@@ -126,19 +126,25 @@ const SidebarComponent: React.FC<SidebarProps> = ({
           </div>
         </button>
 
-        {/* Ferramentas 3D (produtos de entrega única) */}
+        {/* Loja 3D (produtos de entrega única) — item em destaque */}
         <button
           type="button"
           onClick={() => onSelectTab('lembrancinhas')}
-          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-left cursor-pointer ${
-            activeTab === 'lembrancinhas' ? 'text-white bg-[#161922] font-bold' : 'text-neutral-300 hover:text-white hover:bg-[#141720]'
+          className={`relative w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-left cursor-pointer transition-all border ${
+            activeTab === 'lembrancinhas'
+              ? 'bg-gradient-to-r from-[#facc15] to-[#ff8a00] border-[#facc15] text-black shadow-[0_0_18px_rgba(250,204,21,0.45)]'
+              : 'bg-gradient-to-r from-[#facc15]/15 to-[#ff8a00]/10 border-[#facc15]/50 text-[#fde047] hover:from-[#facc15]/25 hover:to-[#ff8a00]/20 shadow-[0_0_12px_rgba(250,204,21,0.18)]'
           }`}
         >
           <div className="flex items-center gap-3 min-w-0">
-            <Gift className={`w-4 h-4 stroke-[2] shrink-0 ${activeTab === 'lembrancinhas' ? 'text-[#ff5500]' : 'text-neutral-400'}`} />
-            <span className="text-[13px] leading-tight">Ferramentas 3D</span>
+            <ShoppingBag className={`w-4 h-4 stroke-[2.4] shrink-0 ${activeTab === 'lembrancinhas' ? 'text-black' : 'text-[#facc15]'}`} />
+            <span className="text-[13px] leading-tight font-black uppercase tracking-wide">Loja 3D</span>
           </div>
-          <span className="text-[9px] font-black px-2 py-0.5 rounded-md bg-[#facc15] text-black uppercase tracking-wider">
+          <span
+            className={`text-[9px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider ${
+              activeTab === 'lembrancinhas' ? 'bg-black text-[#facc15]' : 'bg-[#facc15] text-black animate-pulse'
+            }`}
+          >
             NOVO
           </span>
         </button>
