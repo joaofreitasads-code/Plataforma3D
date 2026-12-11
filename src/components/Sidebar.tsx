@@ -1,11 +1,11 @@
 import React from 'react';
 import { 
-  Home, Folder, Rocket, Layers, Flame, Star, Download, BookOpen, Clock, TrendingUp, Settings, Box
+  Home, Folder, Rocket, Layers, Flame, Star, Download, BookOpen, Clock, TrendingUp, Settings, Box, Gift
 } from 'lucide-react';
 import { MemberUser } from '../types/auth';
 import { PWAInstallButton } from './PWAInstallButton';
 
-export type TabKey = 'catalog' | 'all-files' | 'aceleradores' | 'plataformas' | 'favorites' | 'downloads' | 'explicacoes' | 'calculator' | 'video-aula' | 'bonus' | 'recentes' | 'settings';
+export type TabKey = 'catalog' | 'all-files' | 'aceleradores' | 'lembrancinhas' | 'plataformas' | 'favorites' | 'downloads' | 'explicacoes' | 'calculator' | 'video-aula' | 'bonus' | 'recentes' | 'settings';
 
 interface SidebarProps {
   activeTab: TabKey;
@@ -124,6 +124,23 @@ const SidebarComponent: React.FC<SidebarProps> = ({
             <Rocket className={`w-4 h-4 stroke-[2] shrink-0 ${activeTab === 'aceleradores' ? 'text-[#ff5500]' : 'text-neutral-400'}`} />
             <span className="text-[13px] leading-tight">Aceleradores de Resultados</span>
           </div>
+        </button>
+
+        {/* Kit Lembrancinhas (produto da esteira) */}
+        <button
+          type="button"
+          onClick={() => onSelectTab('lembrancinhas')}
+          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-left cursor-pointer ${
+            activeTab === 'lembrancinhas' ? 'text-white bg-[#161922] font-bold' : 'text-neutral-300 hover:text-white hover:bg-[#141720]'
+          }`}
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <Gift className={`w-4 h-4 stroke-[2] shrink-0 ${activeTab === 'lembrancinhas' ? 'text-[#ff5500]' : 'text-neutral-400'}`} />
+            <span className="text-[13px] leading-tight">Kit Lembrancinhas</span>
+          </div>
+          <span className="text-[9px] font-black px-2 py-0.5 rounded-md bg-[#facc15] text-black uppercase tracking-wider">
+            NOVO
+          </span>
         </button>
 
         {/* 4. Mais Vendidos (with 'NOVO' red badge) */}
