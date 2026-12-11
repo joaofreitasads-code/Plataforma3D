@@ -420,7 +420,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
   return (
     <div className="min-h-screen bg-[#0a0b0e] text-white flex flex-col font-sans select-none antialiased">
       {/* 1. TOP NAVBAR */}
-      <header className="sticky top-0 z-40 bg-[#0d0f14]/95 backdrop-blur-md border-b border-[#181a24] px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-[#0d0f14]/95 backdrop-blur-md border-b border-[#181a24] px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
@@ -488,12 +488,12 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
             <button
               type="button"
               onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-              className="flex items-center gap-2.5 px-3 py-1.5 rounded-2xl bg-[#131620] hover:bg-[#1a1e2b] border border-[#222736] text-white transition cursor-pointer select-none max-w-[200px] sm:max-w-[260px]"
+              className="flex items-center gap-2.5 px-1.5 sm:px-3 py-1.5 rounded-2xl bg-[#131620] hover:bg-[#1a1e2b] border border-[#222736] text-white transition cursor-pointer select-none max-w-[200px] sm:max-w-[260px]"
             >
               <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#ff5500]/25 to-[#ff4400]/10 border border-[#ff5500]/40 flex items-center justify-center text-[#ff5500] shrink-0">
                 <User className="w-4 h-4 stroke-[2.5]" />
               </div>
-              <span className="text-xs sm:text-sm font-bold text-white pr-1 truncate">
+              <span className="hidden sm:inline text-sm font-bold text-white pr-1 truncate">
                 {currentUser.name}
               </span>
             </button>
