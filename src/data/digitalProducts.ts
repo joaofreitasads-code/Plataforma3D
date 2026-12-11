@@ -11,7 +11,7 @@
  * Para começar a vender: cole o link do checkout em `checkoutUrl`.
  */
 export interface DigitalProduct {
-  id: 'embalagens' | 'filament' | 'fichas';
+  id: 'embalagens' | 'filament' | 'fichas' | 'metodo';
   /** Parte legível do link de entrega: /entrega/<slug>/<código> */
   slug: string;
   title: string;
@@ -26,6 +26,8 @@ export interface DigitalProduct {
   locked?: boolean;
   /** Capa quadrada: mostra inteira, sem cortar */
   coverFit?: 'contain';
+  /** Página de vendas própria (o botão da vitrine leva para ela) */
+  salesUrl?: string;
 }
 
 export const DIGITAL_PRODUCTS: DigitalProduct[] = [
@@ -86,5 +88,25 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
       'Acesso imediato e garantia de 14 dias',
     ],
     tokenHash: '',
+  },
+  {
+    id: 'metodo',
+    slug: 'metodo-ml-shopee',
+    title: 'Método Mercado Livre e Shopee 3D',
+    price: 'R$ 97',
+    checkoutUrl: '',
+    salesUrl: '/metodo-ml-shopee',
+    cover: '/produtos/metodo-ml-shopee.webp',
+    pitch:
+      'O passo a passo completo para montar sua loja e vender suas peças impressas em 3D no Mercado Livre e na Shopee: produto certo, preço com todas as taxas, anúncio que aparece na busca e operação no prazo.',
+    includes: [
+      '9 módulos e 24 aulas passo a passo, do zero às vendas',
+      'Calculadora de preço com as taxas do Mercado Livre e da Shopee',
+      'Gerador de títulos e de descrições para os anúncios',
+      'Respostas prontas para clientes e checklist de lançamento',
+      '60 ideias de produtos 3D que vendem',
+      'Acesso vitalício, no celular e no computador',
+    ],
+    tokenHash: 'ca786be2c527d4436d54da857f007d087d70356ae77c791b4f43174217ada441',
   },
 ];
