@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { STLExporter } from 'three/examples/jsm/exporters/STLExporter.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Font } from 'opentype.js';
+import { thickenShapes } from './geom2d';
 
 /**
  * Gera a plaquinha personalizada (nome + frase) em 3D, em milímetros.
@@ -21,6 +22,8 @@ export interface PlaqueOptions {
   border?: boolean;
   /** Furo à esquerda para passar fita/argola */
   hole?: boolean;
+  /** Engrossar o traço das letras da linha 1 (mm por lado) — usado na cursiva */
+  boldenMm?: number;
 }
 
 export interface PlaqueResult {
@@ -129,7 +132,7 @@ export function buildPlaque(opts: PlaqueOptions): PlaqueResult {
   const h1 = b1.max.y - b1.min.y;
   const holeExtra = opts.hole ? 9 : 0;
   const innerWidth = Math.max(10, opts.widthMm - 2 * pad - holeExtra);
-  const scale1 = innerWidth / w1;
+  const scale1 = Math.min(innerWidth / w1, (innerWidth * 0.42) / h1);
 
   // Linha 2 com ~45% da altura da linha 1, sem passar da largura
   let scale2 = 0;
@@ -152,7 +155,8 @@ export function buildPlaque(opts: PlaqueOptions): PlaqueResult {
 
   // 2) Posiciona as linhas (origem no canto inferior esquerdo da placa)
   const y1 = pad + h2mm + gap;
-  const placed1 = transformShapes(s1, scale1, textLeft - b1.min.x * scale1 + (innerWidth - w1 * scale1) / 2, y1 - b1.min.y * scale1);
+  const placed1Raw = transformShapes(s1, scale1, textLeft - b1.min.x * scale1 + (innerWidth - w1 * scale1) / 2, y1 - b1.min.y * scale1);
+  const placed1 = thickenShapes(placed1Raw, opts.boldenMm || 0);
   const placed2 = b2
     ? transformShapes(s2, scale2, textLeft - b2.min.x * scale2 + (innerWidth - w2mm) / 2, pad - b2.min.y * scale2)
     : [];

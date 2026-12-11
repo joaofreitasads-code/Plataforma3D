@@ -3,6 +3,7 @@ import ClipperLib from 'clipper-lib';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Font } from 'opentype.js';
 import { textToShapes, shapesBounds, transformShapes } from './plaqueStl';
+import { thickenShapes } from './geom2d';
 
 /**
  * Peças com "silhueta": o contorno acompanha as letras (chaveiro com nome e topo de bolo).
@@ -106,11 +107,14 @@ function extrude(shapes: THREE.Shape[], depth: number, z = 0) {
   return merged;
 }
 
-function placeLine(font: Font, text: string, targetWidth: number) {
+/** Escala pela largura, mas sem passar da altura máxima (nome de 1 letra não vira gigante). */
+function placeLine(font: Font, text: string, targetWidth: number, maxHeight = Infinity) {
   const raw = textToShapes(font, text, 100);
   const b = shapesBounds(raw);
-  const scale = targetWidth / (b.max.x - b.min.x);
-  return { raw, b, scale, h: (b.max.y - b.min.y) * scale };
+  const w = Math.max(1e-6, b.max.x - b.min.x);
+  const h = Math.max(1e-6, b.max.y - b.min.y);
+  const scale = Math.min(targetWidth / w, maxHeight / h);
+  return { raw, b, scale, w: w * scale, h: h * scale };
 }
 
 function finish(baseShapes: THREE.Shape[], textShapes: THREE.Shape[], baseT: number, relief: number): SilhouetteResult {
@@ -134,18 +138,20 @@ export interface KeychainOptions {
   reliefMm?: number;
   /** Margem em volta das letras */
   outlineMm?: number;
+  /** Engrossar o traço das letras (mm por lado) — usado na cursiva */
+  boldenMm?: number;
 }
 
 export function buildKeychain(o: KeychainOptions): SilhouetteResult {
   const baseT = o.baseThicknessMm ?? 3;
   const relief = o.reliefMm ?? 1.2;
   const outline = o.outlineMm ?? 2.5;
-  const L = placeLine(o.font, o.text.trim() || 'Nome', o.textWidthMm);
-  const text = transformShapes(L.raw, L.scale, -L.b.min.x * L.scale, -L.b.min.y * L.scale);
+  const L = placeLine(o.font, o.text.trim() || 'Nome', o.textWidthMm, Math.max(14, o.textWidthMm * 0.45));
+  const text = thickenShapes(transformShapes(L.raw, L.scale, -L.b.min.x * L.scale, -L.b.min.y * L.scale), o.boldenMm || 0);
   const H = L.h;
 
   // barra interna para manter as letras ligadas
-  const bar = pathFromPoints(rect(0, H * 0.3, o.textWidthMm, Math.max(1.5, H * 0.3)));
+  const bar = pathFromPoints(rect(0, H * 0.3, L.w, Math.max(1.5, H * 0.3)));
   // argola à esquerda
   const ringR = 4.6;
   const ringCx = -ringR + 0.5;
@@ -168,6 +174,7 @@ export interface TopperOptions {
   stickLengthMm?: number;
   thicknessMm?: number;
   reliefMm?: number;
+  boldenMm?: number;
 }
 
 export function buildTopper(o: TopperOptions): SilhouetteResult {
@@ -176,37 +183,44 @@ export function buildTopper(o: TopperOptions): SilhouetteResult {
   const outline = Math.max(2.5, o.widthMm * 0.03);
   const stick = o.stickLengthMm ?? 45;
 
-  const M = placeLine(o.font, o.main.trim() || 'Ana', o.widthMm);
-  const mainShapes = transformShapes(M.raw, M.scale, -M.b.min.x * M.scale, -M.b.min.y * M.scale);
-  const all = [...mainShapes];
-  let topH = 0;
+  const M = placeLine(o.font, o.main.trim() || 'Ana', o.widthMm, o.widthMm * 0.55);
   const topText = (o.top || '').trim();
+  let T: ReturnType<typeof placeLine> | null = null;
+  let topScale = 0;
+  let topW = 0;
+  let topH = 0;
   if (topText) {
-    const T = placeLine(o.topFont || o.font, topText, o.widthMm);
-    const s = Math.min(T.scale, (M.h * 0.38) / ((T.b.max.y - T.b.min.y) || 1));
-    const w = (T.b.max.x - T.b.min.x) * s;
-    topH = (T.b.max.y - T.b.min.y) * s;
+    T = placeLine(o.topFont || o.font, topText, o.widthMm);
+    const rawH = (T.b.max.y - T.b.min.y) || 1;
+    topScale = Math.min(T.scale, (M.h * 0.38) / rawH);
+    topW = (T.b.max.x - T.b.min.x) * topScale;
+    topH = rawH * topScale;
+  }
+  const W = Math.max(M.w, topW);
+  const mx = (W - M.w) / 2;
+  const all = transformShapes(M.raw, M.scale, mx - M.b.min.x * M.scale, -M.b.min.y * M.scale);
+  if (T) {
     const gap = Math.max(1.5, M.h * 0.08);
-    all.push(...transformShapes(T.raw, s, (o.widthMm - w) / 2 - T.b.min.x * s, M.h + gap - T.b.min.y * s));
+    all.push(...transformShapes(T.raw, topScale, (W - topW) / 2 - T.b.min.x * topScale, M.h + gap - T.b.min.y * topScale));
   }
+  const textShapes = thickenShapes(all, o.boldenMm || 0);
+
   // barra que liga tudo + palitos
-  const extra: Path[] = [pathFromPoints(rect(o.widthMm * 0.05, M.h * 0.15, o.widthMm * 0.9, Math.max(2, M.h * 0.3)))];
-  if (topText) extra.push(pathFromPoints(rect(o.widthMm * 0.42, M.h * 0.5, o.widthMm * 0.16, M.h * 0.6 + topH * 0.4)));
+  const grow: Path[] = [pathFromPoints(rect(mx + M.w * 0.05, M.h * 0.15, M.w * 0.9, Math.max(2, M.h * 0.3)))];
+  if (T) grow.push(pathFromPoints(rect(W / 2 - Math.max(3, W * 0.08), M.h * 0.5, Math.max(6, W * 0.16), M.h * 0.6 + topH * 0.4)));
   const sw = 4;
-  for (const fx of [0.25, 0.75]) {
-    const x = o.widthMm * fx;
-    extra.push(
-      pathFromPoints([
-        { x: x - sw / 2, y: M.h * 0.3 },
-        { x: x - sw / 2, y: -stick + sw },
-        { x, y: -stick },
-        { x: x + sw / 2, y: -stick + sw },
-        { x: x + sw / 2, y: M.h * 0.3 },
-      ])
-    );
-  }
+  const stickXs = M.w < 30 ? [W / 2] : [mx + M.w * 0.25, mx + M.w * 0.75];
+  const sticks: Path[] = stickXs.map((x) =>
+    pathFromPoints([
+      { x: x - sw / 2, y: M.h * 0.3 },
+      { x: x - sw / 2, y: -stick + sw },
+      { x, y: -stick },
+      { x: x + sw / 2, y: -stick + sw },
+      { x: x + sw / 2, y: M.h * 0.3 },
+    ])
+  );
   // palitos não podem ser engordados junto (ficariam grossos): une depois do offset
-  const sil = solidSilhouette(all, extra.slice(0, topText ? 2 : 1), outline);
-  const withSticks = outersOnly(union([...sil, ...extra.slice(topText ? 2 : 1)]));
-  return finish(difference(withSticks, []), all, thick, relief);
+  const sil = solidSilhouette(textShapes, grow, outline);
+  const withSticks = outersOnly(union([...sil, ...sticks]));
+  return finish(difference(withSticks, []), textShapes, thick, relief);
 }

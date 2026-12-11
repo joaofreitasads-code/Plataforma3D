@@ -24,7 +24,7 @@ export const TopperGenerator: React.FC = () => {
   const result: SilhouetteResult | null = useMemo(() => {
     if (!fonts) return null;
     try {
-      return buildTopper({ main: main.slice(0, 18), top: top.slice(0, 30), font: fonts[0], topFont: fonts[1], widthMm: width, stickLengthMm: stick });
+      return buildTopper({ main: main.slice(0, 18), top: top.slice(0, 30), font: fonts[0], topFont: fonts[1], widthMm: width, stickLengthMm: stick, boldenMm: fontId === 'elegante' ? 0.3 : 0 });
     } catch {
       return null;
     }
