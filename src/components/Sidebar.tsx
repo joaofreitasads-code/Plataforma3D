@@ -126,25 +126,6 @@ const SidebarComponent: React.FC<SidebarProps> = ({
           </div>
         </button>
 
-        {/* 4. Plataformas Exclusivas */}
-        <button
-          type="button"
-          onClick={() => {
-            onSelectTab('plataformas');
-          }}
-          title="Plataformas Exclusivas"
-          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-left cursor-pointer ${
-            activeTab === 'plataformas'
-              ? 'text-white bg-[#161922] font-bold'
-              : 'text-neutral-300 hover:text-white hover:bg-[#141720]'
-          }`}
-        >
-          <div className="flex items-center gap-3 min-w-0">
-            <Layers className={`w-4 h-4 stroke-[2] shrink-0 ${activeTab === 'plataformas' ? 'text-[#ff5500]' : 'text-neutral-400'}`} />
-            <span className="text-[13px] leading-tight">Plataformas Exclusivas</span>
-          </div>
-        </button>
-
         {/* 4. Mais Vendidos (with 'NOVO' red badge) */}
         <button
           type="button"
