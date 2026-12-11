@@ -11,7 +11,7 @@
  * Para começar a vender: cole o link do checkout em `checkoutUrl`.
  */
 export interface DigitalProduct {
-  id: 'lembrancinhas' | 'chaveiro' | 'topo-bolo';
+  id: 'embalagens';
   /** Parte legível do link de entrega: /entrega/<slug>/<código> */
   slug: string;
   title: string;
@@ -26,58 +26,22 @@ export interface DigitalProduct {
 
 export const DIGITAL_PRODUCTS: DigitalProduct[] = [
   {
-    id: 'lembrancinhas',
-    slug: 'kit-lembrancinhas',
-    title: 'Kit Lembrancinhas Personalizadas 3D',
+    id: 'embalagens',
+    slug: 'kit-embalagens',
+    title: 'Kit Embalagens Profissionais',
     price: 'R$ 27',
     checkoutUrl: '',
-    cover: '/produtos/kit-lembrancinhas.webp',
+    cover: '/produtos/kit-embalagens.webp',
     pitch:
-      'Lembrancinhas de batizado, comunhão, chá de bebê e aniversário com o NOME de cada criança. Um pedido de festa tem 30 a 100 peças.',
+      'Etiquetas, cartões de agradecimento e materiais com a SUA marca para deixar cada encomenda com cara de loja grande. Você personaliza na tela e baixa pronto para imprimir.',
     includes: [
-      'Gerador de plaquinha com nome (baixa o STL na hora)',
-      '11 modelos Mini Católicos prontos',
-      'Calculadora de preço do lote',
-      '7 ocasiões com frase e preço sugerido',
-      'Textos prontos para vender no WhatsApp',
-      'Guia de embalagem',
+      '7 modelos: cartão de agradecimento, cupom, etiqueta redonda, lacre, Frágil, tag de cuidados e etiqueta de envio',
+      'Coloca seu logo, nome, Instagram e WhatsApp em tudo de uma vez',
+      'QR Code automático para o seu Instagram ou WhatsApp',
+      '6 combinações de cores + a cor da sua marca',
+      'PDF em folha A4 com linha de corte, pronto para imprimir em casa ou na gráfica',
+      'Guia de impressão e de montagem da embalagem',
     ],
-    tokenHash: '56f3935083afc40a991dd3b3a1746e405ae97b084d75cf252127722ab9ae4252',
-  },
-  {
-    id: 'chaveiro',
-    slug: 'chaveiro-com-nome',
-    title: 'Gerador de Chaveiro com Nome',
-    price: 'R$ 19',
-    checkoutUrl: '',
-    cover: '/produtos/chaveiro-com-nome.webp',
-    pitch:
-      'Digite qualquer nome e baixe o STL do chaveiro com contorno e argola em segundos. O campeão de vendas para lembrancinha, brinde de empresa e dia dos professores.',
-    includes: [
-      'Nomes ilimitados, com acento',
-      '3 estilos de letra (divertida, moderna e cursiva)',
-      'Contorno que acompanha as letras + furo para argola',
-      'Arquivos separados para imprimir em 2 cores',
-      'Funciona no celular e no computador',
-    ],
-    tokenHash: 'c9d6908b1ab9d61fc75c941ace4bea402345494e99123b516724cf8301f4b33d',
-  },
-  {
-    id: 'topo-bolo',
-    slug: 'topo-de-bolo',
-    title: 'Gerador de Topo de Bolo Personalizado',
-    price: 'R$ 19',
-    checkoutUrl: '',
-    cover: '/produtos/topo-de-bolo.webp',
-    pitch:
-      'Topo de bolo com nome, idade ou frase, pronto para imprimir com os palitos já no lugar. Confeiteiras compram toda semana: é cliente fixo.',
-    includes: [
-      'Texto principal + frase de cima (ex.: Feliz Aniversário)',
-      '3 estilos de letra, incluindo cursiva elegante',
-      'Tamanho ajustável de 7 a 18 cm',
-      'Palitos já unidos à peça',
-      'Arquivos separados para 2 cores',
-    ],
-    tokenHash: '3e6daa655c484864f861e3ef29c7bad8c8a02f62a89de3a2a76ac0d5030d0671',
+    tokenHash: 'a617d0d6f63974511d87bf4451d1cbd558b86c4da7d0c49ec9954b9341dde947',
   },
 ];

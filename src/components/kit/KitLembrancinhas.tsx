@@ -6,26 +6,28 @@ import { DIGITAL_PRODUCTS } from '../../data/digitalProducts';
  * Vitrine das Ferramentas 3D. Não consulta banco nem verifica compra:
  * quem compra recebe o link de entrega direto da plataforma de pagamento.
  */
-export const FerramentasVitrine: React.FC = () => (
+export const FerramentasVitrine: React.FC = () => {
+  const single = DIGITAL_PRODUCTS.length === 1;
+  return (
   <div className="space-y-6">
     <div className="rounded-3xl border border-[#c9a227]/40 bg-gradient-to-br from-[#1b1408] via-[#12151e] to-[#0d0f14] p-5 sm:p-7 space-y-2">
       <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Ferramentas 3D</h2>
       <p className="text-sm text-neutral-300 max-w-3xl">
-        Geradores que criam o arquivo STL personalizado na hora, com o nome que o seu cliente pedir. Você digita, baixa e imprime: perfeito para vender por encomenda.
+        Materiais prontos para vender mais e com cara de loja profissional. Compra uma vez e usa para sempre.
       </p>
     </div>
 
-    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+    <div className={single ? 'grid grid-cols-1 gap-4' : 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4'}>
       {DIGITAL_PRODUCTS.map((p) => (
-        <article key={p.id} className="rounded-2xl bg-[#11141c] border border-[#222736] overflow-hidden flex flex-col">
+        <article key={p.id} className={`rounded-2xl bg-[#11141c] border border-[#222736] overflow-hidden ${single ? 'grid grid-cols-1 lg:grid-cols-2' : 'flex flex-col'}`}>
           <div className="relative">
-            <img src={p.cover} alt={p.title} loading="lazy" className="w-full aspect-[16/10] object-cover bg-[#0d0f14]" />
+            <img src={p.cover} alt={p.title} loading="lazy" className={`w-full aspect-[16/10] object-cover bg-[#0d0f14] ${single ? 'lg:h-full' : ''}`} />
             <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-[#facc15]/60 text-[#facc15] text-[10px] font-black uppercase flex items-center gap-1">
               <Lock className="w-3 h-3" /> {p.price}
             </span>
           </div>
           <div className="p-4 sm:p-5 flex-1 flex flex-col gap-3">
-            <h3 className="text-lg font-black text-white leading-tight">{p.title}</h3>
+            <h3 className={`${single ? 'text-2xl' : 'text-lg'} font-black text-white leading-tight`}>{p.title}</h3>
             <p className="text-xs text-neutral-400 leading-relaxed">{p.pitch}</p>
             <ul className="space-y-1.5 flex-1">
               {p.includes.map((t) => (
@@ -55,6 +57,7 @@ export const FerramentasVitrine: React.FC = () => (
       <Mail className="w-4 h-4 shrink-0" /> Já comprou? O link de acesso chega no seu e-mail logo depois do pagamento. Salve nos favoritos: ele não expira.
     </p>
   </div>
-);
+  );
+};
 
 export default FerramentasVitrine;
