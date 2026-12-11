@@ -8,7 +8,8 @@
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api" },
     { "source": "/entrega/:path*", "destination": "/entrega.html" },
-    { "source": "/metodo-ml-shopee", "destination": "/entrega.html" }
+    { "source": "/metodo-ml-shopee", "destination": "/entrega.html" },
+    { "source": "/metodo-oferta", "destination": "/entrega.html" }
   ],
   "crons": [
     { "path": "/api/cron/dispatch", "schedule": "0 12 * * *" },

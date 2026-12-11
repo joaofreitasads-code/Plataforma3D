@@ -93,8 +93,8 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
     id: 'metodo',
     slug: 'metodo-ml-shopee',
     title: 'Método Mercado Livre e Shopee 3D',
-    price: 'R$ 97',
-    checkoutUrl: '',
+    price: 'R$ 197',
+    checkoutUrl: 'https://appdigitalhub.com.br/c/124EEBFF',
     salesUrl: '/metodo-ml-shopee',
     cover: '/produtos/metodo-ml-shopee.webp',
     pitch:

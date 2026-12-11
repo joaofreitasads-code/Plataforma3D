@@ -35,7 +35,7 @@ const TOOLS = [
 const SalesPage: React.FC = () => {
   const product = DIGITAL_PRODUCTS.find((p) => p.id === 'metodo');
   const url = product?.checkoutUrl || '';
-  const price = product?.price || 'R$ 97';
+  const price = product?.price || 'R$ 197';
   const [faq, setFaq] = useState<number | null>(0);
   const hours = `${Math.floor(TOTAL_MINUTES / 60)}h${String(TOTAL_MINUTES % 60).padStart(2, '0')}`;
 

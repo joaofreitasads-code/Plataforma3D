@@ -6,8 +6,11 @@ const KitEmbalagens = lazy(() => import('../components/embalagens/KitEmbalagens'
 const PrimeFilament = lazy(() => import('../components/filament/PrimeFilament'));
 const MetodoApp = lazy(() => import('../components/metodo/MetodoApp'));
 const SalesPage = lazy(() => import('../components/metodo/SalesPage'));
+const UpsellPage = lazy(() => import('../components/metodo/UpsellPage'));
 
-const isSalesPage = () => window.location.pathname.replace(/\/+$/, '') === '/metodo-ml-shopee';
+const pathNow = () => window.location.pathname.replace(/\/+$/, '');
+const isUpsellPage = () => pathNow() === '/metodo-oferta';
+const isSalesPage = () => pathNow() === '/metodo-ml-shopee' || isUpsellPage();
 
 async function sha256(text: string) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -48,7 +51,7 @@ const EntregaApp: React.FC = () => {
   if (isSalesPage()) {
     return (
       <Suspense fallback={<Loading />}>
-        <SalesPage />
+        {isUpsellPage() ? <UpsellPage /> : <SalesPage />}
       </Suspense>
     );
   }
