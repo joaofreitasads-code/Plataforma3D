@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { ModelItem, VIP_DRIVE_MAIN_URL } from '../data/catalogMeta';
 import { FRONT_DASHBOARD_MODELS } from '../data/frontDashboardModels';
+import { MINI_CATOLICOS_MODELS } from '../data/miniCatolicosModels';
 import { ModelCard } from './ModelCard';
 import { ResilientImg } from './ResilientImg';
 import { CategoryItem } from '../data/categoriesData';
@@ -21,6 +22,7 @@ const BonusSectionsGrid = lazy(() => import('./BonusSectionsGrid').then(m => ({ 
 const CategoriesTab = lazy(() => import('./CategoriesTab').then(m => ({ default: m.CategoriesTab })));
 const ProfitCalculator = lazy(() => import('./ProfitCalculator').then(m => ({ default: m.ProfitCalculator })));
 const SettingsTab = lazy(() => import('./SettingsTab').then(m => ({ default: m.SettingsTab })));
+const KitLembrancinhas = lazy(() => import('./kit/KitLembrancinhas'));
 const AIAssistant = lazy(() => import('./AIAssistant').then(m => ({ default: m.AIAssistant })));
 const StepByStepGuideTab = lazy(() => import('./StepByStepGuideTab').then(m => ({ default: m.StepByStepGuideTab })));
 
@@ -918,6 +920,13 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                 }}
                 onOpenDrive={(url) => window.open(url, '_blank', 'noopener,noreferrer')}
               />
+            </Suspense>
+          )}
+
+          {/* VIEW: KIT LEMBRANCINHAS (produto da esteira) */}
+          {activeTab === 'lembrancinhas' && (
+            <Suspense fallback={TabLoadingFallback}>
+              <KitLembrancinhas email={currentUser.email} models={MINI_CATOLICOS_MODELS} onOpenModel={handleOpenModel} />
             </Suspense>
           )}
 
