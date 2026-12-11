@@ -61,6 +61,16 @@ function sanitizeUrl(raw: unknown): string {
   }
 }
 
+type Handler = (req: Request, res: Response) => Promise<void>;
+const safe = (fn: Handler) => async (req: Request, res: Response) => {
+  try {
+    await fn(req, res);
+  } catch (err) {
+    console.error('[products]', err);
+    if (!res.headersSent) res.status(500).json({ error: 'Falha ao consultar o produto.', detail: err instanceof Error ? err.message.slice(0, 200) : String(err) });
+  }
+};
+
 export function registerProducts(app: express.Express) {
   const json = express.json({ limit: '512kb' });
   const requireAdmin = (req: Request, res: Response, next: NextFunction) => {
@@ -72,7 +82,7 @@ export function registerProducts(app: express.Express) {
   };
 
   // Público: preço, checkout e se este e-mail já comprou
-  app.get('/api/products/:id', async (req, res) => {
+  app.get('/api/products/:id', safe(async (req, res) => {
     const id = req.params.id;
     if (!isProductId(id)) {
       res.status(404).json({ error: 'Produto não encontrado.' });
@@ -91,10 +101,10 @@ export function registerProducts(app: express.Express) {
       checkoutUrl: p.checkoutUrl,
       unlocked: Boolean(email) && (email === OWNER_ADMIN_EMAIL || p.buyers.includes(email)),
     });
-  });
+  }));
 
   // Admin: ver tudo
-  app.get('/api/admin/products/:id', requireAdmin, async (req, res) => {
+  app.get('/api/admin/products/:id', requireAdmin, safe(async (req, res) => {
     const id = req.params.id;
     if (!isProductId(id)) {
       res.status(404).json({ error: 'Produto não encontrado.' });
@@ -102,10 +112,10 @@ export function registerProducts(app: express.Express) {
     }
     const store = await loadStore();
     res.json({ id, ...store[id] });
-  });
+  }));
 
   // Admin: preço e link de checkout
-  app.put('/api/admin/products/:id', json, requireAdmin, async (req, res) => {
+  app.put('/api/admin/products/:id', json, requireAdmin, safe(async (req, res) => {
     const id = req.params.id;
     if (!isProductId(id)) {
       res.status(404).json({ error: 'Produto não encontrado.' });
@@ -123,10 +133,10 @@ export function registerProducts(app: express.Express) {
     }
     await writeJson(STORE_KEY, store);
     res.json({ id, ...store[id] });
-  });
+  }));
 
   // Admin: liberar compradores (cola e-mails, CSV ou lista)
-  app.post('/api/admin/products/:id/buyers', json, requireAdmin, async (req, res) => {
+  app.post('/api/admin/products/:id/buyers', json, requireAdmin, safe(async (req, res) => {
     const id = req.params.id;
     if (!isProductId(id)) {
       res.status(404).json({ error: 'Produto não encontrado.' });
@@ -140,10 +150,10 @@ export function registerProducts(app: express.Express) {
     store[id].buyers = [...added, ...store[id].buyers].slice(0, 20000);
     await writeJson(STORE_KEY, store);
     res.json({ id, ...store[id], addedCount: added.length, foundCount: found.length });
-  });
+  }));
 
   // Admin: remover acesso
-  app.delete('/api/admin/products/:id/buyers/:email', requireAdmin, async (req, res) => {
+  app.delete('/api/admin/products/:id/buyers/:email', requireAdmin, safe(async (req, res) => {
     const id = req.params.id;
     if (!isProductId(id)) {
       res.status(404).json({ error: 'Produto não encontrado.' });
@@ -154,5 +164,5 @@ export function registerProducts(app: express.Express) {
     store[id].buyers = store[id].buyers.filter((e) => e !== email);
     await writeJson(STORE_KEY, store);
     res.json({ id, ...store[id] });
-  });
+  }));
 }
