@@ -47,7 +47,7 @@ export function useBroadcastNotices() {
         .catch(() => {});
     void load();
     // Atualiza a cada 5 minutos enquanto a área de membros estiver aberta
-    const timer = globalThis.setInterval(load, 5 * 60 * 1000);
+    const timer = globalThis.setInterval(load, 15 * 60 * 1000);
     return () => {
       cancelled = true;
       globalThis.clearInterval(timer);
