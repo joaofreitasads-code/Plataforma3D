@@ -622,40 +622,81 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           {/* VIEW: CATALOG */}
           {activeTab === 'catalog' && (
             <div className="space-y-8">
-              {/* Combo Maker 3D (liberado) */}
+              {/* Destaque: Método Mercado Livre e Shopee 3D */}
+              <style>{`
+@keyframes mtSpin{to{transform:rotate(360deg)}}
+@keyframes mtShine{0%,60%{left:-60%}100%{left:130%}}
+@keyframes mtPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(250,204,21,.6),0 14px 34px -10px rgba(249,115,22,.9)}50%{transform:scale(1.04);box-shadow:0 0 0 12px rgba(250,204,21,0),0 14px 34px -10px rgba(249,115,22,.9)}}
+@keyframes mtFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@keyframes mtBlink{0%,100%{opacity:1}50%{opacity:.4}}
+.mt-spin{animation:mtSpin 5s linear infinite}
+.mt-shine::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:mtShine 3s ease-in-out infinite}
+.mt-pulse{animation:mtPulse 2s ease-in-out infinite}
+.mt-float{animation:mtFloat 6s ease-in-out infinite}
+.mt-blink{animation:mtBlink 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.mt-spin,.mt-pulse,.mt-float,.mt-blink,.mt-shine::after{animation:none}}
+`}</style>
               <a
-                href="https://aplicativos3d.vercel.app/"
+                href="/metodo-ml-shopee"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="group relative flex flex-col sm:flex-row items-center gap-5 sm:gap-8 rounded-3xl border border-[#2b4bff]/40 bg-gradient-to-r from-[#060b24] via-[#0a1238] to-[#060b24] p-4 sm:p-6 overflow-hidden shadow-[0_0_40px_rgba(43,75,255,0.25)] hover:border-[#facc15]/70 hover:shadow-[0_0_50px_rgba(250,204,21,0.25)] transition-all"
+                rel="noopener"
+                aria-label="Conhecer o Método Mercado Livre e Shopee 3D"
+                className="group relative block rounded-[28px] p-[2px] overflow-hidden shadow-[0_0_60px_rgba(249,115,22,0.35)] hover:shadow-[0_0_80px_rgba(250,204,21,0.45)] transition-shadow"
               >
-                <div className="relative w-full max-w-[340px] sm:w-64 sm:max-w-none shrink-0 rounded-2xl overflow-hidden border border-[#2b4bff]/40">
-                  <img
-                    src="/combo-maker-3d.webp"
-                    alt="Combo Maker 3D: Gestão Financeira 3D, Vitrine 3D PRO, PrintMaster 3D e ModelaAI 3D"
-                    width={800}
-                    height={800}
-                    loading="eager"
-                    decoding="async"
-                    className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-300"
-                  />
-                  <div className="absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-emerald-500 border-2 border-white/80 flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.8)]">
-                    <LockOpen className="w-7 h-7 text-white" />
+                <span className="absolute left-1/2 top-1/2 w-[200%] aspect-square -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+                  <span className="mt-spin block w-full h-full" style={{ background: 'conic-gradient(#facc15,#f97316,#ef4444,#ec4899,#8b5cf6,#06b6d4,#facc15)' }} />
+                </span>
+                <div className="relative rounded-[26px] bg-gradient-to-br from-[#1c1206] via-[#0d0f18] to-[#06070d] overflow-hidden">
+                  <div className="absolute -top-24 -right-16 w-96 h-96 rounded-full bg-orange-500/25 blur-3xl pointer-events-none" />
+                  <div className="absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-amber-400/15 blur-3xl pointer-events-none" />
+                  <div className="relative flex flex-col lg:flex-row items-center gap-5 lg:gap-8 p-4 sm:p-6">
+                    <div className="mt-float relative w-full lg:w-[46%] shrink-0">
+                      <div className="absolute -inset-3 rounded-3xl bg-gradient-to-r from-amber-400/40 to-orange-500/40 blur-2xl" />
+                      <div className="relative rounded-2xl overflow-hidden ring-2 ring-amber-300/60 shadow-2xl">
+                        <img
+                          src="/produtos/metodo-ml-shopee.webp"
+                          alt="Método Mercado Livre e Shopee 3D"
+                          width={1600}
+                          height={1000}
+                          loading="eager"
+                          decoding="async"
+                          className="w-full h-auto block group-hover:scale-[1.04] transition-transform duration-500"
+                        />
+                      </div>
+                      <span className="absolute -top-3 -left-2 sm:-left-3 px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-red-600 text-white text-[11px] sm:text-xs font-black uppercase tracking-wider shadow-[0_0_24px_rgba(244,63,94,0.8)] flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-white mt-blink" /> Novo curso
+                      </span>
+                    </div>
+                    <div className="flex-1 space-y-3 text-center lg:text-left">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/60 text-amber-200 text-[11px] sm:text-xs font-black uppercase tracking-wider">
+                        <Rocket className="w-3.5 h-3.5" /> Venda suas peças todos os dias
+                      </div>
+                      <h2 className="text-[26px] sm:text-4xl font-black text-white tracking-tight leading-[1.08]">
+                        Método{' '}
+                        <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-orange-400 bg-clip-text text-transparent">Mercado Livre e Shopee</span> 3D
+                      </h2>
+                      <p className="text-neutral-300 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Transforme sua impressora 3D numa loja que vende todos os dias: produto certo, preço com todas as taxas e anúncios que aparecem na busca.
+                      </p>
+                      <div className="flex flex-wrap justify-center lg:justify-start gap-2 text-[11px] sm:text-xs font-bold">
+                        {['9 módulos', '24 videoaulas', '6 ferramentas', 'Acesso vitalício'].map((t) => (
+                          <span key={t} className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-white">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 pt-1 justify-center lg:justify-start">
+                        <span className="mt-pulse mt-shine relative overflow-hidden inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#facc15] via-[#fbbf24] to-[#fb923c] text-black text-sm sm:text-base font-black uppercase">
+                          <span className="relative flex items-center gap-2">
+                            Quero conhecer o curso <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                          </span>
+                        </span>
+                        <span className="text-xs sm:text-sm text-neutral-300">
+                          12x de <b className="text-white text-base">R$ 16,41</b> sem juros
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <div className="flex-1 space-y-3 text-center sm:text-left">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 text-xs font-black uppercase tracking-wider">
-                    <LockOpen className="w-3.5 h-3.5" /> Desbloqueado para você
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                    Combo Maker <span className="text-[#facc15]">3D</span>
-                  </h2>
-                  <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed max-w-xl">
-                    Gestão Financeira 3D, Vitrine 3D PRO, PrintMaster 3D e ModelaAI 3D: os 4 aplicativos liberados no seu acesso.
-                  </p>
-                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#facc15] text-black text-sm font-black uppercase group-hover:bg-[#fde047] transition-colors">
-                    <LockOpen className="w-4 h-4" /> Acessar aplicativos <ExternalLink className="w-4 h-4" />
-                  </span>
                 </div>
               </a>
 

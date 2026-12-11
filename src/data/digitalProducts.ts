@@ -11,7 +11,7 @@
  * Para começar a vender: cole o link do checkout em `checkoutUrl`.
  */
 export interface DigitalProduct {
-  id: 'embalagens' | 'filament' | 'fichas' | 'metodo';
+  id: 'combo' | 'embalagens' | 'filament' | 'fichas' | 'metodo';
   /** Parte legível do link de entrega: /entrega/<slug>/<código> */
   slug: string;
   title: string;
@@ -28,9 +28,24 @@ export interface DigitalProduct {
   coverFit?: 'contain';
   /** Página de vendas própria (o botão da vitrine leva para ela) */
   salesUrl?: string;
+  /** Já liberado para os membros: o botão leva direto para o acesso (checkoutUrl) */
+  unlocked?: boolean;
 }
 
 export const DIGITAL_PRODUCTS: DigitalProduct[] = [
+  {
+    id: 'combo',
+    slug: 'combo-maker-3d',
+    title: 'Combo Maker 3D',
+    price: '',
+    checkoutUrl: 'https://aplicativos3d.vercel.app/',
+    cover: '/combo-maker-3d.webp',
+    coverFit: 'contain',
+    unlocked: true,
+    pitch: 'Gestão Financeira 3D, Vitrine 3D PRO, PrintMaster 3D e ModelaAI 3D: os 4 aplicativos liberados no seu acesso.',
+    includes: ['Gestão Financeira 3D', 'Vitrine 3D PRO', 'PrintMaster 3D', 'ModelaAI 3D'],
+    tokenHash: '',
+  },
   {
     id: 'embalagens',
     slug: 'kit-embalagens',
