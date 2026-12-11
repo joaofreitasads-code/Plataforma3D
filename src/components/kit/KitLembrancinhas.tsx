@@ -3,7 +3,7 @@ import { Check, ExternalLink, Lock, Mail } from 'lucide-react';
 import { DIGITAL_PRODUCTS } from '../../data/digitalProducts';
 
 /**
- * Vitrine das Ferramentas 3D. Não consulta banco nem verifica compra:
+ * Vitrine da Loja 3D. Não consulta banco nem verifica compra:
  * quem compra recebe o link de entrega direto da plataforma de pagamento.
  */
 export const FerramentasVitrine: React.FC = () => {
@@ -11,7 +11,7 @@ export const FerramentasVitrine: React.FC = () => {
   return (
   <div className="space-y-6">
     <div className="rounded-3xl border border-[#c9a227]/40 bg-gradient-to-br from-[#1b1408] via-[#12151e] to-[#0d0f14] p-5 sm:p-7 space-y-2">
-      <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Ferramentas 3D</h2>
+      <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Loja 3D</h2>
       <p className="text-sm text-neutral-300 max-w-3xl">
         Materiais prontos para vender mais e com cara de loja profissional. Compra uma vez e usa para sempre.
       </p>

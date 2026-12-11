@@ -29,7 +29,7 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
     id: 'embalagens',
     slug: 'kit-embalagens',
     title: 'Kit Embalagens Profissionais',
-    price: 'R$ 27',
+    price: 'R$ 17',
     checkoutUrl: '',
     cover: '/produtos/kit-embalagens.webp',
     pitch:
