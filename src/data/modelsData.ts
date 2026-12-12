@@ -28727,7 +28727,21 @@ import { PORTA_COPOS_MODELS } from './portaCoposModels';
 import { VIRAIS_MODELS } from './viraisModels';
 import { POCKET_PALS_MODELS } from './pocketPalsModels';
 
-export const ALL_MODELS: ModelItem[] = [
+/** Lançamentos: aparecem primeiro em "Todos" (Mais Recentes). Coloque aqui os ids dos modelos novos. */
+export const NEW_MODEL_IDS: string[] = [
+  "mascote-mesa-galo-doido-musculoso",
+  "mascote-mesa-vovo-alvinegro-mesa",
+  "mascote-mesa-mosqueteiro-corinthians-multipartes",
+  "mascote-mesa-urubu-musculoso-flamengo-22",
+  "mascote-mesa-mosqueteiro-gremio-mesa",
+  "mascote-mesa-porco-palmeiras-multipartes",
+  "mascote-mesa-gralha-parana-clube",
+  "mascote-mesa-orca-santos-mesa",
+  "mascote-mesa-santo-paulo-musculoso",
+  "poke-gengar-suporte-controle",
+];
+
+const CATALOG_MODELS: ModelItem[] = [
   ...MINI_CATOLICOS_MODELS,
   ...FRONT_DASHBOARD_MODELS,
   ...GTA6_MODELS,
@@ -28742,5 +28756,11 @@ export const ALL_MODELS: ModelItem[] = [
   ...MODELS_PART_1,
   ...MODELS_PART_2,
   ...MODELS_PART_3
+];
+
+const NEW_SET = new Set(NEW_MODEL_IDS);
+export const ALL_MODELS: ModelItem[] = [
+  ...NEW_MODEL_IDS.map((id) => CATALOG_MODELS.find((m) => m.id === id)).filter((m): m is ModelItem => Boolean(m)),
+  ...CATALOG_MODELS.filter((m) => !NEW_SET.has(m.id)),
 ];
 
