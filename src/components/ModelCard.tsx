@@ -174,6 +174,7 @@ const ModelCardComponent: React.FC<ModelCardProps> = ({
 
   const handleAccessFolder = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
+    if (model.driveUrl === '#') return;
     if (onDirectDownload) onDirectDownload(model);
     window.open(model.driveUrl || VIP_DRIVE_MAIN_URL, '_blank', 'noopener,noreferrer');
   }, [onDirectDownload, model]);
@@ -332,7 +333,7 @@ const ModelCardComponent: React.FC<ModelCardProps> = ({
             onClick={handleAccessFolder}
             className="text-[#ff5500] hover:text-[#ff7733] font-bold tracking-wide uppercase flex items-center gap-1 transition-colors cursor-pointer text-[11px]"
           >
-            <span>{model.driveUrl?.startsWith('/') ? 'BAIXAR ARQUIVO' : 'BAIXAR NO DRIVE'}</span>
+            <span>{model.driveUrl === '#' ? 'EM BREVE' : model.driveUrl?.startsWith('/') ? 'BAIXAR ARQUIVO' : 'BAIXAR NO DRIVE'}</span>
             <span className="text-sm">→</span>
           </button>
 
