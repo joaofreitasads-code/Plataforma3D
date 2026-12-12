@@ -443,7 +443,7 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
                 >
                   {isVipCheckout && <Lock className="w-4 h-4 stroke-[2.5]" />}
                   <ExternalLink className="w-4 h-4 stroke-[2.5]" />
-                  <span>{isVipCheckout ? 'ACESSAR PRODUTO' : 'ACESSAR PASTA NO GOOGLE DRIVE'}</span>
+                  <span>{isVipCheckout ? 'ACESSAR PRODUTO' : model.driveUrl?.startsWith('/') ? 'BAIXAR ARQUIVO STL' : 'ACESSAR PASTA NO GOOGLE DRIVE'}</span>
                 </button>
               </div>
             </div>

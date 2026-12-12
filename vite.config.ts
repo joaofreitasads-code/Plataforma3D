@@ -56,7 +56,7 @@ export default defineConfig(() => {
           // Página de entrega dos produtos fica fora do app instalado
           globIgnores: ['**/entrega.html'],
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
-          navigateFallbackDenylist: [/^\/api\//, /^\/entrega(\/|\.html|$)/, /^\/metodo-ml-shopee/, /^\/metodo-oferta/, /^\/metodo-ultima-chance/],
+          navigateFallbackDenylist: [/^\/api\//, /^\/entrega(\/|\.html|$)/, /^\/metodo-ml-shopee/, /^\/metodo-oferta/, /^\/metodo-ultima-chance/, /^\/modelos\//, /\.(zip|stl|3mf)$/i],
           cleanupOutdatedCaches: true,
           runtimeCaching: [
             {

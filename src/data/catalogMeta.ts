@@ -332,7 +332,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "zap",
     accentColor: "text-neutral-400",
     description: "38 modelos clássicos da 1ª geração com fotos reais e arquivos STL completos: Ivysaur Pokébola, Charizard, Blastoise, Gengar, Gyarados, Abra, Haunter, Eeveelutions, Onix e muito mais.",
-    count: 71,
+    count: 72,
     driveFolderUrl: "https://drive.google.com/drive/folders/11w8N3fu5M4Vg3Avy8nvKn8dybPaqA9Uf?usp=sharing",
   },
   {
