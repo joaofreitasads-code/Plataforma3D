@@ -692,7 +692,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                           </span>
                         </span>
                         <span className="text-xs sm:text-sm text-neutral-300">
-                          12x de <b className="text-white text-base">R$ 16,41</b> sem juros
+                          12x de <b className="text-white text-base">R$ 19,78</b> no cartão
                         </span>
                       </div>
                     </div>
