@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Check,
   ShieldCheck,
@@ -8,7 +8,7 @@ import {
   X as XIcon,
   AlertTriangle,
   Clock,
-  Play,
+  Volume2,
   Lock,
   CheckCircle2,
   Sparkles,
@@ -236,7 +236,6 @@ const UpsellPage: React.FC<{ mode?: "upsell" | "sales" | "downsell" }> = ({
     : `${inst} no cartão ou ${price} à vista`;
   const [declined, setDeclined] = useState(false);
   const [showBar, setShowBar] = useState(false);
-  const [vsl, setVsl] = useState(false);
   const [faq, setFaq] = useState<number | null>(0);
   const [lapRef, lap] = useScrollProgress<HTMLDivElement>();
 
@@ -585,56 +584,18 @@ ${FX_CSS}
             </p>
           </Reveal>
 
-          {/* tela de cinema */}
+          {/* VSL vertical */}
           <Reveal v="scale" d={1.4} className="mt-9 sm:mt-12">
-            <div className="relative mx-auto max-w-4xl">
+            <div className="relative mx-auto w-[min(88vw,380px)]">
               <div className="absolute -inset-10 bg-gradient-to-r from-amber-400/20 via-orange-500/25 to-rose-500/20 blur-3xl rounded-full" />
               <GlowFrame
-                className="rounded-[24px] fx-reflect"
-                inner="rounded-[22px]"
+                className="rounded-[28px] fx-reflect"
+                inner="rounded-[26px]"
               >
-                <div className="relative aspect-video">
-                  {vsl ? (
-                    <div className="absolute inset-0 text-left">
-                      <MotionVideo
-                        scenes={vslScenes(price)}
-                        autoPlay
-                        title="Método ML & Shopee 3D"
-                      />
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setVsl(true)}
-                      className="group absolute inset-0 w-full h-full"
-                      aria-label="Assistir ao vídeo completo"
-                    >
-                      <LoopVideo
-                        src={`${A}/trailer.mp4`}
-                        poster={`${A}/trailer.webp`}
-                        eager
-                        className="absolute inset-0 w-full h-full object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/20" />
-                      <span className="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/55 backdrop-blur text-[10.5px] sm:text-[11px] font-extrabold tracking-[0.2em]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500 fx-blink" />{" "}
-                        TRAILER
-                      </span>
-                      <span className="absolute inset-0 flex flex-col items-center justify-end pb-5 sm:pb-8 gap-3">
-                        <span className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center shadow-[0_0_60px_rgba(251,191,36,.7)] group-hover:scale-110 transition-transform">
-                          <span className="absolute inset-0 rounded-full bg-amber-400 animate-ping opacity-40" />
-                          <Play
-                            className="relative w-7 h-7 sm:w-9 sm:h-9 ml-1"
-                            fill="currentColor"
-                          />
-                        </span>
-                        <span className="text-[13.5px] sm:text-[16px] font-extrabold drop-shadow">
-                          Assistir ao vídeo completo • 1:31
-                        </span>
-                      </span>
-                    </button>
-                  )}
-                </div>
+                <VerticalVsl
+                  src={`${A}/vsl-vertical.mp4`}
+                  poster={`${A}/vsl-vertical.webp`}
+                />
               </GlowFrame>
             </div>
           </Reveal>
@@ -1338,6 +1299,55 @@ ${FX_CSS}
           </div>
         </div>
       }
+    </div>
+  );
+};
+
+/** VSL vertical: começa sem som em prévia; ao tocar, reinicia do começo com som. */
+const VerticalVsl: React.FC<{ src: string; poster: string }> = ({
+  src,
+  poster,
+}) => {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [sound, setSound] = useState(false);
+  const start = () => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = false;
+    v.currentTime = 0;
+    v.controls = true;
+    void v.play();
+    setSound(true);
+  };
+  return (
+    <div className="relative aspect-[9/16] bg-black">
+      <video
+        ref={ref}
+        src={src}
+        poster={poster}
+        autoPlay
+        muted
+        playsInline
+        preload="metadata"
+        loop={!sound}
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      {!sound && (
+        <button
+          type="button"
+          onClick={start}
+          className="group absolute inset-0 w-full h-full flex flex-col items-center justify-end gap-3 pb-[9%] bg-gradient-to-t from-black/60 via-transparent to-transparent"
+          aria-label="Assistir ao vídeo com som"
+        >
+          <span className="relative w-16 h-16 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center shadow-[0_0_60px_rgba(251,191,36,.7)] group-hover:scale-110 transition-transform">
+            <span className="absolute inset-0 rounded-full bg-amber-400 animate-ping opacity-40" />
+            <Volume2 className="relative w-8 h-8" />
+          </span>
+          <span className="px-4 py-2 rounded-full bg-black/70 backdrop-blur text-[14px] font-extrabold">
+            Toque para assistir com som • 1:57
+          </span>
+        </button>
+      )}
     </div>
   );
 };
