@@ -212,7 +212,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "sword",
     accentColor: "text-amber-400",
     description: "Coleção completa com 31 mascotes 3D dos maiores clubes do Brasil (Flamengo, Corinthians, Palmeiras, São Paulo, Santos, Grêmio, Inter, Vasco, Botafogo, Fluminense, Cruzeiro, Galo, Ceará, Goiás, Sport, Ponte Preta, Vila Nova) e Seleção Brasileira (Canarinho Furioso & Canarinha Feliz), além de edições temáticas Super Mario torcedor. Arquivos STL, 3MF multicolor e fotos exclusivas sem repetição.",
-    count: 31,
+    count: 40,
     driveFolderUrl: "https://drive.google.com/drive/folders/1D8yBzLyaUmnhVl1i_nsRjEUHPGInYHzD?usp=sharing",
   },
   {
