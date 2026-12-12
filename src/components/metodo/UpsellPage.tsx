@@ -47,7 +47,7 @@ const START_KEY = "metodo-upsell-start";
 const A = "/upsell";
 /** Parcelamento mostrado na página. */
 const INSTALLMENTS = 12;
-const INSTALLMENT_VALUE = "16,41";
+const INSTALLMENT_VALUE = "19,78";
 
 /* Downsell "última chance" (/metodo-ultima-chance) */
 const DOWNSELL_MINUTES = 10;
@@ -233,7 +233,7 @@ const UpsellPage: React.FC<{ mode?: "upsell" | "sales" | "downsell" }> = ({
     : `${INSTALLMENTS}x de R$ ${INSTALLMENT_VALUE}`;
   const ctaSub = deal
     ? `De ${fullPrice} por apenas ${price}${inst ? ` ou ${inst}` : " à vista"}`
-    : `${inst} sem juros ou ${price} à vista`;
+    : `${inst} no cartão ou ${price} à vista`;
   const [declined, setDeclined] = useState(false);
   const [showBar, setShowBar] = useState(false);
   const [vsl, setVsl] = useState(false);
@@ -381,7 +381,7 @@ const UpsellPage: React.FC<{ mode?: "upsell" | "sales" | "downsell" }> = ({
           </span>
         </div>
         <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 ring-1 ring-emerald-400/40 text-emerald-300 text-[13px] font-extrabold">
-          <Check className="w-3.5 h-3.5" /> SEM JUROS
+          <Check className="w-3.5 h-3.5" /> PARCELADO NO CARTÃO
         </div>
         <div className="text-[13.5px] text-slate-400 mt-2">
           ou <b className="text-white">{price}</b> à vista • pagamento único,
@@ -1321,7 +1321,7 @@ ${FX_CSS}
                 </div>
               ) : (
                 <div className="text-[11px] text-emerald-400 font-bold">
-                  sem juros
+                  no cartão
                 </div>
               )}
             </div>
