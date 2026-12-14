@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
+  BellRing,
   Mail,
   Send,
   Clock,
@@ -23,6 +24,7 @@ import {
   type DailySlotId,
 } from '../data/dailyNotifications';
 import { BroadcastComposer, type BroadcastNoticeAdmin, type SendQueueStatus } from './BroadcastComposer';
+import { PushComposer } from './PushComposer';
 
 interface SubscriberItem {
   email: string;
@@ -88,7 +90,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
   const [loadingOverview, setLoadingOverview] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
-  const [activeSubTab, setActiveSubTab] = useState<'broadcast' | 'campaigns' | 'subscribers' | 'logs'>('broadcast');
+  const [activeSubTab, setActiveSubTab] = useState<'broadcast' | 'push' | 'campaigns' | 'subscribers' | 'logs'>('broadcast');
   const [editingSlot, setEditingSlot] = useState<DailyCampaignConfig | null>(null);
   const [previewCampaign, setPreviewCampaign] = useState<DailyCampaignConfig | null>(null);
 
@@ -659,6 +661,19 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
 
         <button
           type="button"
+          onClick={() => setActiveSubTab('push')}
+          className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition ${
+            activeSubTab === 'push'
+              ? 'bg-[#ff5500] text-white'
+              : 'bg-[#181b25] text-neutral-300 hover:text-white'
+          }`}
+        >
+          <BellRing className="w-3.5 h-3.5" />
+          <span>Notificação no celular</span>
+        </button>
+
+        <button
+          type="button"
           onClick={() => setActiveSubTab('campaigns')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition ${
             activeSubTab === 'campaigns'
@@ -716,6 +731,9 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
           }}
         />
       )}
+
+      {/* NOTIFICAÇÃO NO CELULAR (push da Loja 3D) */}
+      {activeSubTab === 'push' && adminToken && <PushComposer adminToken={adminToken} showToast={showToast} />}
 
       {/* TAB 1: 3 DAILY CAMPAIGNS */}
       {activeSubTab === 'campaigns' && overview && (

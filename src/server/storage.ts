@@ -154,3 +154,48 @@ export async function popAllFromList<T>(key: string): Promise<T[]> {
   if (current.length > 0) await writeJson(key, []);
   return current;
 }
+
+// ---------------------------------------------------------------------------
+// Hash (campo -> JSON): usado pelas inscrições de notificação no celular
+// ---------------------------------------------------------------------------
+export async function hashSet(key: string, field: string, value: unknown): Promise<void> {
+  const cfg = getRedisConfig();
+  if (cfg) {
+    await redisCommand(cfg, ['HSET', key, field, JSON.stringify(value)]);
+    return;
+  }
+  const current = (await readJson<Record<string, unknown>>(key)) || {};
+  current[field] = value;
+  await writeJson(key, current);
+}
+
+export async function hashDelete(key: string, fields: string[]): Promise<void> {
+  if (fields.length === 0) return;
+  const cfg = getRedisConfig();
+  if (cfg) {
+    await redisCommand(cfg, ['HDEL', key, ...fields]);
+    return;
+  }
+  const current = (await readJson<Record<string, unknown>>(key)) || {};
+  for (const f of fields) delete current[f];
+  await writeJson(key, current);
+}
+
+export async function hashGetAll<T>(key: string): Promise<Record<string, T>> {
+  const cfg = getRedisConfig();
+  if (cfg) {
+    const raw = await redisCommand(cfg, ['HGETALL', key]);
+    const out: Record<string, T> = {};
+    if (Array.isArray(raw)) {
+      for (let i = 0; i + 1 < raw.length; i += 2) {
+        try {
+          out[String(raw[i])] = JSON.parse(String(raw[i + 1])) as T;
+        } catch {
+          // ignora registro corrompido
+        }
+      }
+    }
+    return out;
+  }
+  return (await readJson<Record<string, T>>(key)) || {};
+}
