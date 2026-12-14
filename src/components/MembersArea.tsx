@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef, useDeferredValue, useCallback, startTransition, lazy, Suspense } from 'react';
+import { PushOptIn } from './PushOptIn';
 import { useBroadcastNotices } from '../hooks/useBroadcastNotices';
 import {
   Search, Bell, Heart, Menu, X, Box, LogOut,
@@ -80,12 +81,37 @@ const TabLoadingFallback = (
   </div>
 );
 
+// Links das notificações no celular abrem direto numa aba: /?aba=loja, /?aba=catalogo ...
+const TAB_FROM_LINK: Record<string, TabKey> = {
+  loja: 'lembrancinhas',
+  catalogo: 'catalog',
+  lancamentos: 'catalog',
+  aceleradores: 'aceleradores',
+  bonus: 'bonus',
+  favoritos: 'favorites',
+  calculadora: 'calculator',
+};
+
+function readTabFromLink(): TabKey {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const aba = (params.get('aba') || '').toLowerCase();
+    if (!aba) return 'catalog';
+    params.delete('aba');
+    const qs = params.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
+    return TAB_FROM_LINK[aba] || 'catalog';
+  } catch {
+    return 'catalog';
+  }
+}
+
 export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout }) => {
   const [modelsList, setModelsList] = useState<ModelItem[]>(() => cachedFullModels || FRONT_DASHBOARD_MODELS);
   const [isFullCatalogLoaded, setIsFullCatalogLoaded] = useState<boolean>(() => Boolean(cachedFullModels));
 
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<TabKey>('catalog');
+  const [activeTab, setActiveTab] = useState<TabKey>(readTabFromLink);
   const [searchQuery, setSearchQuery] = useState('');
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const [selectedPill, setSelectedPill] = useState<string>('all');
@@ -619,6 +645,11 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
 
         {/* Main Viewport Content */}
         <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 text-left">
+          {/* Convite para ativar as notificações da Loja 3D no celular */}
+          {(activeTab === 'catalog' || activeTab === 'lembrancinhas') && (
+            <PushOptIn user={{ email: currentUser?.email, name: currentUser?.name }} />
+          )}
+
           {/* VIEW: CATALOG */}
           {activeTab === 'catalog' && (
             <div className="space-y-8">
@@ -1529,6 +1560,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           {/* VIEW: CONFIGURAÇÕES */}
           {activeTab === 'settings' && (
             <Suspense fallback={TabLoadingFallback}>
+              <PushOptIn variant="settings" user={{ email: currentUser?.email, name: currentUser?.name }} />
               <SettingsTab
                 favoriteCount={favorites.length}
                 onClearFavorites={() => setFavorites([])}

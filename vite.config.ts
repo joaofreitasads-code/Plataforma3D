@@ -52,6 +52,8 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          // Recebe as notificações no celular (push) e abre o link ao tocar
+          importScripts: ['/push-sw.js'],
           globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
           // Página de entrega dos produtos fica fora do app instalado
           globIgnores: ['**/entrega.html'],
