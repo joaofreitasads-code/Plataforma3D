@@ -202,7 +202,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "key",
     accentColor: "text-amber-400",
     description: "Coleção comercial de altíssima saída e margem de lucro. Inclui linha exclusiva de Chaveiros Cabeça Lego Apertáveis (Deadpool, Homem-Aranha, Venom, Capitão América, Múmia e Skeleton), além de linhas religiosas, Pokémon e pets com imagens reais sem repetição e arquivos STL dedicados.",
-    count: 104,
+    count: 134,
     driveFolderUrl: "https://drive.google.com/drive/folders/1z6kfc6DL60BvHp7rOnYZelOqo8GykSVh?usp=drive_link",
   },
   {
@@ -242,7 +242,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "shield",
     accentColor: "text-neutral-400",
     description: "Esculturas religiosas e sacras em alta resolução com fotos reais e STLs: São Francisco, Santo Cristo, Mãe Maria, Leão de Judá e Cruz Sagrada.",
-    count: 7,
+    count: 24,
     driveFolderUrl: "https://drive.google.com/drive/folders/1B7KfNkQyk1Tc0kIPk2yAp4wrXgt1Kr_4?usp=drive_link",
   },
   {
@@ -262,7 +262,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "sparkles",
     accentColor: "text-neutral-400",
     description: "Acervo monumental de 99 minifiguras em escala 500% (~22cm): Ayrton Senna, Harry Potter, Michael Jackson, Luffy, Goku, Darth Vader, Bob Ross, Homem-Aranha e muito mais.",
-    count: 99,
+    count: 109,
     driveFolderUrl: "https://drive.google.com/drive/folders/1Mxm7HJ_K3tEUVGdbut92nwkJg-rNQI8o?usp=drive_link",
   },
   {
@@ -292,7 +292,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "box",
     accentColor: "text-neutral-400",
     description: "Figuras articuladas do universo Minecraft: Zombie 500%, Esqueleto, Raposa Laranja, Tocha funcional e mobs em blocos.",
-    count: 13,
+    count: 45,
     driveFolderUrl: "https://drive.google.com/drive/folders/1VXWqYw1UzwB8jtOSTS5TGDpnrjqlF_cF?usp=drive_link",
   },
   {
@@ -312,7 +312,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "sword",
     accentColor: "text-neutral-400",
     description: "Wandinha Addams 500%, Medusa mitológica, Master Chief Mecha, Soldado Toy Story, Ninjas e figuras exclusivas.",
-    count: 23,
+    count: 118,
     driveFolderUrl: "https://drive.google.com/drive/folders/1mDsdUmRKH5MbxcZz0-AAfV0vixWAm78R?usp=drive_link",
   },
   {
@@ -332,7 +332,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "zap",
     accentColor: "text-neutral-400",
     description: "38 modelos clássicos da 1ª geração com fotos reais e arquivos STL completos: Ivysaur Pokébola, Charizard, Blastoise, Gengar, Gyarados, Abra, Haunter, Eeveelutions, Onix e muito mais.",
-    count: 72,
+    count: 116,
     driveFolderUrl: "https://drive.google.com/drive/folders/11w8N3fu5M4Vg3Avy8nvKn8dybPaqA9Uf?usp=sharing",
   },
   {
@@ -392,7 +392,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "gamepad",
     accentColor: "text-neutral-400",
     description: "Engrenagens cinemáticas, quebra-cabeças 3D, jogos de lógica, labirintos e brinquedos pedagógicos para montagem e diversão.",
-    count: 12,
+    count: 20,
     driveFolderUrl: "https://drive.google.com/drive/folders/1w5m7gG4vQ1g9M-979144wP53805V6G9N",
   },
   {
@@ -412,7 +412,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "sparkles",
     accentColor: "text-neutral-400",
     description: "25 modelos Funko Pop clássicos com fotos reais: Goku, Chaves, Hulk, Homem de Ferro, Batman, Toy Story e mais.",
-    count: 39,
+    count: 14,
     driveFolderUrl: "https://drive.google.com/drive/folders/175F3xYnU59y-0G9N6v5M8P-39714qV5N",
   }
 ];
