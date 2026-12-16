@@ -312,7 +312,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "sword",
     accentColor: "text-neutral-400",
     description: "Wandinha Addams 500%, Medusa mitológica, Master Chief Mecha, Soldado Toy Story, Ninjas e figuras exclusivas.",
-    count: 118,
+    count: 44,
     driveFolderUrl: "https://drive.google.com/drive/folders/1mDsdUmRKH5MbxcZz0-AAfV0vixWAm78R?usp=drive_link",
   },
   {
@@ -332,7 +332,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "zap",
     accentColor: "text-neutral-400",
     description: "38 modelos clássicos da 1ª geração com fotos reais e arquivos STL completos: Ivysaur Pokébola, Charizard, Blastoise, Gengar, Gyarados, Abra, Haunter, Eeveelutions, Onix e muito mais.",
-    count: 116,
+    count: 108,
     driveFolderUrl: "https://drive.google.com/drive/folders/11w8N3fu5M4Vg3Avy8nvKn8dybPaqA9Uf?usp=sharing",
   },
   {

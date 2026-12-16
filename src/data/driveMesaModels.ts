@@ -25,50 +25,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-alicia-pais-das-maravilhas",
-    "title": "ALICIA PAIS DAS MARAVILHAS (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1Roo1DtyW4WnTyCR0UzWekVAP_09P37Jh?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1elF4ik3oUHOldEjG1MbSWrHFzcWLrxHX",
-    "imageUrl": "/drive-mesa/alicia-pais-das-maravilhas.webp",
-    "thumbnailUrl": "/drive-mesa/alicia-pais-das-maravilhas.webp",
-    "images": [
-      "/drive-mesa/alicia-pais-das-maravilhas.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "ALICIA PAIS DAS MARAVILHAS com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Naty Ramos - Alicia.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1elF4ik3oUHOldEjG1MbSWrHFzcWLrxHX"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-angelica-rugrats",
-    "title": "ANGELICA RUGRATS (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1GR9jR5Of1xUJo3UuOSTOzBWREcMs55hP?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1G22zRqszmh52K2Ac6lVvim8hqjIFspIZ",
-    "imageUrl": "/drive-mesa/angelica-rugrats.webp",
-    "thumbnailUrl": "/drive-mesa/angelica-rugrats.webp",
-    "images": [
-      "/drive-mesa/angelica-rugrats.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "ANGELICA RUGRATS com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Naty Ramos Art - Angelica Rugrats t.me_MOXOMOR_aka.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1G22zRqszmh52K2Ac6lVvim8hqjIFspIZ"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-articuno-pokebolas",
     "title": "ARTICUNO POKEBOLAS (STL)",
     "category": "Pokémon 3D",
@@ -87,160 +43,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
       {
         "name": "#0144 Articuno.zip",
         "url": "https://drive.google.com/uc?export=download&id=1F2w7t8DJ54js2uJMccH28mdlzFXV8GhK"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-artinspector",
-    "title": "ARTINSPECTOR (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/15mMxHhua8zv8RZRDYZNM_Oc1d53wHUy8?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1CkICd9SawP_IaS0orUaCnSL_ksamaMgc",
-    "imageUrl": "/drive-mesa/artinspector.webp",
-    "thumbnailUrl": "/drive-mesa/artinspector.webp",
-    "images": [
-      "/drive-mesa/artinspector.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "ARTINSPECTOR com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Naty_Ramos_ArtInspector_Gagdet.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1CkICd9SawP_IaS0orUaCnSL_ksamaMgc"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-astro-cachorro",
-    "title": "ASTRO CACHORRO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1a31oTUi08KtiN6yymCX79WMGvg46c6jF?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1JqgsyhLnFs9VG0BGMdDVkjTtJv8tA4dK",
-    "imageUrl": "/drive-mesa/astro-cachorro.webp",
-    "thumbnailUrl": "/drive-mesa/astro-cachorro.webp",
-    "images": [
-      "/drive-mesa/astro-cachorro.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "ASTRO CACHORRO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Astro - The Jetson - Naty Ramos.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1JqgsyhLnFs9VG0BGMdDVkjTtJv8tA4dK"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-barty-simpsons-de-batman",
-    "title": "BARTY SIMPSONS DE BATMAN (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1htgJM9sOtQY1NCyzFbJL8b0yzvrb_TxT?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1EF1wzhLWHqOtI4Zr9uVccAnhX2fYNDU6",
-    "imageUrl": "/drive-mesa/barty-simpsons-de-batman.webp",
-    "thumbnailUrl": "/drive-mesa/barty-simpsons-de-batman.webp",
-    "images": [
-      "/drive-mesa/barty-simpsons-de-batman.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BARTY SIMPSONS DE BATMAN com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Bartman - Naty Ramos - 15cm.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1EF1wzhLWHqOtI4Zr9uVccAnhX2fYNDU6"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-betty-boop-boneca",
-    "title": "BETTY BOOP BONECA (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1tzyToMFe0UDmUUqs5h5AIrkIsN0mKtx2?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=16KzrxX30y-uOiSSmZLE5ynB6wPN3CYYL",
-    "imageUrl": "/drive-mesa/betty-boop-boneca.webp",
-    "thumbnailUrl": "/drive-mesa/betty-boop-boneca.webp",
-    "images": [
-      "/drive-mesa/betty-boop-boneca.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BETTY BOOP BONECA com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Naty Ramos Art - BETTY BOOP t.me_MOXOMOR_aka.rar",
-        "url": "https://drive.google.com/uc?export=download&id=16KzrxX30y-uOiSSmZLE5ynB6wPN3CYYL"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-billy-o-fantoche",
-    "title": "BILLY O FANTOCHE (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1QJrUpxnWTL3GqRFuQbq4pnU0jU7yGspV?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1hIwYs5fHfM-M5OxcvKUlA56oH2VDwcrw",
-    "imageUrl": "/drive-mesa/billy-o-fantoche.webp",
-    "thumbnailUrl": "/drive-mesa/billy-o-fantoche.webp",
-    "images": [
-      "/drive-mesa/billy-o-fantoche.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BILLY O FANTOCHE com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Art the Clown.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1hIwYs5fHfM-M5OxcvKUlA56oH2VDwcrw"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-blue-eyes-dragao-branco",
-    "title": "BLUE-EYES DRAGÃO BRANCO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1iIDGtlPgeqHhtSG9DTUN6mjYcfwcWhPe?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1AjBScmyWer20Z6blIEvlqAfSo22czxxz",
-    "imageUrl": "/drive-mesa/blue-eyes-dragao-branco.webp",
-    "thumbnailUrl": "/drive-mesa/blue-eyes-dragao-branco.webp",
-    "images": [
-      "/drive-mesa/blue-eyes-dragao-branco.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BLUE-EYES DRAGÃO BRANCO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "@allstlbrasill white-dragon.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1AjBScmyWer20Z6blIEvlqAfSo22czxxz"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-boneca-de-pano-da-lilo",
-    "title": "BONECA DE PANO DA LILO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1LgLmLSCBeypDsZduyKsVGHGOJlUe3d_8?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1e-aIy2a-Z1lylqrqWcxvenCl9NW92zE3",
-    "imageUrl": "/drive-mesa/boneca-de-pano-da-lilo.webp",
-    "thumbnailUrl": "/drive-mesa/boneca-de-pano-da-lilo.webp",
-    "images": [
-      "/drive-mesa/boneca-de-pano-da-lilo.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECA DE PANO DA LILO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Scrump_Lilo_amp_amp_Stitch.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1e-aIy2a-Z1lylqrqWcxvenCl9NW92zE3"
       }
     ]
   },
@@ -267,28 +69,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-boneca-rumi",
-    "title": "BONECA RUMI (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1h_XZgrgvsmr6Gm17TCqY48mo0NdRoeEg?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1V24OTU1fw15EAa296qc32LhS2TiOsk43",
-    "imageUrl": "/drive-mesa/boneca-rumi.webp",
-    "thumbnailUrl": "/drive-mesa/boneca-rumi.webp",
-    "images": [
-      "/drive-mesa/boneca-rumi.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECA RUMI com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Rumi.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1V24OTU1fw15EAa296qc32LhS2TiOsk43"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-boneca-ryu-street-fighter",
     "title": "BONECA RYU STREET FIGHTER (STL)",
     "category": "Personagens 3D",
@@ -311,28 +91,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-boneca-sally",
-    "title": "BONECA SALLY (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1ugWR-5pgE0jK_pGIYzjFnwiEv1As8SAi?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1Z_nykjAl6Vd50gfP5JneYVoxz3txMWds",
-    "imageUrl": "/drive-mesa/boneca-sally.webp",
-    "thumbnailUrl": "/drive-mesa/boneca-sally.webp",
-    "images": [
-      "/drive-mesa/boneca-sally.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECA SALLY com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Sally.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1Z_nykjAl6Vd50gfP5JneYVoxz3txMWds"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-boneca-sheeva-ciberpop",
     "title": "BONECA SHEEVA CIBERPOP (STL)",
     "category": "Personagens 3D",
@@ -351,28 +109,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
       {
         "name": "sheeva-mk-multipart-no-ams20260718-1-9nnt1t.zip",
         "url": "https://drive.google.com/uc?export=download&id=1ElVf1RZwCizFc0N6NwyI5yUWfU8v02qL"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-boneca-zoey",
-    "title": "BONECA ZOEY (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1EPkWPIGtBNO8ATY2uFlSpX8otHnx_pRy?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1Kr9PpvWrGODXKkb36SRDet1Vfh6jDRXR",
-    "imageUrl": "/drive-mesa/boneca-zoey.webp",
-    "thumbnailUrl": "/drive-mesa/boneca-zoey.webp",
-    "images": [
-      "/drive-mesa/boneca-zoey.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECA ZOEY com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Zoey.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1Kr9PpvWrGODXKkb36SRDet1Vfh6jDRXR"
       }
     ]
   },
@@ -421,50 +157,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-boneco-buzz-lightyear",
-    "title": "BONECO BUZZ LIGHTYEAR (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1hiGjxooO-Qswu2IqzLE1DQ0LeBHuYXjD?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1lzMhncx12tzmiKRSgFWij5UX16HCqK4Z",
-    "imageUrl": "/drive-mesa/boneco-buzz-lightyear.webp",
-    "thumbnailUrl": "/drive-mesa/boneco-buzz-lightyear.webp",
-    "images": [
-      "/drive-mesa/boneco-buzz-lightyear.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECO BUZZ LIGHTYEAR com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Buzz Lightyear.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1lzMhncx12tzmiKRSgFWij5UX16HCqK4Z"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-boneco-chucky",
-    "title": "BONECO CHUCKY (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1MRTkvtZUl14hn9zrIVI_XjyO37MU5r3m?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1fM8YGrQcAw4UgpOBe67u7cWZR4r-nEJB",
-    "imageUrl": "/drive-mesa/boneco-chucky.webp",
-    "thumbnailUrl": "/drive-mesa/boneco-chucky.webp",
-    "images": [
-      "/drive-mesa/boneco-chucky.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECO CHUCKY com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Chucky.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1fM8YGrQcAw4UgpOBe67u7cWZR4r-nEJB"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-boneco-ciber-pop-arnold-schwarzenegger",
     "title": "BONECO CIBER POP ARNOLD SCHWARZENEGGER (STL)",
     "category": "Personagens 3D",
@@ -487,72 +179,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-boneco-coracao-3d",
-    "title": "BONECO CORAÇÃO 3D (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1ak0XcKuFTJ-wmHdv2kHc29g7Vn-gA7zD?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1c8ZUj0lIHg1Q5oDpIAQk4NuoIW0BztcQ",
-    "imageUrl": "/drive-mesa/boneco-coracao-3d.webp",
-    "thumbnailUrl": "/drive-mesa/boneco-coracao-3d.webp",
-    "images": [
-      "/drive-mesa/boneco-coracao-3d.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECO CORAÇÃO 3D com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D Heart.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1c8ZUj0lIHg1Q5oDpIAQk4NuoIW0BztcQ"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-boneco-demogorgon",
-    "title": "BONECO DEMOGORGON (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1fbBVlBz8NH73hZdKxRojLNp_WYmyypmv?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1GNZOdv1OfS2Oe_UZwGTCURc1ofpRAZtN",
-    "imageUrl": "/drive-mesa/boneco-demogorgon.webp",
-    "thumbnailUrl": "/drive-mesa/boneco-demogorgon.webp",
-    "images": [
-      "/drive-mesa/boneco-demogorgon.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECO DEMOGORGON com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Demogorgon.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1GNZOdv1OfS2Oe_UZwGTCURc1ofpRAZtN"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-boneco-dudley",
-    "title": "BONECO DUDLEY (3MF)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • 3MF",
-    "driveUrl": "https://drive.google.com/drive/folders/1gaeNWVuuABNCX18KSRO7NiHYfHy7RV8K?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1im_rHeYaMXXG9ObuZq6GUYYQhkByJUzr",
-    "imageUrl": "/drive-mesa/boneco-dudley.webp",
-    "thumbnailUrl": "/drive-mesa/boneco-dudley.webp",
-    "images": [
-      "/drive-mesa/boneco-dudley.webp"
-    ],
-    "fileSize": "1 arquivo 3MF",
-    "description": "BONECO DUDLEY com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Cyberpop_Dudley_Buildplate.3mf",
-        "url": "https://drive.google.com/uc?export=download&id=1im_rHeYaMXXG9ObuZq6GUYYQhkByJUzr"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-boneco-exodia",
     "title": "BONECO EXODIA (STL)",
     "category": "Personagens 3D",
@@ -571,28 +197,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
       {
         "name": "exodia-multipart-no-ams20260702-1-8ygwkg.zip",
         "url": "https://drive.google.com/uc?export=download&id=1SvBh2kOue1JfLuyrbSsAxSEeNrlXuWDk"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-boneco-freeddy-krueger",
-    "title": "BONECO FREEDDY KRUEGER (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1K_yA5oLAGOdd6NBAAzP7woYgGL4GWiG3?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1gg2pucyznBZPPzwExWAAHpXuXUj41Wn4",
-    "imageUrl": "/drive-mesa/boneco-freeddy-krueger.webp",
-    "thumbnailUrl": "/drive-mesa/boneco-freeddy-krueger.webp",
-    "images": [
-      "/drive-mesa/boneco-freeddy-krueger.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECO FREEDDY KRUEGER com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Freddy Krueger.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1gg2pucyznBZPPzwExWAAHpXuXUj41Wn4"
       }
     ]
   },
@@ -641,50 +245,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-boneco-marvin",
-    "title": "BONECO MARVIN (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1x_gnDc97xY0wEkXp-mKxF9wE9AygmbXI?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=193F8hZJRjjZfGjM9LKiVcEMtfODaq2dN",
-    "imageUrl": "/drive-mesa/boneco-marvin.webp",
-    "thumbnailUrl": "/drive-mesa/boneco-marvin.webp",
-    "images": [
-      "/drive-mesa/boneco-marvin.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECO MARVIN com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Naty Ramos – Marvin the martian.rar",
-        "url": "https://drive.google.com/uc?export=download&id=193F8hZJRjjZfGjM9LKiVcEMtfODaq2dN"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-boneco-michael-myers",
-    "title": "BONECO MICHAEL MYERS (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1tP03nZFOAKhv1rpLLTcOaMSthOH8AWA7?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1KgLvUkf7OJx-0XRpCni-h13JkoteoZXK",
-    "imageUrl": "/drive-mesa/boneco-michael-myers.webp",
-    "thumbnailUrl": "/drive-mesa/boneco-michael-myers.webp",
-    "images": [
-      "/drive-mesa/boneco-michael-myers.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECO MICHAEL MYERS com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Michael Myers.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1KgLvUkf7OJx-0XRpCni-h13JkoteoZXK"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-boneco-reptile-mortal-kombat",
     "title": "BONECO REPTILE MORTAL KOMBAT (STL)",
     "category": "Personagens 3D",
@@ -703,28 +263,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
       {
         "name": "reptile-mortal-kombat-multipart-no-ams20260714-1-9fn7hc.zip",
         "url": "https://drive.google.com/uc?export=download&id=17B0tJcPVneDhyNYCRgRbRaXzbDAAcz5E"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-boneco-rick-and-morty",
-    "title": "BONECO RICK AND MORTY (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1iUQg8g8y9K-sbIju1usce0cSWgnb6qxz?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=10AglljJMBUyWWYSitrdB10jK9GA9QLrR",
-    "imageUrl": "/drive-mesa/boneco-rick-and-morty.webp",
-    "thumbnailUrl": "/drive-mesa/boneco-rick-and-morty.webp",
-    "images": [
-      "/drive-mesa/boneco-rick-and-morty.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECO RICK AND MORTY com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Rick_Sanchez_Boxi3D_Lilypad_Popcorn_Bucket.zip",
-        "url": "https://drive.google.com/uc?export=download&id=10AglljJMBUyWWYSitrdB10jK9GA9QLrR"
       }
     ]
   },
@@ -751,28 +289,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-boneco-sumo",
-    "title": "BONECO SUMO (3MF)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • 3MF",
-    "driveUrl": "https://drive.google.com/drive/folders/16L2ZHD-yPEpx37IxdMLQ_KfFMnAukQ3j?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1GW9gTIo7RY3h86yu0UFjH-Y1-2Z1vYP8",
-    "imageUrl": "/drive-mesa/boneco-sumo.webp",
-    "thumbnailUrl": "/drive-mesa/boneco-sumo.webp",
-    "images": [
-      "/drive-mesa/boneco-sumo.webp"
-    ],
-    "fileSize": "1 arquivo 3MF",
-    "description": "BONECO SUMO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "CYBERPOP_E-SUMO_BUILDPLATES.3mf",
-        "url": "https://drive.google.com/uc?export=download&id=1GW9gTIo7RY3h86yu0UFjH-Y1-2Z1vYP8"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-boneco-time-wizard",
     "title": "BONECO TIME WIZARD (STL)",
     "category": "Personagens 3D",
@@ -791,28 +307,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
       {
         "name": "time-wizard-multipart-no-ams20260704-1-mww0hj.zip",
         "url": "https://drive.google.com/uc?export=download&id=1nT14EOi1-O_-5YDD0zxsjJ8M6QvTnj5d"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-boneco-xenomorfo",
-    "title": "BONECO XENOMORFO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1CZ-U5usjYmCHQVR2tXcMtBRAoi4t_CkS?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1OHXx1kLjw1xuGXLL0c5DjoNytbw4TaG_",
-    "imageUrl": "/drive-mesa/boneco-xenomorfo.webp",
-    "thumbnailUrl": "/drive-mesa/boneco-xenomorfo.webp",
-    "images": [
-      "/drive-mesa/boneco-xenomorfo.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECO XENOMORFO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Xenomorph.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1OHXx1kLjw1xuGXLL0c5DjoNytbw4TaG_"
       }
     ]
   },
@@ -861,204 +355,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-bonecos-oogie-boogie",
-    "title": "BONECOS OOGIE BOOGIE (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1WU61Q7uR00zv5REr4vcapbLzZPIaae7t?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=144ZpJmft_wwiGeDvnCAf-QRb0iSpOz2K",
-    "imageUrl": "/drive-mesa/bonecos-oogie-boogie.webp",
-    "thumbnailUrl": "/drive-mesa/bonecos-oogie-boogie.webp",
-    "images": [
-      "/drive-mesa/bonecos-oogie-boogie.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECOS OOGIE BOOGIE com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_LIttle Oogie Boogie.zip",
-        "url": "https://drive.google.com/uc?export=download&id=144ZpJmft_wwiGeDvnCAf-QRb0iSpOz2K"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-bonecos-predadores",
-    "title": "BONECOS PREDADORES (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1jxA6imdxu4cS8TzQgJTaVUAG8LmjKIQN?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1W1LFUBBMlGKcXyBu4TDeFz7TBurggN10",
-    "imageUrl": "/drive-mesa/bonecos-predadores.webp",
-    "thumbnailUrl": "/drive-mesa/bonecos-predadores.webp",
-    "images": [
-      "/drive-mesa/bonecos-predadores.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BONECOS PREDADORES com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Predator.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1W1LFUBBMlGKcXyBu4TDeFz7TBurggN10"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-bugs-bunny-looney-tunes",
-    "title": "BUGS BUNNY - LOONEY TUNES (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1GlqDlSqh-pieG68pTqnqbIC156mMEtsO?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1W0OQeoMarv53w3XHo5pPvWy_wzArTIAX",
-    "imageUrl": "/drive-mesa/bugs-bunny-looney-tunes.webp",
-    "thumbnailUrl": "/drive-mesa/bugs-bunny-looney-tunes.webp",
-    "images": [
-      "/drive-mesa/bugs-bunny-looney-tunes.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BUGS BUNNY - LOONEY TUNES com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Naty Ramos Art - Bugs Bunny Kawaii t.me_MOXOMOR_aka.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1W0OQeoMarv53w3XHo5pPvWy_wzArTIAX"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-bulbasaros-de-natal",
-    "title": "BULBASAROS DE NATAL (STL)",
-    "category": "Pokémon 3D",
-    "sectionId": "sec-pokemon",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1LLs8NCZgni7COM0-8xJ3YW-CRfAqPToC?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=143auO4Hz66abvbQGuJdrSRbD59zAlQ7d",
-    "imageUrl": "/drive-mesa/bulbasaros-de-natal.webp",
-    "thumbnailUrl": "/drive-mesa/bulbasaros-de-natal.webp",
-    "images": [
-      "/drive-mesa/bulbasaros-de-natal.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BULBASAROS DE NATAL com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Christmas Bulbasaur.zip",
-        "url": "https://drive.google.com/uc?export=download&id=143auO4Hz66abvbQGuJdrSRbD59zAlQ7d"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-bulbasauro",
-    "title": "BULBASAURO (STL)",
-    "category": "Pokémon 3D",
-    "sectionId": "sec-pokemon",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1gXIO6ZAlbydJwHqWKG-pBKISSmGsAmeP?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1vOgsMSUxxtIy2cO3pChdc4mJ4fjsZ4zU",
-    "imageUrl": "/drive-mesa/bulbasauro.webp",
-    "thumbnailUrl": "/drive-mesa/bulbasauro.webp",
-    "images": [
-      "/drive-mesa/bulbasauro.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BULBASAURO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Bulbasaur.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1vOgsMSUxxtIy2cO3pChdc4mJ4fjsZ4zU"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-bulbasauros-de-neve",
-    "title": "BULBASAUROS DE NEVE (STL)",
-    "category": "Pokémon 3D",
-    "sectionId": "sec-pokemon",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1L8FOg0u3amG27T8zPvOBNxIXVEsB0xNB?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1KW6lcCZEYbnlQhncfF4JWxY-HwtyXqEU",
-    "imageUrl": "/drive-mesa/bulbasauros-de-neve.webp",
-    "thumbnailUrl": "/drive-mesa/bulbasauros-de-neve.webp",
-    "images": [
-      "/drive-mesa/bulbasauros-de-neve.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "BULBASAUROS DE NEVE com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Gingerbread Bulbasaur.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1KW6lcCZEYbnlQhncfF4JWxY-HwtyXqEU"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-cachorro-ghost",
-    "title": "CACHORRO GHOST (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1dOoWhf7p6aH4xWQyMtHyegAuIwGv85lX?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=147AeWaL17dEw-yH-HMcMiU2zkXaPoKWF",
-    "imageUrl": "/drive-mesa/cachorro-ghost.webp",
-    "thumbnailUrl": "/drive-mesa/cachorro-ghost.webp",
-    "images": [
-      "/drive-mesa/cachorro-ghost.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "CACHORRO GHOST com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_LIttle Zero the Ghost Dog.zip",
-        "url": "https://drive.google.com/uc?export=download&id=147AeWaL17dEw-yH-HMcMiU2zkXaPoKWF"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-cachorro-golden",
-    "title": "CACHORRO GOLDEN (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1e_EmgkvCxVubBXTYqniVkC1NShxycOoj?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1M8rfoOEOrpdSzjvO2PyGpfXlWnSEi-8H",
-    "imageUrl": "/drive-mesa/cachorro-golden.webp",
-    "thumbnailUrl": "/drive-mesa/cachorro-golden.webp",
-    "images": [
-      "/drive-mesa/cachorro-golden.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "CACHORRO GOLDEN com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Golden Retriever.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1M8rfoOEOrpdSzjvO2PyGpfXlWnSEi-8H"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-calitos-rugrats",
-    "title": "CALITOS RUGRATS (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/14gnAN6lkfpZf3JI_tz5-3e-lWZPHsY7l?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1Rykf0CT-56gwzqTdQETpSWrHdG922y6G",
-    "imageUrl": "/drive-mesa/calitos-rugrats.webp",
-    "thumbnailUrl": "/drive-mesa/calitos-rugrats.webp",
-    "images": [
-      "/drive-mesa/calitos-rugrats.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "CALITOS RUGRATS com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Naty Ramos Art - Carlitos Rugrats t.me_MOXOMOR_aka.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1Rykf0CT-56gwzqTdQETpSWrHdG922y6G"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-cammy-street-fighter",
     "title": "CAMMY STREET FIGHTER (STL)",
     "category": "Personagens 3D",
@@ -1081,28 +377,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-capivara-3d",
-    "title": "CAPIVARA 3D (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1pl0rrKqmGnaOp32-X6F6XGJK6jo1x_If?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1x5oYHPU7mX0IOfvERT7dBgsXC5SiM0xu",
-    "imageUrl": "/drive-mesa/capivara-3d.webp",
-    "thumbnailUrl": "/drive-mesa/capivara-3d.webp",
-    "images": [
-      "/drive-mesa/capivara-3d.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "CAPIVARA 3D com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Capybara.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1x5oYHPU7mX0IOfvERT7dBgsXC5SiM0xu"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-chansey-pokebola",
     "title": "CHANSEY POKEBOLA (STL)",
     "category": "Pokémon 3D",
@@ -1121,50 +395,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
       {
         "name": "#0113 Chansey.zip",
         "url": "https://drive.google.com/uc?export=download&id=1-b4t2OUuxmrO5fElWMjdbGQJSmvuw19L"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-charlie-y-peggy",
-    "title": "CHARLIE Y PEGGY (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1DeMF2dO-N7CTEvx-LOEKMdVLpuC3qGz2?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZiFg4xeCeR7TYu6EhGDROd5WMqJYjb6A",
-    "imageUrl": "/drive-mesa/charlie-y-peggy.webp",
-    "thumbnailUrl": "/drive-mesa/charlie-y-peggy.webp",
-    "images": [
-      "/drive-mesa/charlie-y-peggy.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "CHARLIE Y PEGGY com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Charlie y Peggy - Naty Ramos.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1ZiFg4xeCeR7TYu6EhGDROd5WMqJYjb6A"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-cheshire-gato",
-    "title": "CHESHIRE GATO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1W2dRA6aj6WWHnV7ArmcfOlb0TH1fDFqE?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1Gq70chhFencW3LRQ5rYCcZ-1F0_f0h6p",
-    "imageUrl": "/drive-mesa/cheshire-gato.webp",
-    "thumbnailUrl": "/drive-mesa/cheshire-gato.webp",
-    "images": [
-      "/drive-mesa/cheshire-gato.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "CHESHIRE GATO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Naty Ramos - Cheshire Cat.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1Gq70chhFencW3LRQ5rYCcZ-1F0_f0h6p"
       }
     ]
   },
@@ -1213,204 +443,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-coelho-branco-alicia-pais-das-maravilhas",
-    "title": "COELHO BRANCO - ALICIA PAÍS DAS MARAVILHAS (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1n0icH0rQ6FUVLk9vUYLFLlklVCbwCUYD?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1isAzVSvpkzyKCB7ExGyRevasLQSM2K6M",
-    "imageUrl": "/drive-mesa/coelho-branco-alicia-pais-das-maravilhas.webp",
-    "thumbnailUrl": "/drive-mesa/coelho-branco-alicia-pais-das-maravilhas.webp",
-    "images": [
-      "/drive-mesa/coelho-branco-alicia-pais-das-maravilhas.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "COELHO BRANCO - alicia país das maravilhas com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Conejo blanco - Alicia país maravillas - 15cm - NATY RAMOS.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1isAzVSvpkzyKCB7ExGyRevasLQSM2K6M"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-coragem-o-cao-covarde",
-    "title": "CORAGEM - O CÃO COVARDE (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1gNoPjcMzgBxDF6j_QUHgbjupqd8EH5E1?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1bTwsOplMaRNhCMF1RFp9oju7Z7RGCaAr",
-    "imageUrl": "/drive-mesa/coragem-o-cao-covarde.webp",
-    "thumbnailUrl": "/drive-mesa/coragem-o-cao-covarde.webp",
-    "images": [
-      "/drive-mesa/coragem-o-cao-covarde.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "CORAGEM - O CÃO COVARDE com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Naty Ramos Art - COURAGE t.me_MOXOMOR_aka.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1bTwsOplMaRNhCMF1RFp9oju7Z7RGCaAr"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-coraline-boneca",
-    "title": "CORALINE BONECA (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/16VneWIxWG19eCNAUhrYdf9vc1Cwan3om?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1RasC2bBcaD2hM8Yi4hfBvsV94BYz5U83",
-    "imageUrl": "/drive-mesa/coraline-boneca.webp",
-    "thumbnailUrl": "/drive-mesa/coraline-boneca.webp",
-    "images": [
-      "/drive-mesa/coraline-boneca.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "CORALINE BONECA com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Coraline.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1RasC2bBcaD2hM8Yi4hfBvsV94BYz5U83"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-coruja-das-neves",
-    "title": "CORUJA DAS NEVES (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/13Mj6a1d3eyGZy9HlRtiSe92ZyiQDUZnq?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1ce_oYhRQGykCiOBa9OdCl52Qy5oNAohN",
-    "imageUrl": "/drive-mesa/coruja-das-neves.webp",
-    "thumbnailUrl": "/drive-mesa/coruja-das-neves.webp",
-    "images": [
-      "/drive-mesa/coruja-das-neves.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "CORUJA DAS NEVES com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Snowy Owl.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1ce_oYhRQGykCiOBa9OdCl52Qy5oNAohN"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-daniel-o-travesso",
-    "title": "DANIEL O TRAVESSO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1RdOqqu6zyt8TVbQq9Ujc0zFeoVFI6KS1?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1dXiYMOL37nQDXOmGCn0TJ54ytAW_viXG",
-    "imageUrl": "/drive-mesa/daniel-o-travesso.webp",
-    "thumbnailUrl": "/drive-mesa/daniel-o-travesso.webp",
-    "images": [
-      "/drive-mesa/daniel-o-travesso.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "DANIEL O TRAVESSO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Daniel el Travieso - NATY RAMOS.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1dXiYMOL37nQDXOmGCn0TJ54ytAW_viXG"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-dartacao",
-    "title": "DARTACÃO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1HOmtDh3wQ3zA3xY6mc01PkBY_ay7szDX?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1f__0VfTLpKBvdWu1QojMDlzvonDHWNVv",
-    "imageUrl": "/drive-mesa/dartacao.webp",
-    "thumbnailUrl": "/drive-mesa/dartacao.webp",
-    "images": [
-      "/drive-mesa/dartacao.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "DARTACÃO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Naty_Ramos_ArtGargamel_and_Azrael.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1f__0VfTLpKBvdWu1QojMDlzvonDHWNVv"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-derpy-tiger",
-    "title": "DERPY TIGER (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/155WACXq3gbpzpbUH3Fu_YxGZks4018md?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1_7Hg2d9apdiRwTYa0Ejdqh61oHq8Z7aX",
-    "imageUrl": "/drive-mesa/derpy-tiger.webp",
-    "thumbnailUrl": "/drive-mesa/derpy-tiger.webp",
-    "images": [
-      "/drive-mesa/derpy-tiger.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "DERPY TIGER com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Derpy Tiger.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1_7Hg2d9apdiRwTYa0Ejdqh61oHq8Z7aX"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-dick-vigarista-e-muttley",
-    "title": "DICK VIGARISTA E MUTTLEY (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1Zxm511QFMStzpSrqzaKCoBHHEWYeXGAT?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1SrSiZ76d6bZDhn3R7Zr1cO-ryoFXLgT-",
-    "imageUrl": "/drive-mesa/dick-vigarista-e-muttley.webp",
-    "thumbnailUrl": "/drive-mesa/dick-vigarista-e-muttley.webp",
-    "images": [
-      "/drive-mesa/dick-vigarista-e-muttley.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "DICK VIGARISTA E MUTTLEY com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Pierre Nodoyuna y Patan - Naty Ramos.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1SrSiZ76d6bZDhn3R7Zr1cO-ryoFXLgT-"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-dot-rar",
-    "title": "DOT.RAR (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1DyNGecuBEr72cgplyHB9uRq2cBk_xTUH?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1FKdj4KPUimRNpSglQJhdxlZmWCGcpynp",
-    "imageUrl": "/drive-mesa/dot-rar.webp",
-    "thumbnailUrl": "/drive-mesa/dot-rar.webp",
-    "images": [
-      "/drive-mesa/dot-rar.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "DOT.RAR com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Naty Ramos – Dot.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1FKdj4KPUimRNpSglQJhdxlZmWCGcpynp"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-dragonair-pokebola",
     "title": "DRAGONAIR POKEBOLA (STL)",
     "category": "Pokémon 3D",
@@ -1429,28 +461,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
       {
         "name": "#0148 Dragonair.zip",
         "url": "https://drive.google.com/uc?export=download&id=1pvkTXWo2Vix2MUDil5dSIaD7gKmGjtjL"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-elroy-jetson",
-    "title": "ELROY JETSON (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1cDlDibm-B7FORHRluGF-_OlgVV8g8nx-?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1UNecTKwcDG92jLXKJAtkPTLbOG7Pms6G",
-    "imageUrl": "/drive-mesa/elroy-jetson.webp",
-    "thumbnailUrl": "/drive-mesa/elroy-jetson.webp",
-    "images": [
-      "/drive-mesa/elroy-jetson.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "ELROY JETSON com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Elroy - The Jetson - Naty Ramos.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1UNecTKwcDG92jLXKJAtkPTLbOG7Pms6G"
       }
     ]
   },
@@ -1495,72 +505,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
       {
         "name": "#0196 Espeon.zip",
         "url": "https://drive.google.com/uc?export=download&id=1sHabTxtNcm112JobLAJR9Q0swsxBnlqa"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-formiga-atomica",
-    "title": "FORMIGA ATÔMICA (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1r2iFbuQpVkr1Lp3bUymEQTmE7MRds_TQ?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1twnaf2POoTWXD0Ajcmjk69AtKGDL70DE",
-    "imageUrl": "/drive-mesa/formiga-atomica.webp",
-    "thumbnailUrl": "/drive-mesa/formiga-atomica.webp",
-    "images": [
-      "/drive-mesa/formiga-atomica.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "FORMIGA ATÔMICA com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "La Hormiga Atómica - Naty Ramos.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1twnaf2POoTWXD0Ajcmjk69AtKGDL70DE"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-furia-da-noite",
-    "title": "FÚRIA DA NOITE (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1pMEsv16ckZ6vr2pSlJUtgRrGVJlFVqo9?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1coOT8yy_MP02MZIkk06oF3Mt_NJUmYRq",
-    "imageUrl": "/drive-mesa/furia-da-noite.webp",
-    "thumbnailUrl": "/drive-mesa/furia-da-noite.webp",
-    "images": [
-      "/drive-mesa/furia-da-noite.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "FÚRIA DA NOITE com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Toothless(Night Fury).zip",
-        "url": "https://drive.google.com/uc?export=download&id=1coOT8yy_MP02MZIkk06oF3Mt_NJUmYRq"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-furia-da-noite-branco",
-    "title": "FÚRIA DA NOITE BRANCO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1EN8enK53CnrnkhIGqZRuPMRucYCUT5eA?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1AbTL-X7CJKt0VoKqnWlqnq1jD8mUw1au",
-    "imageUrl": "/drive-mesa/furia-da-noite-branco.webp",
-    "thumbnailUrl": "/drive-mesa/furia-da-noite-branco.webp",
-    "images": [
-      "/drive-mesa/furia-da-noite-branco.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "FÚRIA DA NOITE BRANCO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Light Fury.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1AbTL-X7CJKt0VoKqnWlqnq1jD8mUw1au"
       }
     ]
   },
@@ -1631,50 +575,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-godzilla-3d",
-    "title": "GODZILLA 3D (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1i36S0SHfua93ED8VlLPZL_tX4jZDbyFq?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=198F-zPUxB9TF5ovjQm531fciGDcRG70i",
-    "imageUrl": "/drive-mesa/godzilla-3d.webp",
-    "thumbnailUrl": "/drive-mesa/godzilla-3d.webp",
-    "images": [
-      "/drive-mesa/godzilla-3d.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "GODZILLA 3D com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Godzilla.zip",
-        "url": "https://drive.google.com/uc?export=download&id=198F-zPUxB9TF5ovjQm531fciGDcRG70i"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-goku-pequeno-3d",
-    "title": "GOKU PEQUENO 3D (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1czA052BBUAupDgvincjbbiKLhdR0GGne?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1AiXu1Ymzc97t0-HdA5rKOSfKcGtW-Nk6",
-    "imageUrl": "/drive-mesa/goku-pequeno-3d.webp",
-    "thumbnailUrl": "/drive-mesa/goku-pequeno-3d.webp",
-    "images": [
-      "/drive-mesa/goku-pequeno-3d.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "GOKU PEQUENO 3D com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Goku_DB.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1AiXu1Ymzc97t0-HdA5rKOSfKcGtW-Nk6"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-ho-oh-pokebola-legendaria",
     "title": "HO-OH POKEBOLA LEGENDÁRIA (STL)",
     "category": "Pokémon 3D",
@@ -1697,28 +597,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-homer-simpson-em-forma-de-buda",
-    "title": "HOMER SIMPSON EM FORMA DE BUDA (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1tW9wxihWFGff4QDemqXmZ7Rr1bsZ1xYG?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1JWPDTO8_lNIRpCtRXQ1GqIvLiT88iNFJ",
-    "imageUrl": "/drive-mesa/homer-simpson-em-forma-de-buda.webp",
-    "thumbnailUrl": "/drive-mesa/homer-simpson-em-forma-de-buda.webp",
-    "images": [
-      "/drive-mesa/homer-simpson-em-forma-de-buda.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "HOMER SIMPSON EM FORMA DE BUDA com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Homero Buda - Naty Ramos.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1JWPDTO8_lNIRpCtRXQ1GqIvLiT88iNFJ"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-huckleberry-dog",
     "title": "HUCKLEBERRY DOG (STL)",
     "category": "Personagens 3D",
@@ -1737,50 +615,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
       {
         "name": "Huckleberry Hound.rar",
         "url": "https://drive.google.com/uc?export=download&id=1xJt_VphIuylLwF6qDdt2ywFPsL5qYnZt"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-jacare-juancho",
-    "title": "JACARÉ JUANCHO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1umTQ0pQ9QqQ1CtWLsOPmS8s0P1uwzBW_?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=17DA-nRlMNLSWm5JYlaSbBGGvg01jMNJa",
-    "imageUrl": "/drive-mesa/jacare-juancho.webp",
-    "thumbnailUrl": "/drive-mesa/jacare-juancho.webp",
-    "images": [
-      "/drive-mesa/jacare-juancho.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "JACARÉ JUANCHO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Lagarto Juancho -  Naty Ramos.rar",
-        "url": "https://drive.google.com/uc?export=download&id=17DA-nRlMNLSWm5JYlaSbBGGvg01jMNJa"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-jack-esqueleto",
-    "title": "JACK ESQUELETO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1X-OKa4aK5EUj2WyoBWMeUCr-D2Ofcq1X?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1r4LzaLcytPKXBoFszVUmXtvfDoi1LZ5i",
-    "imageUrl": "/drive-mesa/jack-esqueleto.webp",
-    "thumbnailUrl": "/drive-mesa/jack-esqueleto.webp",
-    "images": [
-      "/drive-mesa/jack-esqueleto.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "JACK ESQUELETO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Jack Skellington.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1r4LzaLcytPKXBoFszVUmXtvfDoi1LZ5i"
       }
     ]
   },
@@ -1851,72 +685,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-krusty-o-palhaco",
-    "title": "KRUSTY O PALHAÇO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1DbQJTp0bOS1jEwYQgU3xEZLbDiOJBrU9?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=139jJ4eHGvhCcCymQrQMUiXXQhz_brwnz",
-    "imageUrl": "/drive-mesa/krusty-o-palhaco.webp",
-    "thumbnailUrl": "/drive-mesa/krusty-o-palhaco.webp",
-    "images": [
-      "/drive-mesa/krusty-o-palhaco.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "KRUSTY O PALHAÇO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Krusty - Naty Ramos.zip",
-        "url": "https://drive.google.com/uc?export=download&id=139jJ4eHGvhCcCymQrQMUiXXQhz_brwnz"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-kung-lao-mortal-kombat",
-    "title": "KUNG LAO MORTAL KOMBAT (3MF)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • 3MF",
-    "driveUrl": "https://drive.google.com/drive/folders/1meQbbc3uWhgf2EAnmWGc-J5MDLDaUrjK?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1RhYVfjq3SLfR9fZN1d7R6ZxrgQgev3hb",
-    "imageUrl": "/drive-mesa/kung-lao-mortal-kombat.webp",
-    "thumbnailUrl": "/drive-mesa/kung-lao-mortal-kombat.webp",
-    "images": [
-      "/drive-mesa/kung-lao-mortal-kombat.webp"
-    ],
-    "fileSize": "1 arquivo 3MF",
-    "description": "KUNG LAO MORTAL KOMBAT com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "CYBERPOP KUNGLAO Multiparts.3mf",
-        "url": "https://drive.google.com/uc?export=download&id=1RhYVfjq3SLfR9fZN1d7R6ZxrgQgev3hb"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-lagartixa-gecko",
-    "title": "LAGARTIXA GECKO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/13EZxYbKFaYMIbswySQB4M10nmrFO0Cy2?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1h5moYXW8axwJNhN8Iurh5mXShwi8NTya",
-    "imageUrl": "/drive-mesa/lagartixa-gecko.webp",
-    "thumbnailUrl": "/drive-mesa/lagartixa-gecko.webp",
-    "images": [
-      "/drive-mesa/lagartixa-gecko.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "LAGARTIXA GECKO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Cookie Gecko.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1h5moYXW8axwJNhN8Iurh5mXShwi8NTya"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-liu-kang-cyber-cop",
     "title": "LIU KANG CYBER COP (STL)",
     "category": "Personagens 3D",
@@ -1935,50 +703,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
       {
         "name": "liu_kang_mortal_kombat_fan_art_multipart_no_ams20260712_1_7cuunf.zip",
         "url": "https://drive.google.com/uc?export=download&id=1chX0GlYPjTujZxr0pvU4Q93t5FTMR8vs"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-lucky-luke",
-    "title": "LUCKY LUKE (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1TpkGPG2DRnULYcfsY5gTui2pF7CJbW8l?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1UkRIDkewlEeQTH4B4IsQxoeh-2DaJ7MI",
-    "imageUrl": "/drive-mesa/lucky-luke.webp",
-    "thumbnailUrl": "/drive-mesa/lucky-luke.webp",
-    "images": [
-      "/drive-mesa/lucky-luke.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "LUCKY LUKE com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Lucky Luke.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1UkRIDkewlEeQTH4B4IsQxoeh-2DaJ7MI"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-mad-hetter",
-    "title": "MAD HETTER (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1FK-XF2l95_zkkLSCfrBLYBPdVb1AwWot?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=16eBL139-PKje2_qunenPrvHdu3u_5tvK",
-    "imageUrl": "/drive-mesa/mad-hetter.webp",
-    "thumbnailUrl": "/drive-mesa/mad-hetter.webp",
-    "images": [
-      "/drive-mesa/mad-hetter.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "MAD HETTER com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Naty Ramos - Mad Hatter.zip",
-        "url": "https://drive.google.com/uc?export=download&id=16eBL139-PKje2_qunenPrvHdu3u_5tvK"
       }
     ]
   },
@@ -2035,50 +759,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
       {
         "name": "Porcao Palmeiras AJUSTADO.3mf",
         "url": "https://drive.google.com/uc?export=download&id=1IENMBB5Fqgyxp1bLrfooeDw6kM6eiqF8"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-mickey-e-minnie-bb",
-    "title": "MICKEY E MINNIE BB (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1DB6_kPiMcR6nNrzL1fEFzmMkdiup2v0S?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=141J3VA9xtvdWAu7LzIBZ_Yovfxxc06Eg",
-    "imageUrl": "/drive-mesa/mickey-e-minnie-bb.webp",
-    "thumbnailUrl": "/drive-mesa/mickey-e-minnie-bb.webp",
-    "images": [
-      "/drive-mesa/mickey-e-minnie-bb.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "MICKEY E MINNIE BB com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Mickey y Minnie bb - Naty Ramos.zip",
-        "url": "https://drive.google.com/uc?export=download&id=141J3VA9xtvdWAu7LzIBZ_Yovfxxc06Eg"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-mothman-voadores",
-    "title": "MOTHMAN VOADORES (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1iHTtd8_URbKGnz0W6d_teZthbCD_fuzJ?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1GEE3tvC5FP4LXV5BkiQMGWuNxSqd3GSj",
-    "imageUrl": "/drive-mesa/mothman-voadores.webp",
-    "thumbnailUrl": "/drive-mesa/mothman-voadores.webp",
-    "images": [
-      "/drive-mesa/mothman-voadores.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "MOTHMAN VOADORES com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Mothman.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1GEE3tvC5FP4LXV5BkiQMGWuNxSqd3GSj"
       }
     ]
   },
@@ -2215,72 +895,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-os-flintons",
-    "title": "OS FLINTONS (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1W8P194ltRxh3F8uNqhrLd_COpUHoKIc2?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1CMX7Dfdkmyi2wd6ZU9WeO-wg0P_U5XEW",
-    "imageUrl": "/drive-mesa/os-flintons.webp",
-    "thumbnailUrl": "/drive-mesa/os-flintons.webp",
-    "images": [
-      "/drive-mesa/os-flintons.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "OS FLINTONS com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "The Flintstones - Naty Ramos.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1CMX7Dfdkmyi2wd6ZU9WeO-wg0P_U5XEW"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-os-impossiveis",
-    "title": "OS IMPOSSIVEIS (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1Yeeim5lgKwbRxZWwC9TmRo0Q0mtIjo7E?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1nKhqK6CBTdheXN-vC1onuvrtOsye3E12",
-    "imageUrl": "/drive-mesa/os-impossiveis.webp",
-    "thumbnailUrl": "/drive-mesa/os-impossiveis.webp",
-    "images": [
-      "/drive-mesa/os-impossiveis.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "OS IMPOSSIVEIS com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Los Imposibles - Naty Ramos.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1nKhqK6CBTdheXN-vC1onuvrtOsye3E12"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-pai-do-homer-simpson",
-    "title": "PAI DO HOMER SIMPSON (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1G5xr6Id8mwXiPG-0rsaofVpVC28qdU9F?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1_6657ew7vfyEq-YrudCkyMyE4ifHSGHW",
-    "imageUrl": "/drive-mesa/pai-do-homer-simpson.webp",
-    "thumbnailUrl": "/drive-mesa/pai-do-homer-simpson.webp",
-    "images": [
-      "/drive-mesa/pai-do-homer-simpson.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "PAI DO HOMER SIMPSON com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Abuelo Simpson - Naty Ramos.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1_6657ew7vfyEq-YrudCkyMyE4ifHSGHW"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-palhaco-pennywise",
     "title": "PALHAÇO PENNYWISE (STL)",
     "category": "Personagens 3D",
@@ -2299,94 +913,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
       {
         "name": "LIttle_Pennywise.zip",
         "url": "https://drive.google.com/uc?export=download&id=19CWYKJOOagSGrA6P05dt3C7aNSge2KdK"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-palhaco-shorty-3d",
-    "title": "PALHAÇO SHORTY 3D (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1H9fGhHSxI-jCi-M3yMmtHC2hG_0zwx3u?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1AwZkXw3qj1SPYULTMRYS1dxh1Nkh6Jbm",
-    "imageUrl": "/drive-mesa/palhaco-shorty-3d.webp",
-    "thumbnailUrl": "/drive-mesa/palhaco-shorty-3d.webp",
-    "images": [
-      "/drive-mesa/palhaco-shorty-3d.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "PALHAÇO SHORTY 3D com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Shorty (Killer Klown).zip",
-        "url": "https://drive.google.com/uc?export=download&id=1AwZkXw3qj1SPYULTMRYS1dxh1Nkh6Jbm"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-pateta-pequeno",
-    "title": "PATETA PEQUENO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1g1kefJUCmw_W-btbVf_CtORd0fVqGSKh?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1qcVG-zoVIMKmtgJZz6cm-TlVUmcBRzTI",
-    "imageUrl": "/drive-mesa/pateta-pequeno.webp",
-    "thumbnailUrl": "/drive-mesa/pateta-pequeno.webp",
-    "images": [
-      "/drive-mesa/pateta-pequeno.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "PATETA PEQUENO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Goofy Kawaii - Naty Ramos.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1qcVG-zoVIMKmtgJZz6cm-TlVUmcBRzTI"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-peggy-boneca",
-    "title": "PEGGY BONECA (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1Df9UzNx_dPUFoa4QePbnMqqt3JXL1kYV?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1zJxSIWsWF-DBZiOgp9nK7qaP4YE_Jfmb",
-    "imageUrl": "/drive-mesa/peggy-boneca.webp",
-    "thumbnailUrl": "/drive-mesa/peggy-boneca.webp",
-    "images": [
-      "/drive-mesa/peggy-boneca.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "PEGGY BONECA com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Peggy - Naty Ramos.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1zJxSIWsWF-DBZiOgp9nK7qaP4YE_Jfmb"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-pepe-le-pew-looney-tunes",
-    "title": "PEPE LE PEW - LOONEY TUNES (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1UsN2Ggu_TmlpGvVpnYmv1JIY3xm2yuBV?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1b138FK8zAhNoGuIdz5vgJeDdp9bJ8wK8",
-    "imageUrl": "/drive-mesa/pepe-le-pew-looney-tunes.webp",
-    "thumbnailUrl": "/drive-mesa/pepe-le-pew-looney-tunes.webp",
-    "images": [
-      "/drive-mesa/pepe-le-pew-looney-tunes.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "PEPE LE PEW - LOONEY TUNES com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Pepe Le Pew - NATY RAMOS.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1b138FK8zAhNoGuIdz5vgJeDdp9bJ8wK8"
       }
     ]
   },
@@ -2413,228 +939,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-personagem-grinch",
-    "title": "PERSONAGEM GRINCH (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/12J9Q0bM7RCszGifWvjYZhB6nQVmnrRZL?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1ZwdjTPj2eMnHgKqVXo4r2TUDk64FDGhB",
-    "imageUrl": "/drive-mesa/personagem-grinch.webp",
-    "thumbnailUrl": "/drive-mesa/personagem-grinch.webp",
-    "images": [
-      "/drive-mesa/personagem-grinch.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "PERSONAGEM GRINCH com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Grinch.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1ZwdjTPj2eMnHgKqVXo4r2TUDk64FDGhB"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-pica-pau",
-    "title": "PICA PAU (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1R8F6r_Bm5j73avaTa8aR2iVBkxHfY649?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1dKLZ14KUW3A8ybUzaSFwcLllSEPXbhdy",
-    "imageUrl": "/drive-mesa/pica-pau.webp",
-    "thumbnailUrl": "/drive-mesa/pica-pau.webp",
-    "images": [
-      "/drive-mesa/pica-pau.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "PICA PAU com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "El Pajaro Loco - Naty Ramos.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1dKLZ14KUW3A8ybUzaSFwcLllSEPXbhdy"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-picaporte",
-    "title": "PICAPORTE (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1aqyyQcDri3L8vk3xWRUxpjzSxRhDbQ_k?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=16-PAPksJqX62aMk2OrainjV_CLWPm6rY",
-    "imageUrl": "/drive-mesa/picaporte.webp",
-    "thumbnailUrl": "/drive-mesa/picaporte.webp",
-    "images": [
-      "/drive-mesa/picaporte.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "PICAPORTE com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Picaporte - Naty Ramos.zip",
-        "url": "https://drive.google.com/uc?export=download&id=16-PAPksJqX62aMk2OrainjV_CLWPm6rY"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-pokemon-cubone",
-    "title": "POKEMON CUBONE (STL)",
-    "category": "Pokémon 3D",
-    "sectionId": "sec-pokemon",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1FPmv-u1kHOdpZ8kymWozkKwd5eJRKEwC?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=19Emm2-V-vmvH6DI5hulE5P32toMrdAEO",
-    "imageUrl": "/drive-mesa/pokemon-cubone.webp",
-    "thumbnailUrl": "/drive-mesa/pokemon-cubone.webp",
-    "images": [
-      "/drive-mesa/pokemon-cubone.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "POKEMON CUBONE com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Cubone.zip",
-        "url": "https://drive.google.com/uc?export=download&id=19Emm2-V-vmvH6DI5hulE5P32toMrdAEO"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-pokemon-gengar",
-    "title": "POKEMON GENGAR (STL)",
-    "category": "Pokémon 3D",
-    "sectionId": "sec-pokemon",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1A6SqbfWOSOND3CwBTWp9PbwIDgFvdZcQ?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1MWKuIFzlZl_jKjJ8mg6jlQxg3SnlL1m8",
-    "imageUrl": "/drive-mesa/pokemon-gengar.webp",
-    "thumbnailUrl": "/drive-mesa/pokemon-gengar.webp",
-    "images": [
-      "/drive-mesa/pokemon-gengar.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "POKEMON GENGAR com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Gengar.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1MWKuIFzlZl_jKjJ8mg6jlQxg3SnlL1m8"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-pokemon-mewtwo",
-    "title": "POKEMON MEWTWO (STL)",
-    "category": "Pokémon 3D",
-    "sectionId": "sec-pokemon",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/19PoX2UZ_eLpDzmIY4PoZ9WGg-sfcuM8X?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1NVgA9B09N7Bw7f4IEk8QdojNR5UaLxBe",
-    "imageUrl": "/drive-mesa/pokemon-mewtwo.webp",
-    "thumbnailUrl": "/drive-mesa/pokemon-mewtwo.webp",
-    "images": [
-      "/drive-mesa/pokemon-mewtwo.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "POKEMON MEWTWO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Mewtwo.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1NVgA9B09N7Bw7f4IEk8QdojNR5UaLxBe"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-pokemons-stl-3d",
-    "title": "POKEMONS STL 3D (STL)",
-    "category": "Pokémon 3D",
-    "sectionId": "sec-pokemon",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1GWRmegiM5etNdTbDngsGwhuc71b4bDO_?usp=sharing",
-    "downloadUrl": "https://drive.google.com/drive/folders/1GWRmegiM5etNdTbDngsGwhuc71b4bDO_?usp=sharing",
-    "imageUrl": "/drive-mesa/pokemons-stl-3d.webp",
-    "thumbnailUrl": "/drive-mesa/pokemons-stl-3d.webp",
-    "images": [
-      "/drive-mesa/pokemons-stl-3d.webp"
-    ],
-    "fileSize": "18 arquivos STL",
-    "description": "POKEMONS STL 3D com foto na mesa e arquivos prontos para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "008 Wartortle.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1lpL-jszFdyj8h67L6EvbNQTBkMaQTH4b"
-      },
-      {
-        "name": "200 Goal Mewtwo.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1baxQb4kEu8vknbQ7Y4Y4oT8zl7EsuWFi"
-      },
-      {
-        "name": "Dragonite Attack.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1FFEClNC-5nIVlVtZVfyjuTk28TeY_8bA"
-      },
-      {
-        "name": "Entei - Pokemon.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1KgZ7lyZzyFJdKS6MNPByFT5-TILK6vuH"
-      },
-      {
-        "name": "GougingFire.zip",
-        "url": "https://drive.google.com/uc?export=download&id=18B01nHm-QpWTvH_k_FSrkvdvuYXXfG70"
-      },
-      {
-        "name": "hypno pose2.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1iHCgzEUpiOkHnMGdS9mRCxj5u9t6HhvX"
-      },
-      {
-        "name": "James_Skybits_patreon_stardemy1.5.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1gMXx4uQQMd4AL4-oG0F-UdMMGKOzN154"
-      },
-      {
-        "name": "jessie_skybits_patreon_stardemy.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1ZVPDg873JQdksfH4Dle12x2TlXm3SXfl"
-      },
-      {
-        "name": "Mew.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1TpdTxOiwFGSt3IYyQ8dvuIzW1NvozVFn"
-      },
-      {
-        "name": "Pikachu Hiphop stardemy 2.0 (1).rar",
-        "url": "https://drive.google.com/uc?export=download&id=1pTI3h3uMg4fwVrW86pbwaZXj1F-TRd1d"
-      },
-      {
-        "name": "Pokedex Studios – 150 Mewtwo – 3D Print.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1KKrUnhbbViz6xMDLZAh7KpuswkBitAJX"
-      },
-      {
-        "name": "Pokédex Studios - 123 Scyther.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1XuTTIL0Pe4rYtFbDjCVEX9ARnQ35Yt5Y"
-      },
-      {
-        "name": "Raikou - Pokemon.rar",
-        "url": "https://drive.google.com/uc?export=download&id=19yIjSrf4zzegVw8rLSZiQX6ut0z4xJ0l"
-      },
-      {
-        "name": "STL BLASTOISE 1-10.rar",
-        "url": "https://drive.google.com/uc?export=download&id=19eJNmqs2tO7zULeuaupoIkKIljpupDaC"
-      },
-      {
-        "name": "Ydeval - #207 Gligar.rar",
-        "url": "https://drive.google.com/uc?export=download&id=16xM1muCuI7Ys2IKtmiGme20NVHrY8YqZ"
-      },
-      {
-        "name": "Ydeval - #212 Scizor.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1iDBupJS8nLyvxvEBXryVksPgRDQXik_b"
-      },
-      {
-        "name": "Ydeval - #621 Druddigon.rar",
-        "url": "https://drive.google.com/uc?export=download&id=16jhqoKduvZh028b-SSkj2XOiScXc00pa"
-      },
-      {
-        "name": "Ydeval - #727 Incineroar.rar",
-        "url": "https://drive.google.com/uc?export=download&id=13i3jeZxSux16YRJ__l55s_6D6wHzD6xB"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-red-eyes-black-dragon",
     "title": "RED-EYES BLACK DRAGON (STL)",
     "category": "Personagens 3D",
@@ -2653,72 +957,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
       {
         "name": "red-eyes-black-dragon-pet-multi-color-fdm20260427-1-ug6fwb.zip",
         "url": "https://drive.google.com/uc?export=download&id=1GOIFURNnmG0YjOXKT4DYTLQSwnRL_LhG"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-rey-leonidas",
-    "title": "REY LEONIDAS (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1YCk8DNsyzgI-SdMCKRJLpszTQf5XeG0B?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1RGV151Ukif83zFCfMdu6PadeNfkoIm43",
-    "imageUrl": "/drive-mesa/rey-leonidas.webp",
-    "thumbnailUrl": "/drive-mesa/rey-leonidas.webp",
-    "images": [
-      "/drive-mesa/rey-leonidas.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "REY LEONIDAS com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Rey Leonidas - Naty Ramos.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1RGV151Ukif83zFCfMdu6PadeNfkoIm43"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-super-sonico",
-    "title": "SUPER SÔNICO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1aMVdrbSBeY5nAXkfeLY4DkJhccV0StX1?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1XuNoQN3QZrD1MqWV_pWucAoMwYQdtHBS",
-    "imageUrl": "/drive-mesa/super-sonico.webp",
-    "thumbnailUrl": "/drive-mesa/super-sonico.webp",
-    "images": [
-      "/drive-mesa/super-sonico.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "SUPER SÔNICO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Super Sonico - Naty Ramos.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1XuNoQN3QZrD1MqWV_pWucAoMwYQdtHBS"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-timon-e-pumba",
-    "title": "TIMON E PUMBA (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1om-IV9d__sswNcb-G-Awe1xcZcV4PW6-?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1R3g2zFQVnOYm0D_DMbuPYyzblf071KHH",
-    "imageUrl": "/drive-mesa/timon-e-pumba.webp",
-    "thumbnailUrl": "/drive-mesa/timon-e-pumba.webp",
-    "images": [
-      "/drive-mesa/timon-e-pumba.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "TIMON E PUMBA com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "TIMON Y PUMBA - NATY RAMOS.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1R3g2zFQVnOYm0D_DMbuPYyzblf071KHH"
       }
     ]
   },
@@ -2745,94 +983,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
     ]
   },
   {
-    "id": "drive-mesa-tommy",
-    "title": "TOMMY (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1wdybcoDJ7_dQElae3lSq_J6M3wOv_cy1?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1IWepB9d2XvDn8CtwezK8aLW0UP8L79CK",
-    "imageUrl": "/drive-mesa/tommy.webp",
-    "thumbnailUrl": "/drive-mesa/tommy.webp",
-    "images": [
-      "/drive-mesa/tommy.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "TOMMY com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Naty Ramos Art - Tommy Rugrats t.me_MOXOMOR_aka.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1IWepB9d2XvDn8CtwezK8aLW0UP8L79CK"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-unicornio-bebe",
-    "title": "UNICÓRNIO BEBÊ (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1wHn-mxlC0sypEmZnz89SFD8Oyy7DWFYO?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1VCkaAlqn3ZcncKsZQJ3isMCfvj6pIenP",
-    "imageUrl": "/drive-mesa/unicornio-bebe.webp",
-    "thumbnailUrl": "/drive-mesa/unicornio-bebe.webp",
-    "images": [
-      "/drive-mesa/unicornio-bebe.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "UNICÓRNIO BEBÊ com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Boxi3D_Little Skeleton Unicorn.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1VCkaAlqn3ZcncKsZQJ3isMCfvj6pIenP"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-vileplume-pokebola",
-    "title": "VILEPLUME POKEBOLA (STL)",
-    "category": "Pokémon 3D",
-    "sectionId": "sec-pokemon",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1EmMIlScin5HJN-bO0QZm1ZkRoSCd8EnX?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1k05qLcpWmY2E5nwhDc_m3JmHoWRYZYDP",
-    "imageUrl": "/drive-mesa/vileplume-pokebola.webp",
-    "thumbnailUrl": "/drive-mesa/vileplume-pokebola.webp",
-    "images": [
-      "/drive-mesa/vileplume-pokebola.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "VILEPLUME POKEBOLA com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "#0045 Vileplume.zip",
-        "url": "https://drive.google.com/uc?export=download&id=1k05qLcpWmY2E5nwhDc_m3JmHoWRYZYDP"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-wakko",
-    "title": "WAKKO (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1-FKvmge5WgHsHTTGArsBBjzqGt0CAav-?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1tAQsG7vrdH9OhhkM61vK487ZZyRHBDyk",
-    "imageUrl": "/drive-mesa/wakko.webp",
-    "thumbnailUrl": "/drive-mesa/wakko.webp",
-    "images": [
-      "/drive-mesa/wakko.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "WAKKO com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "Naty Ramos – Wakko.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1tAQsG7vrdH9OhhkM61vK487ZZyRHBDyk"
-      }
-    ]
-  },
-  {
     "id": "drive-mesa-weezing-pokebola",
     "title": "WEEZING POKEBOLA (STL)",
     "category": "Pokémon 3D",
@@ -2851,28 +1001,6 @@ export const DRIVE_MESA_MODELS: ModelItem[] = [
       {
         "name": "#0110 Weezing.zip",
         "url": "https://drive.google.com/uc?export=download&id=1JdwhDjbTodNDAS6F9dRA_D4mhtYXqH5y"
-      }
-    ]
-  },
-  {
-    "id": "drive-mesa-yosemite",
-    "title": "YOSEMITE (STL)",
-    "category": "Personagens 3D",
-    "sectionId": "sec-mistas",
-    "badge": "NOVO • STL",
-    "driveUrl": "https://drive.google.com/drive/folders/1sz3TIYik65sxblsF_LlspGshfmaYloWN?usp=sharing",
-    "downloadUrl": "https://drive.google.com/uc?export=download&id=1K_8gT-ewXWv7qKRu8ICWATOZlEs5jBE-",
-    "imageUrl": "/drive-mesa/yosemite.webp",
-    "thumbnailUrl": "/drive-mesa/yosemite.webp",
-    "images": [
-      "/drive-mesa/yosemite.webp"
-    ],
-    "fileSize": "1 arquivo STL",
-    "description": "YOSEMITE com foto na mesa e arquivo pronto para fatiar e imprimir.",
-    "stlFiles": [
-      {
-        "name": "NATY RAMOS - Yosemite Sam.rar",
-        "url": "https://drive.google.com/uc?export=download&id=1K_8gT-ewXWv7qKRu8ICWATOZlEs5jBE-"
       }
     ]
   },
