@@ -1,3 +1,4 @@
+import { COLLECTIBLE_MODELS } from './collectibleModels';
 import { DRIVE_MESA_MODELS } from './driveMesaModels';
 import {
   ModelItem,
@@ -28105,6 +28106,7 @@ import { POCKET_PALS_MODELS } from './pocketPalsModels';
 
 /** Lançamentos: aparecem primeiro em "Todos" (Mais Recentes). Coloque aqui os ids dos modelos novos. */
 export const NEW_MODEL_IDS: string[] = [
+  ...COLLECTIBLE_MODELS.map((model) => model.id),
   "mascote-mesa-galo-doido-musculoso",
   "mascote-mesa-vovo-alvinegro-mesa",
   "mascote-mesa-mosqueteiro-corinthians-multipartes",

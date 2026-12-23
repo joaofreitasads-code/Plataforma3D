@@ -1,6 +1,8 @@
+import { COLLECTIBLE_MODELS } from './collectibleModels';
 import type { ModelItem } from './catalogMeta';
 
 export const FRONT_DASHBOARD_MODELS: ModelItem[] = [
+  ...COLLECTIBLE_MODELS,
   {
     "id": "front-model-croche-mesa-angel-stitch",
     "title": "ANGEL (STITCH) CROCHÊ TRICÔ AMIGURUMI • DISNEY / LILO & STITCH (3MF)",
