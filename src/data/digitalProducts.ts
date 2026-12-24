@@ -11,7 +11,7 @@
  * Para começar a vender: cole o link do checkout em `checkoutUrl`.
  */
 export interface DigitalProduct {
-  id: 'combo' | 'embalagens' | 'filament' | 'fichas' | 'metodo';
+  id: 'qrcode' | 'combo' | 'embalagens' | 'filament' | 'fichas' | 'metodo';
   /** Parte legível do link de entrega: /entrega/<slug>/<código> */
   slug: string;
   title: string;
@@ -33,6 +33,25 @@ export interface DigitalProduct {
 }
 
 export const DIGITAL_PRODUCTS: DigitalProduct[] = [
+  {
+    id: 'qrcode',
+    slug: 'seu-qrcode-3d',
+    title: 'Seu QR Code 3D',
+    price: '',
+    checkoutUrl: 'https://seuqrcode3d.vercel.app/',
+    cover: '/produtos/seu-qrcode-3d.webp',
+    coverFit: 'contain',
+    locked: true,
+    pitch:
+      'Crie placas de QR Code em 3D personalizadas para imprimir e vender: Wi-Fi, Pix, cardápio, loja e muito mais.',
+    includes: [
+      'Placas de Wi-Fi, Pix, cardápio e link da loja',
+      'Personalização com texto, ícones e cores',
+      'Pronto para imprimir na sua impressora 3D',
+      'Ótimo produto para vender para comércios',
+    ],
+    tokenHash: '',
+  },
   {
     id: 'combo',
     slug: 'combo-maker-3d',
