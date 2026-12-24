@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef, useDeferredValue, useCallback, startTransition, lazy, Suspense } from 'react';
+import { StoreHighlights } from './StoreHighlights';
 import { PushOptIn } from './PushOptIn';
 import { useBroadcastNotices } from '../hooks/useBroadcastNotices';
 import {
@@ -653,110 +654,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           {/* VIEW: CATALOG */}
           {activeTab === 'catalog' && (
             <div className="space-y-8">
-              {/* Destaque: Dashboard Financeiro 3D (bloqueado, leva para a página de venda) */}
-              <style>{`
-@keyframes dfSpin{to{transform:rotate(360deg)}}
-@keyframes dfShine{0%,60%{left:-60%}100%{left:130%}}
-@keyframes dfPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(52,211,153,.6),0 14px 34px -10px rgba(16,185,129,.9)}50%{transform:scale(1.04);box-shadow:0 0 0 12px rgba(52,211,153,0),0 14px 34px -10px rgba(16,185,129,.9)}}
-@keyframes dfBar{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
-@keyframes dfLock{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-4deg)}}
-.df-spin{animation:dfSpin 6s linear infinite}
-.df-shine::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:dfShine 3s ease-in-out infinite}
-.df-pulse{animation:dfPulse 2s ease-in-out infinite}
-.df-bar{transform-origin:bottom;animation:dfBar 1.2s cubic-bezier(.2,.8,.2,1) both}
-.df-lock{animation:dfLock 2.6s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.df-spin,.df-pulse,.df-bar,.df-lock,.df-shine::after{animation:none}}
-`}</style>
-              <a
-                href="https://gestao3d-coral.vercel.app/"
-                target="_blank"
-                rel="noopener"
-                aria-label="Desbloquear o Dashboard Financeiro 3D"
-                className="group relative block rounded-[28px] p-[2px] overflow-hidden shadow-[0_0_60px_rgba(16,185,129,0.35)] hover:shadow-[0_0_80px_rgba(52,211,153,0.5)] transition-shadow"
-              >
-                <span className="absolute left-1/2 top-1/2 w-[200%] aspect-square -translate-x-1/2 -translate-y-1/2 pointer-events-none">
-                  <span className="df-spin block w-full h-full" style={{ background: 'conic-gradient(#34d399,#10b981,#06b6d4,#3b82f6,#a855f7,#facc15,#34d399)' }} />
-                </span>
-                <div className="relative rounded-[26px] bg-gradient-to-br from-[#04140f] via-[#0b1017] to-[#06070d] overflow-hidden">
-                  <div className="absolute -top-24 -right-16 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none" />
-                  <div className="absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-cyan-400/10 blur-3xl pointer-events-none" />
-                  <div className="relative flex flex-col lg:flex-row items-center gap-5 lg:gap-8 p-4 sm:p-6">
-                    {/* Prévia do dashboard, borrada e com cadeado */}
-                    <div className="relative w-full lg:w-[46%] shrink-0">
-                      <div className="absolute -inset-3 rounded-3xl bg-gradient-to-r from-emerald-400/30 to-cyan-500/30 blur-2xl" />
-                      <div className="relative rounded-2xl overflow-hidden ring-2 ring-emerald-300/50 shadow-2xl bg-[#0a0f16] p-3 sm:p-4">
-                        <div className="blur-[2.5px] opacity-80 select-none" aria-hidden="true">
-                          <div className="flex items-center justify-between mb-3">
-                            <div className="h-2.5 w-28 rounded bg-white/30" />
-                            <div className="flex gap-1.5">
-                              <div className="h-2.5 w-10 rounded bg-emerald-400/50" />
-                              <div className="h-2.5 w-10 rounded bg-white/15" />
-                            </div>
-                          </div>
-                          <div className="grid grid-cols-3 gap-2 mb-3">
-                            {[
-                              ['Faturamento', 'R$ 8.940', 'text-emerald-300'],
-                              ['Custos', 'R$ 2.115', 'text-rose-300'],
-                              ['Lucro', 'R$ 6.825', 'text-cyan-300'],
-                            ].map(([l, v, c]) => (
-                              <div key={l} className="rounded-xl bg-white/[0.06] border border-white/10 p-2">
-                                <p className="text-[9px] sm:text-[10px] text-neutral-400 font-bold uppercase">{l}</p>
-                                <p className={`text-xs sm:text-base font-black ${c}`}>{v}</p>
-                              </div>
-                            ))}
-                          </div>
-                          <div className="rounded-xl bg-white/[0.05] border border-white/10 p-3 h-32 sm:h-40 flex items-end gap-1.5">
-                            {[35, 52, 44, 63, 58, 74, 69, 82, 77, 90, 86, 97].map((h, i) => (
-                              <div
-                                key={i}
-                                className="df-bar flex-1 rounded-t-md bg-gradient-to-t from-emerald-600 to-emerald-300"
-                                style={{ height: `${h}%`, animationDelay: `${i * 70}ms` }}
-                              />
-                            ))}
-                          </div>
-                        </div>
-                        <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-black/10 via-black/40 to-black/60">
-                          <div className="df-lock w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center shadow-[0_0_40px_rgba(251,191,36,0.75)] ring-4 ring-black/40">
-                            <Lock className="w-8 h-8 sm:w-10 sm:h-10 text-black" strokeWidth={2.6} />
-                          </div>
-                          <span className="mt-3 px-3 py-1 rounded-full bg-black/70 border border-amber-300/60 text-amber-200 text-[11px] sm:text-xs font-black uppercase tracking-wider">
-                            Conteúdo bloqueado
-                          </span>
-                        </div>
-                      </div>
-                      <span className="absolute -top-3 -left-2 sm:-left-3 px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-400 to-emerald-600 text-black text-[11px] sm:text-xs font-black uppercase tracking-wider shadow-[0_0_24px_rgba(16,185,129,0.8)]">
-                        Novo
-                      </span>
-                    </div>
-                    <div className="flex-1 space-y-3 text-center lg:text-left">
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-300/60 text-emerald-200 text-[11px] sm:text-xs font-black uppercase tracking-wider">
-                        <Lock className="w-3.5 h-3.5" /> Exclusivo para quem imprime e vende
-                      </div>
-                      <h2 className="text-[26px] sm:text-4xl font-black text-white tracking-tight leading-[1.08]">
-                        Dashboard{' '}
-                        <span className="bg-gradient-to-r from-emerald-200 via-emerald-300 to-cyan-300 bg-clip-text text-transparent">Financeiro</span> 3D
-                      </h2>
-                      <p className="text-neutral-300 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
-                        Saiba quanto você fatura, gasta e lucra com a sua impressora 3D. Vendas, custos e lucro organizados num painel só.
-                      </p>
-                      <div className="flex flex-wrap justify-center lg:justify-start gap-2 text-[11px] sm:text-xs font-bold">
-                        {['Faturamento', 'Custos', 'Lucro real', 'Relatórios'].map((t) => (
-                          <span key={t} className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-white">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 pt-1 justify-center lg:justify-start">
-                        <span className="df-pulse df-shine relative overflow-hidden inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#34d399] via-[#10b981] to-[#06b6d4] text-black text-sm sm:text-base font-black uppercase">
-                          <span className="relative flex items-center gap-2">
-                            <Lock className="w-5 h-5" /> Desbloquear dashboard <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                          </span>
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </a>
+              <StoreHighlights onOpenStore={() => handleDesktopSelectTab("lembrancinhas")} />
 
               {/* Top Hero Banner */}
               <div className="relative rounded-3xl bg-gradient-to-r from-[#141720] via-[#12151e] to-[#181b24] border border-[#222736] p-6 sm:p-8 overflow-hidden shadow-xl">
