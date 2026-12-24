@@ -2,7 +2,7 @@ import type { ModelItem } from './catalogMeta';
 
 type Collectible = [slug: string, title: string, section: string, fileId: string | null, format: string | null, size: string | null, extension?: 'png' | 'jpg'];
 
-const items: Collectible[] = [
+const latest: Collectible[] = [
   ["darth-vader-chibi", "Darth Vader Chibi • Star Wars", "destaques-dashboard", "1U7BSjAyN69DK7BJ_mHYvJ1uCApuWec73", "ZIP", "100.9 MB", "png"],
   ["sub-zero-chibi", "Sub-Zero Chibi • Mortal Kombat", "destaques-dashboard", "198R0TphUWh_CMRzN7gRkMfeBXioLay9V", "ZIP", "105.8 MB", "png"],
   ["rick-sanchez-chibi", "Rick Sanchez Chibi • Rick e Morty", "destaques-dashboard", "1h84vIO8RI-OdC9ytkVTi814hZhx9oGic", "ZIP", "65.1 MB", "png"],
@@ -18,6 +18,10 @@ const items: Collectible[] = [
   ["nepheli-loux", "Nepheli Loux • Elden Ring", "destaques-dashboard", "1GwY9CuIVzW5PwKe6Y9uszFsHSTpdEi9l", "RAR", "52.3 MB", "png"],
   ["ruby-rose", "Ruby Rose • RWBY", "destaques-dashboard", "1iOKC4U_zoBg2S1CTxwp07ekDfiDFkLf8", "RAR", "414.0 MB", "png"],
   ["rocket-raccoon-chibi", "Rocket Raccoon Chibi • Marvel", "destaques-dashboard", "1z8Byb-rKsE1a3YwBdCNMgVjMVdv8NcgH", "ZIP", "220.5 MB", "png"],
+];
+
+const items: Collectible[] = [
+  ...latest,
   ["khonshu-funko", "Khonshu Funko • Cavaleiro da Lua", "funkos", "17J_p21Q_Y2KHnoiwkEK0mmAfSNkGU7TV", "ZIP", "46.1 MB", "png"],
   ["batman-funko", "Batman Funko • DC Comics", "funkos", "1i_B0ZkNd8MNHU30bokMBcrnziMPujA_F", "ZIP", "45.9 MB", "png"],
   ["donatello", "Donatello • Tartarugas Ninja", "destaques-dashboard", "1hnXOE7hesIqIjdnMODQT8NVdPhw0aCwB", "ZIP", "100.8 MB", "png"],
@@ -78,6 +82,7 @@ export const COLLECTIBLE_MODELS: ModelItem[] = items.map(([slug, title, section,
   const downloadUrl = fileId ? `https://drive.google.com/uc?export=download&id=${fileId}` : undefined;
   return {
     id: `colecionavel-${slug}`,
+    isNew: latest.some(([newSlug]) => newSlug === slug),
     title,
     sectionId: `sec-${section}`,
     category: section === 'funkos' ? 'Funkos • Action Figures 3D' : section === 'pokemon' ? 'Pokémon 3D' : section === 'dragonball' ? 'Dragon Ball 3D' : 'Action Figures 3D',

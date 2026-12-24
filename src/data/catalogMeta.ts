@@ -5,6 +5,7 @@ export interface ModelItem {
   sectionId: string;
   badge?: string;
   isHot?: boolean;
+  isNew?: boolean;
   driveUrl: string;
   downloadUrl?: string;
   imageUrl?: string;
