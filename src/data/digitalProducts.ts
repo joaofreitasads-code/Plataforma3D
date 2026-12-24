@@ -11,7 +11,7 @@
  * Para começar a vender: cole o link do checkout em `checkoutUrl`.
  */
 export interface DigitalProduct {
-  id: 'qrcode' | 'combo' | 'embalagens' | 'filament' | 'fichas' | 'metodo';
+  id: 'qrcode' | 'gestao' | 'combo' | 'embalagens' | 'filament' | 'fichas' | 'metodo';
   /** Parte legível do link de entrega: /entrega/<slug>/<código> */
   slug: string;
   title: string;
@@ -49,6 +49,25 @@ export const DIGITAL_PRODUCTS: DigitalProduct[] = [
       'Personalização com texto, ícones e cores',
       'Pronto para imprimir na sua impressora 3D',
       'Ótimo produto para vender para comércios',
+    ],
+    tokenHash: '',
+  },
+  {
+    id: 'gestao',
+    slug: 'gestao-3d',
+    title: 'Gestão 3D',
+    price: '',
+    checkoutUrl: 'https://gestao3d-coral.vercel.app/',
+    cover: '/produtos/gestao-3d.webp',
+    coverFit: 'contain',
+    locked: true,
+    pitch:
+      'Controle, organize e lucre ainda mais com sua impressora 3D: vendas, custos e lucro em um só lugar.',
+    includes: [
+      'Acompanhe suas vendas',
+      'Gerencie seus produtos e custos',
+      'Veja o lucro real e relatórios',
+      'Tudo o que você precisa em um só lugar',
     ],
     tokenHash: '',
   },
