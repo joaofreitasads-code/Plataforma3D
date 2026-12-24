@@ -3,6 +3,21 @@ import type { ModelItem } from './catalogMeta';
 type Collectible = [slug: string, title: string, section: string, fileId: string | null, format: string | null, size: string | null, extension?: 'png' | 'jpg'];
 
 const items: Collectible[] = [
+  ["darth-vader-chibi", "Darth Vader Chibi • Star Wars", "destaques-dashboard", "1U7BSjAyN69DK7BJ_mHYvJ1uCApuWec73", "ZIP", "100.9 MB", "png"],
+  ["sub-zero-chibi", "Sub-Zero Chibi • Mortal Kombat", "destaques-dashboard", "198R0TphUWh_CMRzN7gRkMfeBXioLay9V", "ZIP", "105.8 MB", "png"],
+  ["rick-sanchez-chibi", "Rick Sanchez Chibi • Rick e Morty", "destaques-dashboard", "1h84vIO8RI-OdC9ytkVTi814hZhx9oGic", "ZIP", "65.1 MB", "png"],
+  ["o-maskara-chibi", "O Máskara Chibi • The Mask", "destaques-dashboard", "1Wh9aPcKX4ogcGNMatGdJFMz4f4EVVyFT", "ZIP", "163.3 MB", "png"],
+  ["majin-buu", "Majin Buu • Dragon Ball", "dragonball", "1k44nLz7gb4uYVizCaQjVf90CypaEO0rR", "ZIP", "52.4 MB", "png"],
+  ["donkey-kong", "Donkey Kong", "destaques-dashboard", "1rgin1O9rlPCkPHAp24-QmnRgM10gnZYP", "RAR", "43.2 MB", "png"],
+  ["he-man-chibi", "He-Man Chibi", "destaques-dashboard", "1YNXpAD0UFqK0Q0LEKH4j_qZ2Sk7xtyd3", "RAR", "39.9 MB", "png"],
+  ["portgas-d-ace-chibi", "Portgas D. Ace Chibi • One Piece", "destaques-dashboard", "1fyJDMQ3Ez7G_BarKEpwLahc7RvZvk5ah", "RAR", "56.4 MB", "png"],
+  ["frankenstein-chibi", "Frankenstein Chibi • FDM e SLA", "destaques-dashboard", "1tjMpB2JHSgu-bA0uuHXUJw-QDNegX2eh", "ZIP", "142.8 MB", "png"],
+  ["grim-chibi", "Grim Chibi • Twiesner", "destaques-dashboard", "1vSmlTCODGuOaLUGyHBXNdXgFjDLfR5xd", "STL", "27.3 MB", "png"],
+  ["pikachu-ghostface", "Pikachu Ghostface • Pokémon", "pokemon", "1sA13JHYOMmVlabrm6Ah4FgHWFu9F3219", "STL", "48.1 MB", "png"],
+  ["cad-bane-chibi", "Cad Bane Chibi • Star Wars", "destaques-dashboard", "1CJfpe9N63xzWVqVCFj3jz5fu9kZxg3iE", "ZIP", "300.9 MB", "png"],
+  ["nepheli-loux", "Nepheli Loux • Elden Ring", "destaques-dashboard", "1GwY9CuIVzW5PwKe6Y9uszFsHSTpdEi9l", "RAR", "52.3 MB", "png"],
+  ["ruby-rose", "Ruby Rose • RWBY", "destaques-dashboard", "1iOKC4U_zoBg2S1CTxwp07ekDfiDFkLf8", "RAR", "414.0 MB", "png"],
+  ["rocket-raccoon-chibi", "Rocket Raccoon Chibi • Marvel", "destaques-dashboard", "1z8Byb-rKsE1a3YwBdCNMgVjMVdv8NcgH", "ZIP", "220.5 MB", "png"],
   ["khonshu-funko", "Khonshu Funko • Cavaleiro da Lua", "funkos", "17J_p21Q_Y2KHnoiwkEK0mmAfSNkGU7TV", "ZIP", "46.1 MB", "png"],
   ["batman-funko", "Batman Funko • DC Comics", "funkos", "1i_B0ZkNd8MNHU30bokMBcrnziMPujA_F", "ZIP", "45.9 MB", "png"],
   ["donatello", "Donatello • Tartarugas Ninja", "destaques-dashboard", "1hnXOE7hesIqIjdnMODQT8NVdPhw0aCwB", "ZIP", "100.8 MB", "png"],

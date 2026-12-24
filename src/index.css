@@ -90,3 +90,9 @@ img[data-figure="colecionavel-fred-chibi"] {
 img[data-figure="colecionavel-khonshu-funko"] {
   padding: 3% 2% 6%;
 }
+img[data-figure="colecionavel-rocket-raccoon-chibi"] {
+  clip-path: polygon(0 0,100% 0,100% 100%,42% 100%,42% 63%,18% 47%,18% 43%,9% 36%,0 36%);
+}
+img[data-figure="colecionavel-pikachu-ghostface"] {
+  clip-path: polygon(0 0,100% 0,100% 51%,72% 51%,72% 100%,0 100%);
+}
