@@ -82,9 +82,12 @@ export function ArchiveAccess({ model, format, record }: {
   return (
     <section className="space-y-3 rounded-xl border border-neon/30 bg-panel p-3 text-sm text-neutral-200">
       <h3 className="font-bold text-white">Como obter as peças do modelo</h3>
-      <details>
-        <summary className="cursor-pointer font-semibold text-neon">▶ Passo a passo em vídeo · 2min12s</summary>
-        <video controls playsInline preload="none" className="mt-2 max-h-[52vh] w-full rounded-lg" src="/guia-stl.mp4" aria-label="Como baixar e extrair os arquivos STL" />
+      <details onToggle={({ currentTarget }) => {
+        if (currentTarget.open) currentTarget.scrollIntoView({ block: 'center' });
+        else currentTarget.querySelector('video')?.pause();
+      }}>
+        <summary className="cursor-pointer font-semibold text-neon">▶ Passo a passo em vídeo · 3min22s</summary>
+        <video controls playsInline preload="none" poster="/guia-stl-capa.jpg" className="mx-auto mt-2 aspect-[9/16] max-h-[60vh] max-w-full rounded-lg bg-black" src="/guia-stl.mp4?v=2" aria-label="Como baixar e extrair os arquivos STL" />
       </details>
       <a className="block rounded-lg bg-neon p-3 text-center font-bold text-black" href={url}
         target="_blank" rel="noopener noreferrer" onClick={() => record?.(model)}>
