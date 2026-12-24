@@ -1,5 +1,8 @@
 import { createRoot } from 'react-dom/client';
 import EntregaApp from './EntregaApp';
 import '../index.css';
+import { installAntiClone } from '../security/antiClone';
 
-createRoot(document.getElementById('root')!).render(<EntregaApp />);
+if (installAntiClone()) {
+  createRoot(document.getElementById('root')!).render(<EntregaApp />);
+}
