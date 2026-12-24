@@ -96,3 +96,18 @@ img[data-figure="colecionavel-rocket-raccoon-chibi"] {
 img[data-figure="colecionavel-pikachu-ghostface"] {
   clip-path: polygon(0 0,100% 0,100% 51%,72% 51%,72% 100%,0 100%);
 }
+/* Hide stray objects along the left edge of the supplied cutouts. */
+img[data-figure="colecionavel-brian-griffin"] {
+  clip-path: inset(0 0 0 39%);
+  translate: -4% 0;
+}
+img[data-figure="colecionavel-mulher-maravilha-chibi"] {
+  clip-path: polygon(0 0,100% 0,100% 100%,39% 100%,39% 63%,0 63%);
+}
+img[data-figure="colecionavel-samus-aran-chibi"],
+img[data-figure="colecionavel-hordak-chibi"] {
+  clip-path: polygon(0 0,100% 0,100% 100%,32% 100%,32% 61%,0 61%);
+}
+img[data-figure="colecionavel-mandaloriano-chibi"] {
+  clip-path: polygon(0 0,100% 0,100% 100%,29% 100%,29% 64%,0 64%);
+}
