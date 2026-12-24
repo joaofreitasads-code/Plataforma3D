@@ -9,9 +9,9 @@ export const StepByStepGuideTab: React.FC<StepByStepGuideTabProps> = ({ onBackTo
   return (
     <div className="space-y-6 max-w-4xl">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#181a22] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-raised pb-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#ff5500]/10 border border-[#ff5500]/30 text-[#ff5500] text-[10px] font-black uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-neon/10 border border-neon/30 text-neon text-[10px] font-black uppercase tracking-wider">
             <BookOpen className="w-3 h-3" />
             <span>GUIA PRÁTICO</span>
           </div>
@@ -26,16 +26,16 @@ export const StepByStepGuideTab: React.FC<StepByStepGuideTabProps> = ({ onBackTo
         <button
           type="button"
           onClick={onBackToCatalog}
-          className="text-xs text-[#ff5500] hover:underline font-bold cursor-pointer self-start sm:self-auto"
+          className="text-xs text-neon hover:underline font-bold cursor-pointer self-start sm:self-auto"
         >
           ← Voltar à Biblioteca
         </button>
       </div>
 
       {/* Main Guide Card */}
-      <section className="rounded-3xl bg-[#131620] border border-[#222736] p-5 sm:p-7 space-y-6 shadow-xl">
-        <div className="flex items-center gap-3 pb-4 border-b border-[#1e2330]">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#ff5500] to-[#e63300] flex items-center justify-center text-white shadow-lg shadow-[#ff5500]/25 shrink-0 text-xl">
+      <section className="rounded-3xl bg-panel border border-edge p-5 sm:p-7 space-y-6 shadow-xl">
+        <div className="flex items-center gap-3 pb-4 border-b border-edge">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-neon to-lime-400 flex items-center justify-center text-black shadow-lg shadow-neon/25 shrink-0 text-xl">
             📦
           </div>
           <div>
@@ -51,8 +51,8 @@ export const StepByStepGuideTab: React.FC<StepByStepGuideTabProps> = ({ onBackTo
         {/* Steps Grid */}
         <div className="space-y-4">
           {/* Passo 1 */}
-          <div className="rounded-2xl bg-[#0e1017] border border-[#1e2330] p-4 sm:p-5 flex gap-4 items-start">
-            <div className="w-10 h-10 rounded-xl bg-[#ff5500]/15 border border-[#ff5500]/35 flex items-center justify-center text-[#ff5500] shrink-0">
+          <div className="rounded-2xl bg-panel border border-edge p-4 sm:p-5 flex gap-4 items-start">
+            <div className="w-10 h-10 rounded-xl bg-neon/15 border border-neon/35 flex items-center justify-center text-neon shrink-0">
               <Download className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div className="space-y-1.5 min-w-0">
@@ -60,14 +60,14 @@ export const StepByStepGuideTab: React.FC<StepByStepGuideTabProps> = ({ onBackTo
                 1️⃣ Baixe o arquivo
               </h3>
               <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                Abra o link do Drive, clique no arquivo <strong className="text-white font-semibold">.rar</strong> e depois em <strong className="text-white font-semibold">Baixar (⬇️)</strong>. Se aparecer o aviso <span className="text-neutral-200 italic">&ldquo;não foi possível verificar vírus&rdquo;</span>, clique em <strong className="text-[#ff7733] font-semibold">Baixar mesmo assim</strong>.
+                Abra o link do Drive, clique no arquivo <strong className="text-white font-semibold">.rar</strong> e depois em <strong className="text-white font-semibold">Baixar (⬇️)</strong>. Se aparecer o aviso <span className="text-neutral-200 italic">&ldquo;não foi possível verificar vírus&rdquo;</span>, clique em <strong className="text-neon font-semibold">Baixar mesmo assim</strong>.
               </p>
             </div>
           </div>
 
           {/* Passo 2 */}
-          <div className="rounded-2xl bg-[#0e1017] border border-[#1e2330] p-4 sm:p-5 flex gap-4 items-start">
-            <div className="w-10 h-10 rounded-xl bg-[#ff5500]/15 border border-[#ff5500]/35 flex items-center justify-center text-[#ff5500] shrink-0">
+          <div className="rounded-2xl bg-panel border border-edge p-4 sm:p-5 flex gap-4 items-start">
+            <div className="w-10 h-10 rounded-xl bg-neon/15 border border-neon/35 flex items-center justify-center text-neon shrink-0">
               <FolderArchive className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div className="space-y-3 min-w-0 flex-1">
@@ -75,19 +75,19 @@ export const StepByStepGuideTab: React.FC<StepByStepGuideTabProps> = ({ onBackTo
                 2️⃣ Instale um programa para extrair
               </h3>
               <ul className="space-y-2 text-xs sm:text-sm text-neutral-300">
-                <li className="flex items-start gap-2.5 bg-[#141720] border border-[#1f2433] rounded-xl px-3.5 py-2.5">
+                <li className="flex items-start gap-2.5 bg-panel border border-edge rounded-xl px-3.5 py-2.5">
                   <span className="shrink-0">💻</span>
                   <span>
                     <strong className="text-white font-semibold">Windows:</strong> 7-Zip (grátis) ou WinRAR
                   </span>
                 </li>
-                <li className="flex items-start gap-2.5 bg-[#141720] border border-[#1f2433] rounded-xl px-3.5 py-2.5">
+                <li className="flex items-start gap-2.5 bg-panel border border-edge rounded-xl px-3.5 py-2.5">
                   <span className="shrink-0">🍎</span>
                   <span>
                     <strong className="text-white font-semibold">Mac:</strong> The Unarchiver (grátis na App Store)
                   </span>
                 </li>
-                <li className="flex items-start gap-2.5 bg-[#141720] border border-[#1f2433] rounded-xl px-3.5 py-2.5">
+                <li className="flex items-start gap-2.5 bg-panel border border-edge rounded-xl px-3.5 py-2.5">
                   <span className="shrink-0">📱</span>
                   <span>
                     <strong className="text-white font-semibold">Celular:</strong> ZArchiver (Android) ou o app Arquivos (iPhone)
@@ -98,8 +98,8 @@ export const StepByStepGuideTab: React.FC<StepByStepGuideTabProps> = ({ onBackTo
           </div>
 
           {/* Passo 3 */}
-          <div className="rounded-2xl bg-[#0e1017] border border-[#1e2330] p-4 sm:p-5 flex gap-4 items-start">
-            <div className="w-10 h-10 rounded-xl bg-[#ff5500]/15 border border-[#ff5500]/35 flex items-center justify-center text-[#ff5500] shrink-0">
+          <div className="rounded-2xl bg-panel border border-edge p-4 sm:p-5 flex gap-4 items-start">
+            <div className="w-10 h-10 rounded-xl bg-neon/15 border border-neon/35 flex items-center justify-center text-neon shrink-0">
               <Layers className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div className="space-y-1.5 min-w-0">
@@ -113,8 +113,8 @@ export const StepByStepGuideTab: React.FC<StepByStepGuideTabProps> = ({ onBackTo
           </div>
 
           {/* Passo 4 */}
-          <div className="rounded-2xl bg-[#0e1017] border border-[#1e2330] p-4 sm:p-5 flex gap-4 items-start">
-            <div className="w-10 h-10 rounded-xl bg-[#ff5500]/15 border border-[#ff5500]/35 flex items-center justify-center text-[#ff5500] shrink-0">
+          <div className="rounded-2xl bg-panel border border-edge p-4 sm:p-5 flex gap-4 items-start">
+            <div className="w-10 h-10 rounded-xl bg-neon/15 border border-neon/35 flex items-center justify-center text-neon shrink-0">
               <Printer className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div className="space-y-1.5 min-w-0">
@@ -129,8 +129,8 @@ export const StepByStepGuideTab: React.FC<StepByStepGuideTabProps> = ({ onBackTo
         </div>
 
         {/* Highlighted Tip Box */}
-        <div className="rounded-2xl bg-gradient-to-r from-[#ff5500]/15 via-[#ff5500]/10 to-amber-500/10 border border-[#ff5500]/35 p-4 sm:p-5 flex items-start gap-3.5">
-          <div className="w-9 h-9 rounded-xl bg-[#ff5500]/20 border border-[#ff5500]/40 flex items-center justify-center text-[#ff7733] shrink-0 mt-0.5">
+        <div className="rounded-2xl bg-gradient-to-r from-neon/15 via-neon/10 to-amber-500/10 border border-neon/35 p-4 sm:p-5 flex items-start gap-3.5">
+          <div className="w-9 h-9 rounded-xl bg-neon/20 border border-neon/40 flex items-center justify-center text-neon shrink-0 mt-0.5">
             <Lightbulb className="w-4 h-4 stroke-[2.5]" />
           </div>
           <p className="text-xs sm:text-sm text-neutral-100 leading-relaxed">

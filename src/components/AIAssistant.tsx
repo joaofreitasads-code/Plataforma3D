@@ -198,7 +198,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ memberName, onOpenMode
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="fixed right-4 bottom-20 lg:bottom-6 z-40 flex items-center gap-2 pl-3 pr-4 py-3 rounded-full bg-gradient-to-r from-[#ff5500] to-[#ff7a1a] text-white shadow-[0_12px_32px_rgba(255,85,0,0.45)] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+          className="fixed right-4 bottom-20 lg:bottom-6 z-40 flex items-center gap-2 pl-3 pr-4 py-3 rounded-full bg-gradient-to-r from-neon to-[#ff7a1a] text-black shadow-[0_12px_32px_rgba(57,255,20,0.45)] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
           aria-label="Abrir Assistente 3D com IA"
         >
           <Sparkles className="w-5 h-5 stroke-[2.5]" />
@@ -208,13 +208,13 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ memberName, onOpenMode
 
       {isOpen && (
         <div
-          className="fixed z-50 inset-x-0 bottom-0 top-14 sm:inset-auto sm:right-4 sm:bottom-20 lg:bottom-6 sm:w-[400px] sm:h-[600px] sm:max-h-[calc(100vh-6rem)] flex flex-col bg-[#101217] border border-[#262933] sm:rounded-2xl rounded-t-2xl shadow-[0_24px_60px_rgba(0,0,0,0.8)] overflow-hidden text-left"
+          className="fixed z-50 inset-x-0 bottom-0 top-14 sm:inset-auto sm:right-4 sm:bottom-20 lg:bottom-6 sm:w-[400px] sm:h-[600px] sm:max-h-[calc(100vh-6rem)] flex flex-col bg-panel border border-edge sm:rounded-2xl rounded-t-2xl shadow-[0_24px_60px_rgba(0,0,0,0.8)] overflow-hidden text-left"
           role="dialog"
           aria-label="Assistente 3D com IA"
         >
-          <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-[#262933] bg-[#0b0c10]">
+          <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-edge bg-ink">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-[#ff5500]/15 border border-[#ff5500]/40 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-neon/15 border border-neon/40 flex items-center justify-center shrink-0">
                 <Bot className="w-5 h-5 text-[#ff6a1a]" />
               </div>
               <div className="min-w-0">
@@ -248,7 +248,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ memberName, onOpenMode
           <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-4 text-[13px] leading-relaxed">
             {messages.length === 0 && (
               <div className="space-y-4">
-                <div className="rounded-2xl bg-[#171a22] border border-[#262933] p-3.5 text-neutral-300">
+                <div className="rounded-2xl bg-raised border border-edge p-3.5 text-neutral-300">
                   Olá, <strong className="text-white">{firstName}</strong>! Sou a IA da Central 3D. Posso{' '}
                   <strong className="text-white">achar modelos no acervo</strong>, tirar dúvidas de impressão e te
                   ajudar a <strong className="text-white">precificar e vender</strong>. O que você precisa?
@@ -259,7 +259,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ memberName, onOpenMode
                       key={s}
                       type="button"
                       onClick={() => void sendMessage(s)}
-                      className="px-3 py-1.5 rounded-full border border-[#ff5500]/40 bg-[#ff5500]/10 text-[#ff8a3d] text-xs font-semibold hover:bg-[#ff5500]/20 cursor-pointer"
+                      className="px-3 py-1.5 rounded-full border border-neon/40 bg-neon/10 text-neon text-xs font-semibold hover:bg-neon/20 cursor-pointer"
                     >
                       {s}
                     </button>
@@ -271,7 +271,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ memberName, onOpenMode
             {messages.map((m) =>
               m.role === 'user' ? (
                 <div key={m.id} className="flex justify-end">
-                  <div className="max-w-[85%] rounded-2xl rounded-br-md bg-[#ff5500] text-white px-3.5 py-2 whitespace-pre-wrap break-words">
+                  <div className="max-w-[85%] rounded-2xl rounded-br-md bg-neon text-black px-3.5 py-2 whitespace-pre-wrap break-words">
                     {m.text}
                   </div>
                 </div>
@@ -281,7 +281,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ memberName, onOpenMode
                     className={`max-w-[92%] rounded-2xl rounded-bl-md px-3.5 py-2.5 break-words ${
                       m.isError
                         ? 'bg-red-500/10 border border-red-500/30 text-red-300'
-                        : 'bg-[#171a22] border border-[#262933] text-neutral-300'
+                        : 'bg-raised border border-edge text-neutral-300'
                     }`}
                   >
                     {renderRichText(m.text)}
@@ -296,9 +296,9 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ memberName, onOpenMode
                             key={model.id}
                             type="button"
                             onClick={() => onOpenModel(model)}
-                            className="group text-left rounded-xl overflow-hidden border border-[#262933] bg-[#14161c] hover:border-[#ff5500]/60 transition-colors cursor-pointer"
+                            className="group text-left rounded-xl overflow-hidden border border-edge bg-panel hover:border-neon/60 transition-colors cursor-pointer"
                           >
-                            <div className="aspect-square bg-[#0b0c0e] overflow-hidden">
+                            <div className="aspect-square bg-black overflow-hidden">
                               {img ? (
                                 <ResilientImg
                                   rawSrc={img}
@@ -315,7 +315,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ memberName, onOpenMode
                             </div>
                             <div className="p-2 space-y-0.5">
                               <div className="text-[11px] font-bold text-white leading-tight line-clamp-2">{model.title}</div>
-                              <div className="text-[10px] text-[#ff8a3d] font-bold uppercase">Ver e baixar →</div>
+                              <div className="text-[10px] text-neon font-bold uppercase">Ver e baixar →</div>
                             </div>
                           </button>
                         );
@@ -331,16 +331,16 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ memberName, onOpenMode
                           href={offer.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between gap-3 rounded-xl border border-[#ff5500]/40 bg-gradient-to-r from-[#ff5500]/10 to-transparent px-3 py-2.5 hover:border-[#ff5500] transition-colors"
+                          className="flex items-center justify-between gap-3 rounded-xl border border-neon/40 bg-gradient-to-r from-neon/10 to-transparent px-3 py-2.5 hover:border-neon transition-colors"
                         >
                           <div className="min-w-0">
-                            <div className="text-[9px] font-black uppercase tracking-wider text-[#ff8a3d]">
+                            <div className="text-[9px] font-black uppercase tracking-wider text-neon">
                               {OFFER_KIND_LABEL[offer.kind] || 'Oferta'}
                               {offer.price ? ` • ${offer.price}` : ''}
                             </div>
                             <div className="text-xs font-bold text-white truncate">{offer.title}</div>
                           </div>
-                          <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-black uppercase text-white bg-[#ff5500] rounded-lg px-2.5 py-1.5">
+                          <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-black uppercase text-black bg-neon rounded-lg px-2.5 py-1.5">
                             {offer.ctaLabel || 'Ver'}
                             <ArrowRight className="w-3 h-3" />
                           </span>
@@ -365,7 +365,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ memberName, onOpenMode
               e.preventDefault();
               void sendMessage(input);
             }}
-            className="border-t border-[#262933] bg-[#0b0c10] p-3 flex items-end gap-2"
+            className="border-t border-edge bg-ink p-3 flex items-end gap-2"
           >
             <textarea
               ref={inputRef}
@@ -379,12 +379,12 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ memberName, onOpenMode
               }}
               rows={1}
               placeholder="Pergunte sobre modelos ou impressão"
-              className="flex-1 resize-none max-h-28 rounded-xl bg-[#171a22] border border-[#262933] focus:border-[#ff5500]/60 outline-none px-3 py-2.5 text-[13px] text-white placeholder:text-neutral-500"
+              className="flex-1 resize-none max-h-28 rounded-xl bg-raised border border-edge focus:border-neon/60 outline-none px-3 py-2.5 text-[13px] text-white placeholder:text-neutral-500"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="shrink-0 w-10 h-10 rounded-xl bg-[#ff5500] text-white flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer hover:bg-[#ff6a1a]"
+              className="shrink-0 w-10 h-10 rounded-xl bg-neon text-black flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer hover:bg-[#ff6a1a]"
               aria-label="Enviar"
             >
               <Send className="w-4 h-4" />

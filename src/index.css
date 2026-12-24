@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
 @theme {
+  --color-neon: #39ff14;
+  --color-ink: #050605;
+  --color-panel: #0c0e0c;
+  --color-raised: #151915;
+  --color-edge: #293129;
+  --color-forest: #10240d;
   --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-montserrat: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -8,7 +14,7 @@
 @layer base {
   html, body {
     font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: #0b0c0e; /* Fundo Preto Profundo no Tema Preto & Laranja */
+    background-color: #000;
     color: #FFFFFF;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -17,8 +23,8 @@
   }
 
   ::selection {
-    background-color: #ff6600;
-    color: #ffffff;
+    background-color: var(--color-neon);
+    color: #000;
   }
 
   /* Letras da área de membros na fonte Montserrat: bem visíveis e fáceis de ler */
@@ -58,14 +64,14 @@
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0c0e;
+  background: #000;
 }
 ::-webkit-scrollbar-thumb {
-  background: #262933;
+  background: var(--color-edge);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff6600;
+  background: var(--color-neon);
 }
 
 /* Keep the transparent figures on the tabletop in both catalog views. */

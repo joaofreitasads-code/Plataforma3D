@@ -33,7 +33,7 @@ export const ProfitCalculator: React.FC<ProfitCalculatorProps> = ({ onSelectProd
   return (
     <div className="space-y-8 text-left max-w-5xl mx-auto">
       {/* Header (Black & White) */}
-      <div className="border-b border-[#262626] pb-6 space-y-2">
+      <div className="border-b border-raised pb-6 space-y-2">
         <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 block font-bold">
           PRECIFICAÇÃO & MARGEM
         </span>
@@ -48,8 +48,8 @@ export const ProfitCalculator: React.FC<ProfitCalculatorProps> = ({ onSelectProd
       {/* Interactive Calculator Block */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Inputs */}
-        <div className="lg:col-span-7 bg-[#141414] border border-[#282828] rounded-xl p-6 space-y-5 shadow-lg">
-          <div className="flex items-center justify-between border-b border-[#282828] pb-3">
+        <div className="lg:col-span-7 bg-ink border border-raised rounded-xl p-6 space-y-5 shadow-lg">
+          <div className="flex items-center justify-between border-b border-raised pb-3">
             <h3 className="text-xs font-mono uppercase tracking-wider text-white font-bold flex items-center gap-2">
               <Calculator className="w-4 h-4 text-white" />
               Parâmetros da Peça
@@ -68,7 +68,7 @@ export const ProfitCalculator: React.FC<ProfitCalculatorProps> = ({ onSelectProd
                   type="number"
                   value={spoolPrice}
                   onChange={(e) => setSpoolPrice(Number(e.target.value))}
-                  className="w-full bg-[#0a0a0a] border border-[#303030] focus:border-white text-white text-sm pl-9 pr-3 py-2 rounded-lg outline-none font-mono transition"
+                  className="w-full bg-black border border-edge focus:border-white text-white text-sm pl-9 pr-3 py-2 rounded-lg outline-none font-mono transition"
                 />
               </div>
             </div>
@@ -82,7 +82,7 @@ export const ProfitCalculator: React.FC<ProfitCalculatorProps> = ({ onSelectProd
                   type="number"
                   value={modelWeight}
                   onChange={(e) => setModelWeight(Number(e.target.value))}
-                  className="w-full bg-[#0a0a0a] border border-[#303030] focus:border-white text-white text-sm px-3 py-2 rounded-lg outline-none font-mono transition"
+                  className="w-full bg-black border border-edge focus:border-white text-white text-sm px-3 py-2 rounded-lg outline-none font-mono transition"
                 />
                 <span className="absolute right-3 top-2.5 text-xs text-neutral-500 font-mono">g</span>
               </div>
@@ -98,7 +98,7 @@ export const ProfitCalculator: React.FC<ProfitCalculatorProps> = ({ onSelectProd
                   step="0.5"
                   value={printHours}
                   onChange={(e) => setPrintHours(Number(e.target.value))}
-                  className="w-full bg-[#0a0a0a] border border-[#303030] focus:border-white text-white text-sm px-3 py-2 rounded-lg outline-none font-mono transition"
+                  className="w-full bg-black border border-edge focus:border-white text-white text-sm px-3 py-2 rounded-lg outline-none font-mono transition"
                 />
                 <span className="absolute right-3 top-2.5 text-xs text-neutral-500 font-mono">h</span>
               </div>
@@ -114,7 +114,7 @@ export const ProfitCalculator: React.FC<ProfitCalculatorProps> = ({ onSelectProd
                   type="number"
                   value={salePrice}
                   onChange={(e) => setSalePrice(Number(e.target.value))}
-                  className="w-full bg-[#0a0a0a] border border-[#303030] focus:border-white text-white text-sm pl-9 pr-3 py-2 rounded-lg outline-none font-mono transition font-bold"
+                  className="w-full bg-black border border-edge focus:border-white text-white text-sm pl-9 pr-3 py-2 rounded-lg outline-none font-mono transition font-bold"
                 />
               </div>
             </div>
@@ -122,16 +122,16 @@ export const ProfitCalculator: React.FC<ProfitCalculatorProps> = ({ onSelectProd
         </div>
 
         {/* Right Results Card */}
-        <div className="lg:col-span-5 bg-[#13151a] border border-[#262933] rounded-2xl p-6 space-y-5 shadow-lg">
-          <h3 className="text-xs font-mono uppercase tracking-wider text-white font-bold flex items-center gap-2 border-b border-[#262933] pb-3">
-            <span className="w-2 h-2 rounded-full bg-[#ff6600]" />
+        <div className="lg:col-span-5 bg-panel border border-edge rounded-2xl p-6 space-y-5 shadow-lg">
+          <h3 className="text-xs font-mono uppercase tracking-wider text-white font-bold flex items-center gap-2 border-b border-edge pb-3">
+            <span className="w-2 h-2 rounded-full bg-neon" />
             Margem & Lucro Líquido
           </h3>
 
-          <div className="p-4 rounded-xl bg-[#0d0e12] border border-[#262933] space-y-2">
+          <div className="p-4 rounded-xl bg-ink border border-edge space-y-2">
             <span className="text-[11px] font-mono text-neutral-400 block font-bold">LUCRO LÍQUIDO ESTIMADO</span>
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-black text-[#ff6600]">
+              <span className="text-3xl font-black text-neon">
                 R$ {netProfit.toFixed(2)}
               </span>
               <span className="text-xs font-mono font-extrabold text-white">
@@ -153,7 +153,7 @@ export const ProfitCalculator: React.FC<ProfitCalculatorProps> = ({ onSelectProd
               <span>Margem de Perda ({failureMarginPercent}%):</span>
               <span className="text-white font-bold">R$ {(totalCost - subtotalCost).toFixed(2)}</span>
             </div>
-            <div className="flex justify-between text-white border-t border-[#262933] pt-2 font-bold">
+            <div className="flex justify-between text-white border-t border-edge pt-2 font-bold">
               <span>Custo Total de Produção:</span>
               <span className="text-white font-black">R$ {totalCost.toFixed(2)}</span>
             </div>
@@ -162,7 +162,7 @@ export const ProfitCalculator: React.FC<ProfitCalculatorProps> = ({ onSelectProd
       </div>
 
       {/* Popular Presets */}
-      <div className="space-y-4 pt-4 border-t border-[#262933]">
+      <div className="space-y-4 pt-4 border-t border-edge">
         <div className="flex items-center justify-between">
           <span className="text-xs font-mono uppercase tracking-wider text-white font-bold">
             Modelos de Alta Margem (Predefinições)
@@ -174,14 +174,14 @@ export const ProfitCalculator: React.FC<ProfitCalculatorProps> = ({ onSelectProd
             <div
               key={p.id}
               onClick={() => handleApplyPreset(p)}
-              className="p-3.5 rounded-2xl border border-[#262933] bg-[#13151a] hover:border-[#ff6600] hover:bg-[#181a20] transition-all cursor-pointer text-left space-y-2 shadow-sm"
+              className="p-3.5 rounded-2xl border border-edge bg-panel hover:border-neon hover:bg-panel transition-all cursor-pointer text-left space-y-2 shadow-sm"
             >
               <div className="flex items-center justify-between text-[10px] font-mono uppercase font-bold">
                 <span className="text-neutral-400">{p.category}</span>
-                <span className="text-[#ff6600] font-black">{p.marginPercent.toFixed(0)}% margem</span>
+                <span className="text-neon font-black">{p.marginPercent.toFixed(0)}% margem</span>
               </div>
               <h4 className="text-xs font-extrabold text-white truncate">{p.title}</h4>
-              <div className="flex justify-between items-center text-xs font-mono text-neutral-400 pt-2 border-t border-[#262933]">
+              <div className="flex justify-between items-center text-xs font-mono text-neutral-400 pt-2 border-t border-edge">
                 <span>{p.filamentGrams}g</span>
                 <span className="text-white font-black">R$ {p.salePrice.toFixed(0)}</span>
               </div>

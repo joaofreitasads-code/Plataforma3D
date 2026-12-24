@@ -40,7 +40,7 @@ export default function App() {
   return (
     <>
       {!currentUser ? (
-        <Suspense fallback={<div className="min-h-screen bg-[#0b0c0e]" />}>
+        <Suspense fallback={<div className="min-h-screen bg-black" />}>
           <LoginScreen onLogin={handleLogin} />
         </Suspense>
       ) : (

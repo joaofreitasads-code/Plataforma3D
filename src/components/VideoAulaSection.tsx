@@ -50,9 +50,9 @@ export const VideoAulaSection: React.FC<VideoAulaSectionProps> = ({
   };
 
   return (
-    <section className="bg-[#101010] border border-[#262626] rounded-2xl overflow-hidden shadow-2xl transition-all font-sans">
+    <section className="bg-ink border border-raised rounded-2xl overflow-hidden shadow-2xl transition-all font-sans">
       {/* Header Banner */}
-      <div className="p-4 sm:p-5 border-b border-[#202020] bg-gradient-to-r from-[#141414] via-[#111111] to-[#141414] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 border-b border-panel bg-gradient-to-r from-ink via-ink to-ink flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-3">
           {/* YouTube Iconic Red Icon */}
           <div className="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/40 text-red-500 flex items-center justify-center shrink-0 shadow-lg shadow-red-950/50">
@@ -92,7 +92,7 @@ export const VideoAulaSection: React.FC<VideoAulaSectionProps> = ({
             href={videoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-1.5 bg-[#181818] hover:bg-[#222222] text-neutral-300 hover:text-white border border-[#303030] rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
+            className="px-3 py-1.5 bg-panel hover:bg-raised text-neutral-300 hover:text-white border border-edge rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
             title="Abrir no YouTube em nova aba"
           >
             <ExternalLink className="w-3.5 h-3.5" />
@@ -102,7 +102,7 @@ export const VideoAulaSection: React.FC<VideoAulaSectionProps> = ({
           <button
             type="button"
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="px-3 py-1.5 bg-[#181818] hover:bg-[#222222] text-neutral-300 hover:text-white border border-[#303030] rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+            className="px-3 py-1.5 bg-panel hover:bg-raised text-neutral-300 hover:text-white border border-edge rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
           >
             {isCollapsed ? (
               <>
@@ -125,7 +125,7 @@ export const VideoAulaSection: React.FC<VideoAulaSectionProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Player Column (16:9 responsive frame) */}
             <div className="lg:col-span-7 xl:col-span-7 space-y-2 flex flex-col justify-between">
-              <div className="relative aspect-video w-full bg-black rounded-xl overflow-hidden border border-[#2a2a2a] shadow-2xl group">
+              <div className="relative aspect-video w-full bg-black rounded-xl overflow-hidden border border-raised shadow-2xl group">
                 {isPlaying ? (
                   <iframe
                     src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=0&rel=0&modestbranding=1&enablejsapi=1`}
@@ -183,20 +183,20 @@ export const VideoAulaSection: React.FC<VideoAulaSectionProps> = ({
             </div>
 
             {/* SESSÃO AO LADO DO VÍDEO (QUER EVITAR ERROS NAS SUAS IMPRESSÕES 3D?) */}
-            <div className="lg:col-span-5 xl:col-span-5 text-left flex flex-col bg-[#13151a] border border-[#262933] hover:border-[#ff6600]/60 rounded-2xl overflow-hidden shadow-2xl transition-all">
+            <div className="lg:col-span-5 xl:col-span-5 text-left flex flex-col bg-panel border border-edge hover:border-neon/60 rounded-2xl overflow-hidden shadow-2xl transition-all">
               {/* Header Limpo da Sessão */}
-              <div className="p-3.5 sm:p-4 bg-[#0d0e12] border-b border-[#262933] flex items-center justify-between">
+              <div className="p-3.5 sm:p-4 bg-ink border-b border-edge flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-[#ff6600] text-white shadow-sm flex items-center gap-1">
+                  <span className="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-neon text-black shadow-sm flex items-center gap-1">
                     <Zap className="w-3 h-3 fill-white stroke-white" />
                     <span>FICHAS PRÁTICAS 3D</span>
                   </span>
-                  <span className="w-2 h-2 rounded-full bg-[#ff6600] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-neon animate-pulse" />
                 </div>
               </div>
 
               {/* CONTEÚDO: CARD VIP SELECIONADO ("QUER EVITAR ERROS NAS SUAS IMPRESSÕES 3D?") */}
-              <div className="flex-1 p-3.5 sm:p-4 flex flex-col justify-between space-y-3.5 bg-[#13151a]">
+              <div className="flex-1 p-3.5 sm:p-4 flex flex-col justify-between space-y-3.5 bg-panel">
                 <div className="flex flex-col sm:flex-row gap-3.5 items-start">
                   {/* Imagem do Card Selecionado com Cadeado Centralizado */}
                   <div 
@@ -220,12 +220,12 @@ export const VideoAulaSection: React.FC<VideoAulaSectionProps> = ({
 
                   {/* Textos explicativos em Montserrat */}
                   <div className="space-y-1.5 flex-1 text-left">
-                    <div className="inline-block px-2 py-0.5 rounded bg-[#ff6600]/15 border border-[#ff6600]/30 text-[#ff6600] text-[10px] font-black uppercase tracking-wider">
+                    <div className="inline-block px-2 py-0.5 rounded bg-neon/15 border border-neon/30 text-neon text-[10px] font-black uppercase tracking-wider">
                       GUIA PRÁTICO & AJUSTES
                     </div>
                     <h4 
                       onClick={handleOpenVipCheckout}
-                      className="text-sm sm:text-base font-black text-white uppercase tracking-tight leading-tight hover:text-[#ff6600] transition-colors cursor-pointer"
+                      className="text-sm sm:text-base font-black text-white uppercase tracking-tight leading-tight hover:text-neon transition-colors cursor-pointer"
                     >
                       QUER EVITAR ERROS NAS SUAS IMPRESSÕES 3D?
                     </h4>
@@ -236,21 +236,21 @@ export const VideoAulaSection: React.FC<VideoAulaSectionProps> = ({
                 </div>
 
                 {/* Benefícios Rápidos */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-[#262933] text-[11px] text-neutral-200 font-bold">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-edge text-[11px] text-neutral-200 font-bold">
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#ff6600] shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-neon shrink-0" />
                     <span>Configurações Prontas para Consultar</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#ff6600] shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-neon shrink-0" />
                     <span>Menos Erros e Filamento Desperdiçado</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#ff6600] shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-neon shrink-0" />
                     <span>Ajustes de Temperatura, Velocidade e Qualidade</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#ff6600] shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-neon shrink-0" />
                     <span>Mais Praticidade em Cada Impressão</span>
                   </div>
                 </div>
@@ -260,7 +260,7 @@ export const VideoAulaSection: React.FC<VideoAulaSectionProps> = ({
                   <button
                     type="button"
                     onClick={handleOpenVipCheckout}
-                    className="w-full py-3 px-4 bg-[#ff6600] hover:bg-[#ea580c] active:bg-[#c2410c] text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-lg shadow-orange-950/50 flex items-center justify-center gap-2 transition-all cursor-pointer select-none"
+                    className="w-full py-3 px-4 bg-neon hover:bg-lime-300 active:bg-lime-400 text-black text-xs font-black uppercase tracking-wider rounded-xl shadow-lg shadow-neon/50 flex items-center justify-center gap-2 transition-all cursor-pointer select-none"
                   >
                     <Lock className="w-4 h-4 stroke-[2.5]" />
                     <span>GARANTIR ACESSO (R$ 37,90)</span>
@@ -269,10 +269,10 @@ export const VideoAulaSection: React.FC<VideoAulaSectionProps> = ({
 
                   <div className="flex items-center justify-between text-[10px] text-neutral-400 font-bold px-1">
                     <span className="flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3 text-[#ff6600]" />
+                      <ShieldCheck className="w-3 h-3 text-neon" />
                       Compra 100% Segura
                     </span>
-                    <span className="text-[#ff6600] font-black">R$ 37,90 • Pagamento Único</span>
+                    <span className="text-neon font-black">R$ 37,90 • Pagamento Único</span>
                   </div>
                 </div>
               </div>

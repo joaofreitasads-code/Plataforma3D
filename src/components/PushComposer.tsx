@@ -21,7 +21,7 @@ interface PushComposerProps {
 }
 
 const LINKS = [
-  { id: 'loja', label: 'Loja 3D', url: '/?aba=loja' },
+  { id: 'loja', label: 'Nossa Loja Exclusiva para Membros', url: '/?aba=loja' },
   { id: 'lancamentos', label: 'Lançamentos (catálogo)', url: '/?aba=lancamentos' },
   { id: 'aceleradores', label: 'Aceleradores', url: '/?aba=aceleradores' },
   { id: 'metodo', label: 'Método ML & Shopee', url: '/metodo-ml-shopee' },
@@ -29,7 +29,7 @@ const LINKS = [
 ];
 
 const TEMPLATES = [
-  { title: '🔥 Novos modelos na Loja 3D', body: 'Acabaram de chegar modelos novos prontos para imprimir. Toque para ver.' },
+  { title: '🔥 Novos modelos na Nossa Loja Exclusiva para Membros', body: 'Acabaram de chegar modelos novos prontos para imprimir. Toque para ver.' },
   { title: '🧶 Coleção Crochês na Mesa', body: '43 bonecos com textura de crochê já disponíveis para baixar.' },
   { title: '⚽ Mascotes de futebol chegaram', body: 'Galo, Urubu, Porco, Mosqueteiro e mais: arquivos prontos na plataforma.' },
 ];
@@ -103,20 +103,20 @@ export const PushComposer: React.FC<PushComposerProps> = ({ adminToken, showToas
   };
 
   const input =
-    'w-full rounded-xl bg-[#0d0f15] border border-[#262b39] px-3 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#ff6a00]';
+    'w-full rounded-xl bg-ink border border-edge px-3 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-neon';
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-3">
-        <div className="inline-flex items-center gap-2 rounded-xl bg-[#181b25] px-3 py-2 text-xs font-bold text-neutral-200">
-          <Users className="w-4 h-4 text-[#ff8a3d]" />
+        <div className="inline-flex items-center gap-2 rounded-xl bg-raised px-3 py-2 text-xs font-bold text-neutral-200">
+          <Users className="w-4 h-4 text-neon" />
           {subscribers === null ? 'Carregando…' : `${subscribers} aparelho${subscribers === 1 ? '' : 's'} com notificação ativa`}
         </div>
-        <p className="text-xs text-neutral-400">Os membros ativam pelo quadro laranja no topo do catálogo e da Loja 3D.</p>
+        <p className="text-xs text-neutral-400">Os membros ativam pelo quadro verde no topo do catálogo e da Nossa Loja Exclusiva para Membros.</p>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
-        <div className="space-y-3 rounded-2xl border border-[#262b39] bg-[#12141c] p-4 sm:p-5">
+        <div className="space-y-3 rounded-2xl border border-edge bg-panel p-4 sm:p-5">
           <div className="flex flex-wrap gap-2">
             {TEMPLATES.map((t) => (
               <button
@@ -126,7 +126,7 @@ export const PushComposer: React.FC<PushComposerProps> = ({ adminToken, showToas
                   setTitle(t.title);
                   setBody(t.body);
                 }}
-                className="px-3 py-1.5 rounded-lg bg-[#1a1e2b] hover:bg-[#232838] text-[11px] font-bold text-neutral-200 cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-raised hover:bg-edge text-[11px] font-bold text-neutral-200 cursor-pointer"
               >
                 {t.title}
               </button>
@@ -134,7 +134,7 @@ export const PushComposer: React.FC<PushComposerProps> = ({ adminToken, showToas
           </div>
           <label className="block">
             <span className="text-xs font-bold text-neutral-300">Título ({title.length}/60)</span>
-            <input className={`${input} mt-1`} maxLength={60} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="🔥 Novos modelos na Loja 3D" />
+            <input className={`${input} mt-1`} maxLength={60} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="🔥 Novos modelos na Nossa Loja Exclusiva para Membros" />
           </label>
           <label className="block">
             <span className="text-xs font-bold text-neutral-300">Mensagem ({body.length}/160)</span>
@@ -163,7 +163,7 @@ export const PushComposer: React.FC<PushComposerProps> = ({ adminToken, showToas
               type="button"
               onClick={() => send(true)}
               disabled={sending !== null}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a1e2b] hover:bg-[#232838] border border-[#2a3042] text-white text-sm font-bold disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-raised hover:bg-edge border border-edge text-white text-sm font-bold disabled:opacity-60 cursor-pointer"
             >
               {sending === 'test' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Smartphone className="w-4 h-4" />}
               Enviar teste para este aparelho
@@ -173,7 +173,7 @@ export const PushComposer: React.FC<PushComposerProps> = ({ adminToken, showToas
                 type="button"
                 onClick={() => setConfirmAll(true)}
                 disabled={sending !== null || !subscribers}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#ff6a00] hover:bg-[#ff7d1f] text-white text-sm font-black disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neon hover:bg-[#ff7d1f] text-black text-sm font-black disabled:opacity-50 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 Enviar para todos ({subscribers || 0})
@@ -198,7 +198,7 @@ export const PushComposer: React.FC<PushComposerProps> = ({ adminToken, showToas
         </div>
 
         {/* Prévia de como chega no celular */}
-        <div className="rounded-2xl border border-[#262b39] bg-gradient-to-b from-[#1b1f2b] to-[#0d0f15] p-4">
+        <div className="rounded-2xl border border-edge bg-gradient-to-b from-raised to-ink p-4">
           <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-3">Prévia no celular</p>
           <div className="rounded-2xl bg-white/95 text-black p-3 shadow-xl">
             <div className="flex items-center gap-2 text-[11px] text-neutral-600">
@@ -215,13 +215,13 @@ export const PushComposer: React.FC<PushComposerProps> = ({ adminToken, showToas
       </div>
 
       {history.length > 0 && (
-        <div className="rounded-2xl border border-[#262b39] bg-[#12141c] p-4 sm:p-5">
+        <div className="rounded-2xl border border-edge bg-panel p-4 sm:p-5">
           <p className="flex items-center gap-2 text-sm font-black text-white mb-3">
-            <History className="w-4 h-4 text-[#ff8a3d]" /> Enviadas
+            <History className="w-4 h-4 text-neon" /> Enviadas
           </p>
           <div className="space-y-2">
             {history.slice(0, 15).map((h) => (
-              <div key={h.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#0d0f15] px-3 py-2">
+              <div key={h.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-ink px-3 py-2">
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-white truncate">
                     {h.test && <span className="mr-1.5 rounded bg-neutral-700 px-1.5 py-0.5 text-[10px]">TESTE</span>}

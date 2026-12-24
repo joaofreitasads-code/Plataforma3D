@@ -79,13 +79,13 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090c] text-white flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden font-sans selection:bg-[#ff6600] selection:text-white">
-      {/* Background Ambient Glow (Orange & Deep Black) */}
+    <div className="min-h-screen bg-black text-white flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden font-sans selection:bg-neon selection:text-black">
+      {/* Background Ambient Glow (Neon & Black) */}
       <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden z-0">
         <div
           className="w-[600px] h-[600px] rounded-full blur-[140px] opacity-20"
           style={{
-            background: 'radial-gradient(circle at center, rgba(255, 102, 0, 0.5) 0%, rgba(234, 88, 12, 0.25) 40%, transparent 70%)'
+            background: 'radial-gradient(circle at center, rgba(57,255,20, 0.5) 0%, rgba(57,255,20, 0.25) 40%, transparent 70%)'
           }}
         />
       </div>
@@ -93,17 +93,17 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
       <div className="w-full max-w-md relative z-10 space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ff6600]/15 border border-[#ff6600]/30 text-[#ff6600] text-xs font-bold uppercase tracking-wider mb-2 shadow-lg shadow-orange-950/40">
-            <ShieldCheck className="w-4 h-4 text-[#ff6600] stroke-[2.5]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon/15 border border-neon/30 text-neon text-xs font-bold uppercase tracking-wider mb-2 shadow-lg shadow-neon/40">
+            <ShieldCheck className="w-4 h-4 text-neon stroke-[2.5]" />
             <span>ÁREA DE MEMBROS VIP</span>
           </div>
 
           <div className="flex items-center justify-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#ff6600] via-[#ea580c] to-[#f59e0b] text-white flex items-center justify-center font-black text-sm shadow-lg shadow-orange-950/40">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-neon to-lime-400 text-black flex items-center justify-center font-black text-sm shadow-lg shadow-neon/40">
               <Box className="w-5 h-5 stroke-[2.5]" />
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight uppercase text-white font-sans">
-              CENTRAL <span className="text-[#ff6600]">3D</span>
+              CENTRAL <span className="text-neon">3D</span>
             </h1>
           </div>
 
@@ -113,7 +113,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
         </div>
 
         {/* Card Form */}
-        <div className="bg-[#13151a] border border-[#262933] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+        <div className="bg-panel border border-edge rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
           {error && (
             <div className="p-3 bg-red-950/40 border border-red-800/40 rounded-xl text-red-300 text-xs font-bold text-left animate-shake">
               {error}
@@ -124,7 +124,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
             {/* Input Nome */}
             <div className="space-y-1.5">
               <label htmlFor="login-name" className="text-xs font-bold uppercase tracking-wider text-neutral-200 flex items-center gap-1.5">
-                <User className="w-3.5 h-3.5 text-[#ff6600]" />
+                <User className="w-3.5 h-3.5 text-neon" />
                 <span>Seu Nome Completo</span>
               </label>
               <div className="relative">
@@ -137,7 +137,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Digite seu nome"
-                  className="w-full bg-[#181a20] border border-[#262933] focus:border-[#ff6600] focus:ring-2 focus:ring-[#ff6600]/25 text-white placeholder-neutral-500 text-sm font-medium rounded-xl py-3 px-4 outline-none transition"
+                  className="w-full bg-panel border border-edge focus:border-neon focus:ring-2 focus:ring-neon/25 text-white placeholder-neutral-500 text-sm font-medium rounded-xl py-3 px-4 outline-none transition"
                 />
               </div>
             </div>
@@ -145,7 +145,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
             {/* Input E-mail */}
             <div className="space-y-1.5">
               <label htmlFor="login-email" className="text-xs font-bold uppercase tracking-wider text-neutral-200 flex items-center gap-1.5">
-                <Mail className="w-3.5 h-3.5 text-[#ff6600]" />
+                <Mail className="w-3.5 h-3.5 text-neon" />
                 <span>Seu E-mail de Acesso</span>
               </label>
               <div className="relative">
@@ -157,7 +157,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="seu.email@exemplo.com"
-                  className="w-full bg-[#181a20] border border-[#262933] focus:border-[#ff6600] focus:ring-2 focus:ring-[#ff6600]/25 text-white placeholder-neutral-500 text-sm font-medium rounded-xl py-3 px-4 outline-none transition"
+                  className="w-full bg-panel border border-edge focus:border-neon focus:ring-2 focus:ring-neon/25 text-white placeholder-neutral-500 text-sm font-medium rounded-xl py-3 px-4 outline-none transition"
                 />
               </div>
             </div>
@@ -169,7 +169,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded border-[#262933] bg-[#181a20] text-[#ff6600] focus:ring-[#ff6600] focus:ring-offset-0 w-4 h-4 cursor-pointer"
+                  className="rounded border-edge bg-panel text-neon focus:ring-neon focus:ring-offset-0 w-4 h-4 cursor-pointer"
                 />
                 <span>Lembrar meu acesso neste dispositivo</span>
               </label>
@@ -179,7 +179,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3.5 px-4 bg-[#ff6600] hover:bg-[#ea580c] active:bg-[#c2410c] disabled:opacity-50 text-white font-black text-xs uppercase tracking-wider rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-orange-950/50 cursor-pointer active:scale-[0.99] mt-2"
+              className="w-full py-3.5 px-4 bg-neon hover:bg-lime-300 active:bg-lime-400 disabled:opacity-50 text-black font-black text-xs uppercase tracking-wider rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-neon/50 cursor-pointer active:scale-[0.99] mt-2"
             >
               {isLoading ? (
                 <span>Acessando...</span>
@@ -193,7 +193,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
           </form>
 
           {(name || email) && (
-            <div className="pt-2 border-t border-[#262933] flex items-center justify-end text-[11px]">
+            <div className="pt-2 border-t border-edge flex items-center justify-end text-[11px]">
               <button
                 type="button"
                 onClick={handleClear}
@@ -207,16 +207,16 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
 
         {/* Feature Highlights Footer */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] font-mono text-neutral-400 text-center">
-          <div className="p-2.5 rounded-xl bg-[#13151a] border border-[#262933] flex items-center justify-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#ff6600] shrink-0" />
+          <div className="p-2.5 rounded-xl bg-panel border border-edge flex items-center justify-center gap-1.5">
+            <CheckCircle2 className="w-3.5 h-3.5 text-neon shrink-0" />
             <span>Drive Liberado</span>
           </div>
-          <div className="p-2.5 rounded-xl bg-[#13151a] border border-[#262933] flex items-center justify-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#ff6600] shrink-0" />
+          <div className="p-2.5 rounded-xl bg-panel border border-edge flex items-center justify-center gap-1.5">
+            <CheckCircle2 className="w-3.5 h-3.5 text-neon shrink-0" />
             <span>Licença Vitalícia</span>
           </div>
-          <div className="p-2.5 rounded-xl bg-[#13151a] border border-[#262933] flex items-center justify-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#ff6600] shrink-0" />
+          <div className="p-2.5 rounded-xl bg-panel border border-edge flex items-center justify-center gap-1.5">
+            <CheckCircle2 className="w-3.5 h-3.5 text-neon shrink-0" />
             <span>STLs Oficiais</span>
           </div>
         </div>

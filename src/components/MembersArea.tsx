@@ -445,14 +445,14 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0a0b0e] text-white flex flex-col font-sans select-none antialiased">
+    <div className="min-h-screen bg-black text-white flex flex-col font-sans select-none antialiased">
       {/* 1. TOP NAVBAR */}
-      <header className="sticky top-0 z-40 bg-[#0d0f14]/95 backdrop-blur-md border-b border-[#181a24] px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <header className="sticky top-0 z-40 bg-ink/95 backdrop-blur-md border-b border-raised px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
-            className="md:hidden p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-[#181a24] transition cursor-pointer"
+            className="md:hidden p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-raised transition cursor-pointer"
             title="Abrir Menu"
           >
             {isMobileSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -473,7 +473,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                 setSearchQuery(e.target.value);
               }}
               placeholder="Pesquisar modelos STL, 3MF, personagens..."
-              className="w-full bg-[#13161f] text-neutral-200 text-xs sm:text-sm pl-11 pr-10 py-2.5 sm:py-3 rounded-2xl border border-[#202534] focus:border-[#ff5500] focus:ring-2 focus:ring-[#ff5500]/20 outline-none transition placeholder:text-neutral-500 font-medium shadow-inner"
+              className="w-full bg-panel text-neutral-200 text-xs sm:text-sm pl-11 pr-10 py-2.5 sm:py-3 rounded-2xl border border-edge focus:border-neon focus:ring-2 focus:ring-neon/20 outline-none transition placeholder:text-neutral-500 font-medium shadow-inner"
             />
             {searchQuery && (
               <button
@@ -498,16 +498,16 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
               setIsNotificationsModalOpen(true);
               markNoticesSeen();
             }}
-            className="w-10 h-10 rounded-full bg-[#131620] hover:bg-[#1a1e2b] text-neutral-300 hover:text-white border border-[#222736] flex items-center justify-center transition cursor-pointer relative"
+            className="w-10 h-10 rounded-full bg-panel hover:bg-raised text-neutral-300 hover:text-white border border-edge flex items-center justify-center transition cursor-pointer relative"
             title="Notificações"
           >
             <Bell className="w-4 h-4 stroke-[2]" />
             {unseenNoticesCount > 0 ? (
-              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#ff5500] text-white text-[10px] font-black flex items-center justify-center ring-2 ring-[#0b0c0e]">
+              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-neon text-black text-[10px] font-black flex items-center justify-center ring-2 ring-black">
                 {unseenNoticesCount > 9 ? '9+' : unseenNoticesCount}
               </span>
             ) : (
-              <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[#ff5500] ring-2 ring-[#131620]" />
+              <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-neon ring-2 ring-panel" />
             )}
           </button>
 
@@ -515,9 +515,9 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
             <button
               type="button"
               onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-              className="flex items-center gap-2.5 px-1.5 sm:px-3 py-1.5 rounded-2xl bg-[#131620] hover:bg-[#1a1e2b] border border-[#222736] text-white transition cursor-pointer select-none max-w-[200px] sm:max-w-[260px]"
+              className="flex items-center gap-2.5 px-1.5 sm:px-3 py-1.5 rounded-2xl bg-panel hover:bg-raised border border-edge text-white transition cursor-pointer select-none max-w-[200px] sm:max-w-[260px]"
             >
-              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#ff5500]/25 to-[#ff4400]/10 border border-[#ff5500]/40 flex items-center justify-center text-[#ff5500] shrink-0">
+              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-neon/25 to-neon/10 border border-neon/40 flex items-center justify-center text-neon shrink-0">
                 <User className="w-4 h-4 stroke-[2.5]" />
               </div>
               <span className="hidden sm:inline text-sm font-bold text-white pr-1 truncate">
@@ -526,8 +526,8 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
             </button>
 
             {isUserMenuOpen && (
-              <div className="absolute right-0 mt-2 w-56 bg-[#12141a] border border-[#22252e] rounded-2xl shadow-2xl py-2 z-50 text-left">
-                <div className="px-4 py-2 border-b border-[#1e2129]">
+              <div className="absolute right-0 mt-2 w-56 bg-panel border border-raised rounded-2xl shadow-2xl py-2 z-50 text-left">
+                <div className="px-4 py-2 border-b border-raised">
                   <p className="text-xs font-bold text-white truncate">{currentUser.name}</p>
                   <p className="text-[10px] text-neutral-400 truncate">{currentUser.email}</p>
                 </div>
@@ -540,9 +540,9 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                       setActiveTab('favorites');
                       setIsUserMenuOpen(false);
                     }}
-                    className="w-full px-4 py-2 text-xs text-neutral-300 hover:text-white hover:bg-[#181a22] flex items-center gap-2 text-left"
+                    className="w-full px-4 py-2 text-xs text-neutral-300 hover:text-white hover:bg-raised flex items-center gap-2 text-left"
                   >
-                    <Heart className="w-3.5 h-3.5 text-[#e5a95d]" />
+                    <Heart className="w-3.5 h-3.5 text-neon" />
                     <span>Meus Favoritos</span>
                   </button>
 
@@ -552,7 +552,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                       setActiveTab('downloads');
                       setIsUserMenuOpen(false);
                     }}
-                    className="w-full px-4 py-2 text-xs text-neutral-300 hover:text-white hover:bg-[#181a22] flex items-center gap-2 text-left"
+                    className="w-full px-4 py-2 text-xs text-neutral-300 hover:text-white hover:bg-raised flex items-center gap-2 text-left"
                   >
                     <Download className="w-3.5 h-3.5 text-neutral-400" />
                     <span>Meus Downloads</span>
@@ -564,14 +564,14 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                       setActiveTab('bonus');
                       setIsUserMenuOpen(false);
                     }}
-                    className="w-full px-4 py-2 text-xs text-neutral-300 hover:text-white hover:bg-[#181a22] flex items-center gap-2 text-left"
+                    className="w-full px-4 py-2 text-xs text-neutral-300 hover:text-white hover:bg-raised flex items-center gap-2 text-left"
                   >
-                    <Crown className="w-3.5 h-3.5 text-[#e5a95d]" />
+                    <Crown className="w-3.5 h-3.5 text-neon" />
                     <span>14 Seções de Bônus</span>
                   </button>
                 </div>
 
-                <div className="border-t border-[#1e2129] pt-1 mt-1">
+                <div className="border-t border-raised pt-1 mt-1">
                   <button
                     type="button"
                     onClick={onLogout}
@@ -610,7 +610,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
               className="fixed inset-0 bg-black/80 backdrop-blur-xs"
               onClick={() => setIsMobileSidebarOpen(false)}
             />
-            <div className="relative z-10 w-64 bg-[#0c0d11] h-full shadow-2xl">
+            <div className="relative z-10 w-64 bg-ink h-full shadow-2xl">
               <Sidebar
                 activeTab={activeTab}
                 onSelectTab={(tab) => {
@@ -657,18 +657,18 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
               <StoreHighlights onOpenStore={() => handleDesktopSelectTab("lembrancinhas")} />
 
               {/* Top Hero Banner */}
-              <div className="relative rounded-3xl bg-gradient-to-r from-[#141720] via-[#12151e] to-[#181b24] border border-[#222736] p-6 sm:p-8 overflow-hidden shadow-xl">
-                <div className="absolute left-1/3 -top-24 w-96 h-96 bg-[#ff5500]/10 rounded-full blur-3xl pointer-events-none" />
+              <div className="relative rounded-3xl bg-gradient-to-r from-panel via-panel to-raised border border-edge p-6 sm:p-8 overflow-hidden shadow-xl">
+                <div className="absolute left-1/3 -top-24 w-96 h-96 bg-neon/10 rounded-full blur-3xl pointer-events-none" />
 
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
                   <div className="space-y-3 max-w-2xl text-left">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ff5500]/10 border border-[#ff5500]/40 text-[#ff5500] text-xs font-bold uppercase tracking-wider">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neon/10 border border-neon/40 text-neon text-xs font-bold uppercase tracking-wider">
                       <span className="w-3.5 h-3.5 rounded-full border border-current flex items-center justify-center text-[9px] font-black">✓</span>
                       <span>ACESSO VITALÍCIO ATIVO • {firstName.toUpperCase()}</span>
                     </div>
 
                     <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white uppercase font-sans">
-                      BEM-VINDO À CENTRAL 3D, <span className="text-[#ff5500]">{firstName}</span>
+                      BEM-VINDO À CENTRAL 3D, <span className="text-neon">{firstName}</span>
                     </h1>
 
                     <p className="text-neutral-400 text-xs sm:text-sm font-normal leading-relaxed">
@@ -679,7 +679,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   {/* Right Column: 3 Floating Preview Figures */}
                   <div className="shrink-0 flex items-center justify-center lg:justify-end">
                     <div className="relative w-72 sm:w-80 h-36 sm:h-40 flex items-center justify-center select-none pointer-events-none">
-                      <div className="absolute left-2 w-28 h-32 rounded-2xl overflow-hidden border border-[#2a2f40] shadow-2xl -rotate-6 transform scale-95 opacity-90 bg-[#0d0f15]">
+                      <div className="absolute left-2 w-28 h-32 rounded-2xl overflow-hidden border border-edge shadow-2xl -rotate-6 transform scale-95 opacity-90 bg-ink">
                         <ResilientImg
                           rawSrc="/front_models/thumb_front-model-sonic-vermelho-1.webp"
                           alt="Sonic Vermelho"
@@ -691,7 +691,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                         />
                       </div>
 
-                      <div className="absolute z-10 w-32 h-36 rounded-2xl overflow-hidden border-2 border-[#ff5500]/60 shadow-[0_12px_32px_rgba(0,0,0,0.8)] transform scale-105 bg-[#0d0f15]">
+                      <div className="absolute z-10 w-32 h-36 rounded-2xl overflow-hidden border-2 border-neon/60 shadow-[0_12px_32px_rgba(0,0,0,0.8)] transform scale-105 bg-ink">
                         <ResilientImg
                           rawSrc="/front_models/thumb_front-model-sonic-azul-2.webp"
                           alt="Sonic Azul"
@@ -703,7 +703,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                         />
                       </div>
 
-                      <div className="absolute right-2 w-28 h-32 rounded-2xl overflow-hidden border border-[#2a2f40] shadow-2xl rotate-6 transform scale-95 opacity-90 bg-[#0d0f15]">
+                      <div className="absolute right-2 w-28 h-32 rounded-2xl overflow-hidden border border-edge shadow-2xl rotate-6 transform scale-95 opacity-90 bg-ink">
                         <ResilientImg
                           rawSrc="/front_models/thumb_front-model-sub-zero-3.webp"
                           alt="Sub Zero"
@@ -736,8 +736,8 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                         }}
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 border ${
                           isActive
-                            ? 'bg-[#ff5500] text-white border-[#ff5500] shadow-md shadow-[#ff5500]/25'
-                            : 'bg-[#131620] hover:bg-[#1a1e2b] text-neutral-300 hover:text-white border-[#222736]'
+                            ? 'bg-neon text-black border-neon shadow-md shadow-neon/25'
+                            : 'bg-panel hover:bg-raised text-neutral-300 hover:text-white border-edge'
                         }`}
                       >
                         {pill.label}
@@ -754,7 +754,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                       setSortBy(e.target.value as 'recent' | 'name' | 'margin' | 'printTime');
                     }}
                     aria-label="Ordenar modelos"
-                    className="bg-[#131620] border border-[#222736] focus:border-[#ff5500] text-neutral-200 text-xs font-semibold rounded-xl px-3 py-1.5 outline-none cursor-pointer"
+                    className="bg-panel border border-edge focus:border-neon text-neutral-200 text-xs font-semibold rounded-xl px-3 py-1.5 outline-none cursor-pointer"
                   >
                     <option value="recent">Mais Recentes</option>
                     <option value="name">Nome (A - Z)</option>
@@ -767,7 +767,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
               {/* Section Header */}
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-1">
                 <div className="space-y-1.5 text-left">
-                  <div className="inline-block bg-[#3b170b] text-[#ff7733] border border-[#ff5500]/30 text-[10px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-md">
+                  <div className="inline-block bg-forest text-neon border border-neon/30 text-[10px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-md">
                     {searchQuery
                       ? `RESULTADOS DA BUSCA: ${searchQuery.toUpperCase()}`
                       : (selectedSessionFilter !== 'all' || activeCategoryFilter || selectedPill !== 'all')
@@ -776,7 +776,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   </div>
 
                   <div className="flex items-center gap-2.5">
-                    <Trophy className="w-6 h-6 text-[#ff5500] stroke-[2.5]" />
+                    <Trophy className="w-6 h-6 text-neon stroke-[2.5]" />
                     <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight font-sans">
                       {searchQuery
                         ? `Modelos para "${searchQuery}"`
@@ -809,7 +809,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                     <button
                       type="button"
                       onClick={clearAllFilters}
-                      className="px-4 py-2.5 rounded-xl bg-[#1a1e2b] hover:bg-[#222736] text-neutral-300 text-xs font-bold transition border border-[#2a3042] cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl bg-raised hover:bg-edge text-neutral-300 text-xs font-bold transition border border-edge cursor-pointer"
                     >
                       Ver Todas
                     </button>
@@ -818,9 +818,9 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
               </div>
 
               {(searchQuery || selectedSessionFilter !== 'all' || activeCategoryFilter || selectedPill !== 'all') && (
-                <div className="flex items-center justify-between text-xs text-neutral-300 bg-[#131620] px-4 py-2.5 rounded-xl border border-[#222736]">
+                <div className="flex items-center justify-between text-xs text-neutral-300 bg-panel px-4 py-2.5 rounded-xl border border-edge">
                   <span className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#ff5500]" />
+                    <span className="w-2 h-2 rounded-full bg-neon" />
                     <span>Filtro ativo:</span>
                     <strong className="text-white">
                       {searchQuery
@@ -835,7 +835,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   <button
                     type="button"
                     onClick={clearAllFilters}
-                    className="text-[#ff5500] hover:underline font-bold text-xs cursor-pointer"
+                    className="text-neon hover:underline font-bold text-xs cursor-pointer"
                   >
                     Limpar filtro
                   </button>
@@ -844,7 +844,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
 
               {/* 5-COLUMN CARDS GRID */}
               {displayedModels.length === 0 ? (
-                <div className="py-20 text-center space-y-3 bg-[#131620] rounded-2xl border border-[#222736] p-8">
+                <div className="py-20 text-center space-y-3 bg-panel rounded-2xl border border-edge p-8">
                   <Box className="w-10 h-10 text-neutral-600 mx-auto stroke-[1.5]" />
                   <h3 className="text-base font-bold text-white">Nenhum modelo encontrado</h3>
                   <p className="text-xs text-neutral-400 max-w-sm mx-auto">
@@ -853,7 +853,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   <button
                     type="button"
                     onClick={clearAllFilters}
-                    className="px-4 py-2 bg-[#ff5500] text-white font-bold text-xs rounded-xl shadow-sm cursor-pointer"
+                    className="px-4 py-2 bg-neon text-black font-bold text-xs rounded-xl shadow-sm cursor-pointer"
                   >
                     Ver Todos os Modelos
                   </button>
@@ -886,7 +886,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                           ensureFullCatalog();
                           setVisibleCount(prev => prev + 30);
                         }}
-                        className="px-6 py-2.5 bg-[#141720] hover:bg-[#1a1e2b] text-neutral-300 hover:text-white border border-[#232838] hover:border-[#ff5500] text-xs font-bold rounded-xl transition cursor-pointer"
+                        className="px-6 py-2.5 bg-panel hover:bg-raised text-neutral-300 hover:text-white border border-edge hover:border-neon text-xs font-bold rounded-xl transition cursor-pointer"
                       >
                         Carregar Mais Modelos
                       </button>
@@ -929,9 +929,9 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           {/* VIEW: ACELERADORES DE RESULTADOS */}
           {activeTab === 'aceleradores' && (
             <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#181a22] pb-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-raised pb-4">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#ff5500]/10 border border-[#ff5500]/30 text-[#ff5500] text-[10px] font-black uppercase tracking-wider">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-neon/10 border border-neon/30 text-neon text-[10px] font-black uppercase tracking-wider">
                     <Rocket className="w-3 h-3" />
                     <span>ACELERADORES DE RESULTADOS</span>
                   </div>
@@ -945,7 +945,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                 <button
                   type="button"
                   onClick={() => setActiveTab('catalog')}
-                  className="text-xs text-[#ff5500] hover:underline font-bold cursor-pointer self-start sm:self-auto"
+                  className="text-xs text-neon hover:underline font-bold cursor-pointer self-start sm:self-auto"
                 >
                   ← Voltar à Biblioteca
                 </button>
@@ -956,10 +956,10 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   href="https://appdigitalhub.com.br/c/F98F7A31"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-2xl overflow-hidden bg-[#141720] hover:bg-[#181c27] border border-[#202534] hover:border-[#ff5500]/70 hover:shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-200 flex flex-col justify-between text-left cursor-pointer select-none"
+                  className="group rounded-2xl overflow-hidden bg-panel hover:bg-raised border border-edge hover:border-neon/70 hover:shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-200 flex flex-col justify-between text-left cursor-pointer select-none"
                 >
                   {/* Top Square Visual Preview (1:1) with Transparent Padlock Overlay */}
-                  <div className="relative aspect-square w-full overflow-hidden bg-[#0d0f14]">
+                  <div className="relative aspect-square w-full overflow-hidden bg-ink">
                     <ResilientImg
                       rawSrc="/acelerador-venda-mais-3d.webp"
                       externalFallback="https://i.imgur.com/MJYpTio.png"
@@ -972,16 +972,16 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                     />
 
                     {/* Price Badge */}
-                    <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-[#ff5500] text-white text-xs font-black tracking-wide shadow-lg">
+                    <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-neon text-black text-xs font-black tracking-wide shadow-lg">
                       R$ 5,90
                     </div>
 
                     {/* Transparent Glass Padlock Overlay */}
                     <div className="absolute inset-0 z-10 bg-black/20 group-hover:bg-black/30 backdrop-blur-[0.5px] transition-all duration-200 flex flex-col items-center justify-center gap-2 p-4">
-                      <div className="w-14 h-14 rounded-full bg-black/45 backdrop-blur-md border border-white/25 group-hover:border-[#ff5500]/80 group-hover:bg-black/60 group-hover:scale-105 transition-all duration-200 flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
-                        <Lock className="w-6 h-6 text-white/90 group-hover:text-[#ff5500] stroke-[2] transition-colors" />
+                      <div className="w-14 h-14 rounded-full bg-black/45 backdrop-blur-md border border-white/25 group-hover:border-neon/80 group-hover:bg-black/60 group-hover:scale-105 transition-all duration-200 flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
+                        <Lock className="w-6 h-6 text-white/90 group-hover:text-neon stroke-[2] transition-colors" />
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white/90 group-hover:text-white group-hover:border-[#ff5500]/50 text-[10px] font-bold uppercase tracking-wider shadow-md transition-colors">
+                      <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white/90 group-hover:text-white group-hover:border-neon/50 text-[10px] font-bold uppercase tracking-wider shadow-md transition-colors">
                         Clique para Desbloquear
                       </span>
                     </div>
@@ -990,7 +990,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   {/* Card Copy & Checkout CTA */}
                   <div className="p-4 flex flex-col justify-between flex-1 gap-3.5">
                     <div className="space-y-1.5">
-                      <h3 className="text-base font-black text-white group-hover:text-[#ff5500] transition-colors leading-snug">
+                      <h3 className="text-base font-black text-white group-hover:text-neon transition-colors leading-snug">
                         Venda Mais com Impressão 3D
                       </h3>
                       <p className="text-xs text-neutral-400 leading-relaxed">
@@ -998,7 +998,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-[#1e2330] flex items-center justify-between gap-2">
+                    <div className="pt-3 border-t border-edge flex items-center justify-between gap-2">
                       <div className="flex flex-col">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                           Acesso imediato
@@ -1008,7 +1008,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                         </span>
                       </div>
 
-                      <span className="px-3.5 py-2 rounded-xl bg-[#ff5500] group-hover:bg-[#ff661a] text-white text-[11px] font-black uppercase tracking-wider shadow-md shadow-[#ff5500]/25 flex items-center gap-1.5 transition-colors">
+                      <span className="px-3.5 py-2 rounded-xl bg-neon group-hover:bg-neon text-black text-[11px] font-black uppercase tracking-wider shadow-md shadow-neon/25 flex items-center gap-1.5 transition-colors">
                         <Lock className="w-3.5 h-3.5 stroke-[2.5]" />
                         <span>Desbloquear</span>
                       </span>
@@ -1020,10 +1020,10 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   href="https://appdigitalhub.com.br/c/0BD366A8"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-2xl overflow-hidden bg-[#141720] hover:bg-[#181c27] border border-[#202534] hover:border-[#ff5500]/70 hover:shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-200 flex flex-col justify-between text-left cursor-pointer select-none"
+                  className="group rounded-2xl overflow-hidden bg-panel hover:bg-raised border border-edge hover:border-neon/70 hover:shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-200 flex flex-col justify-between text-left cursor-pointer select-none"
                 >
                   {/* Top Square Visual Preview (1:1) with Transparent Padlock Overlay */}
-                  <div className="relative aspect-square w-full overflow-hidden bg-[#0d0f14]">
+                  <div className="relative aspect-square w-full overflow-hidden bg-ink">
                     <ResilientImg
                       rawSrc="/acelerador-impressao-sem-erros.webp"
                       externalFallback="https://i.imgur.com/waVmrwu.png"
@@ -1036,16 +1036,16 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                     />
 
                     {/* Price Badge */}
-                    <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-[#ff5500] text-white text-xs font-black tracking-wide shadow-lg">
+                    <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-neon text-black text-xs font-black tracking-wide shadow-lg">
                       R$ 5,90
                     </div>
 
                     {/* Transparent Glass Padlock Overlay */}
                     <div className="absolute inset-0 z-10 bg-black/20 group-hover:bg-black/30 backdrop-blur-[0.5px] transition-all duration-200 flex flex-col items-center justify-center gap-2 p-4">
-                      <div className="w-14 h-14 rounded-full bg-black/45 backdrop-blur-md border border-white/25 group-hover:border-[#ff5500]/80 group-hover:bg-black/60 group-hover:scale-105 transition-all duration-200 flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
-                        <Lock className="w-6 h-6 text-white/90 group-hover:text-[#ff5500] stroke-[2] transition-colors" />
+                      <div className="w-14 h-14 rounded-full bg-black/45 backdrop-blur-md border border-white/25 group-hover:border-neon/80 group-hover:bg-black/60 group-hover:scale-105 transition-all duration-200 flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
+                        <Lock className="w-6 h-6 text-white/90 group-hover:text-neon stroke-[2] transition-colors" />
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white/90 group-hover:text-white group-hover:border-[#ff5500]/50 text-[10px] font-bold uppercase tracking-wider shadow-md transition-colors">
+                      <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white/90 group-hover:text-white group-hover:border-neon/50 text-[10px] font-bold uppercase tracking-wider shadow-md transition-colors">
                         Clique para Desbloquear
                       </span>
                     </div>
@@ -1054,7 +1054,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   {/* Card Copy & Checkout CTA */}
                   <div className="p-4 flex flex-col justify-between flex-1 gap-3.5">
                     <div className="space-y-1.5">
-                      <h3 className="text-base font-black text-white group-hover:text-[#ff5500] transition-colors leading-snug">
+                      <h3 className="text-base font-black text-white group-hover:text-neon transition-colors leading-snug">
                         Impressão 3D Sem Erros - R$5,90
                       </h3>
                       <p className="text-xs text-neutral-400 leading-relaxed">
@@ -1062,7 +1062,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-[#1e2330] flex items-center justify-between gap-2">
+                    <div className="pt-3 border-t border-edge flex items-center justify-between gap-2">
                       <div className="flex flex-col">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                           Acesso imediato
@@ -1072,7 +1072,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                         </span>
                       </div>
 
-                      <span className="px-3.5 py-2 rounded-xl bg-[#ff5500] group-hover:bg-[#ff661a] text-white text-[11px] font-black uppercase tracking-wider shadow-md shadow-[#ff5500]/25 flex items-center gap-1.5 transition-colors">
+                      <span className="px-3.5 py-2 rounded-xl bg-neon group-hover:bg-neon text-black text-[11px] font-black uppercase tracking-wider shadow-md shadow-neon/25 flex items-center gap-1.5 transition-colors">
                         <Lock className="w-3.5 h-3.5 stroke-[2.5]" />
                         <span>Desbloquear</span>
                       </span>
@@ -1084,10 +1084,10 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   href="https://appdigitalhub.com.br/c/AD5147CE"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-2xl overflow-hidden bg-[#141720] hover:bg-[#181c27] border border-[#202534] hover:border-[#ff5500]/70 hover:shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-200 flex flex-col justify-between text-left cursor-pointer select-none"
+                  className="group rounded-2xl overflow-hidden bg-panel hover:bg-raised border border-edge hover:border-neon/70 hover:shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-200 flex flex-col justify-between text-left cursor-pointer select-none"
                 >
                   {/* Top Square Visual Preview (1:1) with Transparent Padlock Overlay */}
-                  <div className="relative aspect-square w-full overflow-hidden bg-[#0d0f14]">
+                  <div className="relative aspect-square w-full overflow-hidden bg-ink">
                     <ResilientImg
                       rawSrc="/acelerador-novos-arquivos.webp"
                       externalFallback="https://i.imgur.com/ocOmzTW.png"
@@ -1100,16 +1100,16 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                     />
 
                     {/* Price Badge */}
-                    <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-[#ff5500] text-white text-xs font-black tracking-wide shadow-lg">
+                    <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-neon text-black text-xs font-black tracking-wide shadow-lg">
                       R$ 6,90
                     </div>
 
                     {/* Transparent Glass Padlock Overlay */}
                     <div className="absolute inset-0 z-10 bg-black/20 group-hover:bg-black/30 backdrop-blur-[0.5px] transition-all duration-200 flex flex-col items-center justify-center gap-2 p-4">
-                      <div className="w-14 h-14 rounded-full bg-black/45 backdrop-blur-md border border-white/25 group-hover:border-[#ff5500]/80 group-hover:bg-black/60 group-hover:scale-105 transition-all duration-200 flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
-                        <Lock className="w-6 h-6 text-white/90 group-hover:text-[#ff5500] stroke-[2] transition-colors" />
+                      <div className="w-14 h-14 rounded-full bg-black/45 backdrop-blur-md border border-white/25 group-hover:border-neon/80 group-hover:bg-black/60 group-hover:scale-105 transition-all duration-200 flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
+                        <Lock className="w-6 h-6 text-white/90 group-hover:text-neon stroke-[2] transition-colors" />
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white/90 group-hover:text-white group-hover:border-[#ff5500]/50 text-[10px] font-bold uppercase tracking-wider shadow-md transition-colors">
+                      <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white/90 group-hover:text-white group-hover:border-neon/50 text-[10px] font-bold uppercase tracking-wider shadow-md transition-colors">
                         Clique para Desbloquear
                       </span>
                     </div>
@@ -1118,7 +1118,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   {/* Card Copy & Checkout CTA */}
                   <div className="p-4 flex flex-col justify-between flex-1 gap-3.5">
                     <div className="space-y-1.5">
-                      <h3 className="text-base font-black text-white group-hover:text-[#ff5500] transition-colors leading-snug">
+                      <h3 className="text-base font-black text-white group-hover:text-neon transition-colors leading-snug">
                         Receba Novos Arquivos Para Sempre
                       </h3>
                       <p className="text-xs text-neutral-400 leading-relaxed">
@@ -1126,7 +1126,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-[#1e2330] flex items-center justify-between gap-2">
+                    <div className="pt-3 border-t border-edge flex items-center justify-between gap-2">
                       <div className="flex flex-col">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                           Acesso imediato
@@ -1136,7 +1136,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                         </span>
                       </div>
 
-                      <span className="px-3.5 py-2 rounded-xl bg-[#ff5500] group-hover:bg-[#ff661a] text-white text-[11px] font-black uppercase tracking-wider shadow-md shadow-[#ff5500]/25 flex items-center gap-1.5 transition-colors">
+                      <span className="px-3.5 py-2 rounded-xl bg-neon group-hover:bg-neon text-black text-[11px] font-black uppercase tracking-wider shadow-md shadow-neon/25 flex items-center gap-1.5 transition-colors">
                         <Lock className="w-3.5 h-3.5 stroke-[2.5]" />
                         <span>Desbloquear</span>
                       </span>
@@ -1148,10 +1148,10 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   href="https://appdigitalhub.com.br/c/9A977CCB"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-2xl overflow-hidden bg-[#141720] hover:bg-[#181c27] border border-[#202534] hover:border-[#ff5500]/70 hover:shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-200 flex flex-col justify-between text-left cursor-pointer select-none"
+                  className="group rounded-2xl overflow-hidden bg-panel hover:bg-raised border border-edge hover:border-neon/70 hover:shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-200 flex flex-col justify-between text-left cursor-pointer select-none"
                 >
                   {/* Top Square Visual Preview (1:1) with Transparent Padlock Overlay */}
-                  <div className="relative aspect-square w-full overflow-hidden bg-[#0d0f14]">
+                  <div className="relative aspect-square w-full overflow-hidden bg-ink">
                     <ResilientImg
                       rawSrc="/acelerador-15-nichos.webp"
                       externalFallback="https://i.imgur.com/ChR5l5B.png"
@@ -1164,16 +1164,16 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                     />
 
                     {/* Price Badge */}
-                    <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-[#ff5500] text-white text-xs font-black tracking-wide shadow-lg">
+                    <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-neon text-black text-xs font-black tracking-wide shadow-lg">
                       R$ 6,90
                     </div>
 
                     {/* Transparent Glass Padlock Overlay */}
                     <div className="absolute inset-0 z-10 bg-black/20 group-hover:bg-black/30 backdrop-blur-[0.5px] transition-all duration-200 flex flex-col items-center justify-center gap-2 p-4">
-                      <div className="w-14 h-14 rounded-full bg-black/45 backdrop-blur-md border border-white/25 group-hover:border-[#ff5500]/80 group-hover:bg-black/60 group-hover:scale-105 transition-all duration-200 flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
-                        <Lock className="w-6 h-6 text-white/90 group-hover:text-[#ff5500] stroke-[2] transition-colors" />
+                      <div className="w-14 h-14 rounded-full bg-black/45 backdrop-blur-md border border-white/25 group-hover:border-neon/80 group-hover:bg-black/60 group-hover:scale-105 transition-all duration-200 flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
+                        <Lock className="w-6 h-6 text-white/90 group-hover:text-neon stroke-[2] transition-colors" />
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white/90 group-hover:text-white group-hover:border-[#ff5500]/50 text-[10px] font-bold uppercase tracking-wider shadow-md transition-colors">
+                      <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white/90 group-hover:text-white group-hover:border-neon/50 text-[10px] font-bold uppercase tracking-wider shadow-md transition-colors">
                         Clique para Desbloquear
                       </span>
                     </div>
@@ -1182,7 +1182,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   {/* Card Copy & Checkout CTA */}
                   <div className="p-4 flex flex-col justify-between flex-1 gap-3.5">
                     <div className="space-y-1.5">
-                      <h3 className="text-base font-black text-white group-hover:text-[#ff5500] transition-colors leading-snug">
+                      <h3 className="text-base font-black text-white group-hover:text-neon transition-colors leading-snug">
                         15 Nichos Mais Lucrativos - Pare de Perder Tempo
                       </h3>
                       <p className="text-xs text-neutral-400 leading-relaxed">
@@ -1190,7 +1190,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-[#1e2330] flex items-center justify-between gap-2">
+                    <div className="pt-3 border-t border-edge flex items-center justify-between gap-2">
                       <div className="flex flex-col">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                           Acesso imediato
@@ -1200,7 +1200,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                         </span>
                       </div>
 
-                      <span className="px-3.5 py-2 rounded-xl bg-[#ff5500] group-hover:bg-[#ff661a] text-white text-[11px] font-black uppercase tracking-wider shadow-md shadow-[#ff5500]/25 flex items-center gap-1.5 transition-colors">
+                      <span className="px-3.5 py-2 rounded-xl bg-neon group-hover:bg-neon text-black text-[11px] font-black uppercase tracking-wider shadow-md shadow-neon/25 flex items-center gap-1.5 transition-colors">
                         <Lock className="w-3.5 h-3.5 stroke-[2.5]" />
                         <span>Desbloquear</span>
                       </span>
@@ -1212,10 +1212,10 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   href="https://appdigitalhub.com.br/c/46C5304F"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-2xl overflow-hidden bg-[#141720] hover:bg-[#181c27] border border-[#202534] hover:border-[#ff5500]/70 hover:shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-200 flex flex-col justify-between text-left cursor-pointer select-none"
+                  className="group rounded-2xl overflow-hidden bg-panel hover:bg-raised border border-edge hover:border-neon/70 hover:shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-200 flex flex-col justify-between text-left cursor-pointer select-none"
                 >
                   {/* Top Square Visual Preview (1:1) with Transparent Padlock Overlay */}
-                  <div className="relative aspect-square w-full overflow-hidden bg-[#0d0f14]">
+                  <div className="relative aspect-square w-full overflow-hidden bg-ink">
                     <ResilientImg
                       rawSrc="/acelerador-calculadora-precificacao.webp"
                       externalFallback="https://i.imgur.com/6MmRnCj.png"
@@ -1228,16 +1228,16 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                     />
 
                     {/* Price Badge */}
-                    <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-[#ff5500] text-white text-xs font-black tracking-wide shadow-lg">
+                    <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-neon text-black text-xs font-black tracking-wide shadow-lg">
                       R$ 7,90
                     </div>
 
                     {/* Transparent Glass Padlock Overlay */}
                     <div className="absolute inset-0 z-10 bg-black/20 group-hover:bg-black/30 backdrop-blur-[0.5px] transition-all duration-200 flex flex-col items-center justify-center gap-2 p-4">
-                      <div className="w-14 h-14 rounded-full bg-black/45 backdrop-blur-md border border-white/25 group-hover:border-[#ff5500]/80 group-hover:bg-black/60 group-hover:scale-105 transition-all duration-200 flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
-                        <Lock className="w-6 h-6 text-white/90 group-hover:text-[#ff5500] stroke-[2] transition-colors" />
+                      <div className="w-14 h-14 rounded-full bg-black/45 backdrop-blur-md border border-white/25 group-hover:border-neon/80 group-hover:bg-black/60 group-hover:scale-105 transition-all duration-200 flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
+                        <Lock className="w-6 h-6 text-white/90 group-hover:text-neon stroke-[2] transition-colors" />
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white/90 group-hover:text-white group-hover:border-[#ff5500]/50 text-[10px] font-bold uppercase tracking-wider shadow-md transition-colors">
+                      <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white/90 group-hover:text-white group-hover:border-neon/50 text-[10px] font-bold uppercase tracking-wider shadow-md transition-colors">
                         Clique para Desbloquear
                       </span>
                     </div>
@@ -1246,7 +1246,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   {/* Card Copy & Checkout CTA */}
                   <div className="p-4 flex flex-col justify-between flex-1 gap-3.5">
                     <div className="space-y-1.5">
-                      <h3 className="text-base font-black text-white group-hover:text-[#ff5500] transition-colors leading-snug">
+                      <h3 className="text-base font-black text-white group-hover:text-neon transition-colors leading-snug">
                         Calculadora - Pare de Vender Sem Lucro
                       </h3>
                       <p className="text-xs text-neutral-400 leading-relaxed">
@@ -1254,7 +1254,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-[#1e2330] flex items-center justify-between gap-2">
+                    <div className="pt-3 border-t border-edge flex items-center justify-between gap-2">
                       <div className="flex flex-col">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                           Acesso imediato
@@ -1264,7 +1264,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                         </span>
                       </div>
 
-                      <span className="px-3.5 py-2 rounded-xl bg-[#ff5500] group-hover:bg-[#ff661a] text-white text-[11px] font-black uppercase tracking-wider shadow-md shadow-[#ff5500]/25 flex items-center gap-1.5 transition-colors">
+                      <span className="px-3.5 py-2 rounded-xl bg-neon group-hover:bg-neon text-black text-[11px] font-black uppercase tracking-wider shadow-md shadow-neon/25 flex items-center gap-1.5 transition-colors">
                         <Lock className="w-3.5 h-3.5 stroke-[2.5]" />
                         <span>Desbloquear</span>
                       </span>
@@ -1276,10 +1276,10 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   href="https://appdigitalhub.com.br/c/A6C9B8F7"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-2xl overflow-hidden bg-[#141720] hover:bg-[#181c27] border border-[#ff5500]/40 hover:border-[#ff5500] hover:shadow-[0_12px_32px_rgba(255,85,0,0.25)] transition-all duration-200 flex flex-col justify-between text-left cursor-pointer select-none"
+                  className="group rounded-2xl overflow-hidden bg-panel hover:bg-raised border border-neon/40 hover:border-neon hover:shadow-[0_12px_32px_rgba(57,255,20,0.25)] transition-all duration-200 flex flex-col justify-between text-left cursor-pointer select-none"
                 >
                   {/* Top Square Visual Preview (1:1) with Transparent Padlock Overlay */}
-                  <div className="relative aspect-square w-full overflow-hidden bg-[#0d0f14]">
+                  <div className="relative aspect-square w-full overflow-hidden bg-ink">
                     <ResilientImg
                       rawSrc="/acelerador-pacote-completo.webp"
                       externalFallback="https://i.imgur.com/ELGKt81.png"
@@ -1295,16 +1295,16 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                     <div className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-[#003822] text-[#00e575] border border-[#005a38] text-[10px] font-black uppercase tracking-wider shadow-lg">
                       60% OFF
                     </div>
-                    <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-[#ff5500] text-white text-xs font-black tracking-wide shadow-lg">
+                    <div className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-neon text-black text-xs font-black tracking-wide shadow-lg">
                       R$ 21,90
                     </div>
 
                     {/* Transparent Glass Padlock Overlay */}
                     <div className="absolute inset-0 z-10 bg-black/20 group-hover:bg-black/30 backdrop-blur-[0.5px] transition-all duration-200 flex flex-col items-center justify-center gap-2 p-4">
-                      <div className="w-14 h-14 rounded-full bg-black/45 backdrop-blur-md border border-white/25 group-hover:border-[#ff5500]/80 group-hover:bg-black/60 group-hover:scale-105 transition-all duration-200 flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
-                        <Lock className="w-6 h-6 text-white/90 group-hover:text-[#ff5500] stroke-[2] transition-colors" />
+                      <div className="w-14 h-14 rounded-full bg-black/45 backdrop-blur-md border border-white/25 group-hover:border-neon/80 group-hover:bg-black/60 group-hover:scale-105 transition-all duration-200 flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.55)]">
+                        <Lock className="w-6 h-6 text-white/90 group-hover:text-neon stroke-[2] transition-colors" />
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white/90 group-hover:text-white group-hover:border-[#ff5500]/50 text-[10px] font-bold uppercase tracking-wider shadow-md transition-colors">
+                      <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white/90 group-hover:text-white group-hover:border-neon/50 text-[10px] font-bold uppercase tracking-wider shadow-md transition-colors">
                         Clique para Desbloquear
                       </span>
                     </div>
@@ -1313,7 +1313,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   {/* Card Copy & Checkout CTA */}
                   <div className="p-4 flex flex-col justify-between flex-1 gap-3.5">
                     <div className="space-y-1.5">
-                      <h3 className="text-base font-black text-white group-hover:text-[#ff5500] transition-colors leading-snug">
+                      <h3 className="text-base font-black text-white group-hover:text-neon transition-colors leading-snug">
                         Leve Todos os Produtos Acima - 60% OFF
                       </h3>
                       <p className="text-xs text-neutral-400 leading-relaxed">
@@ -1321,7 +1321,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-[#1e2330] flex items-center justify-between gap-2">
+                    <div className="pt-3 border-t border-edge flex items-center justify-between gap-2">
                       <div className="flex flex-col">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                           Pacote completo
@@ -1331,7 +1331,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                         </span>
                       </div>
 
-                      <span className="px-3.5 py-2 rounded-xl bg-[#ff5500] group-hover:bg-[#ff661a] text-white text-[11px] font-black uppercase tracking-wider shadow-md shadow-[#ff5500]/25 flex items-center gap-1.5 transition-colors">
+                      <span className="px-3.5 py-2 rounded-xl bg-neon group-hover:bg-neon text-black text-[11px] font-black uppercase tracking-wider shadow-md shadow-neon/25 flex items-center gap-1.5 transition-colors">
                         <Lock className="w-3.5 h-3.5 stroke-[2.5]" />
                         <span>Desbloquear</span>
                       </span>
@@ -1346,7 +1346,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           {activeTab === 'bonus' && (
             <Suspense fallback={TabLoadingFallback}>
               <div className="space-y-6">
-                <div className="flex items-center justify-between border-b border-[#181a22] pb-4">
+                <div className="flex items-center justify-between border-b border-raised pb-4">
                   <div className="space-y-1">
                     <h1 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight">
                       Planos & Bônus Exclusivos
@@ -1358,7 +1358,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   <button
                     type="button"
                     onClick={() => setActiveTab('catalog')}
-                    className="text-xs text-[#e5a95d] hover:underline font-bold cursor-pointer"
+                    className="text-xs text-neon hover:underline font-bold cursor-pointer"
                   >
                     ← Voltar à Biblioteca
                   </button>
@@ -1379,7 +1379,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           {/* VIEW: MEUS FAVORITOS */}
           {activeTab === 'favorites' && (
             <div className="space-y-6">
-              <div className="flex items-center justify-between border-b border-[#181a22] pb-4">
+              <div className="flex items-center justify-between border-b border-raised pb-4">
                 <div className="space-y-1">
                   <h1 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight">
                     Meus Favoritos
@@ -1391,14 +1391,14 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                 <button
                   type="button"
                   onClick={() => setActiveTab('catalog')}
-                  className="text-xs text-[#e5a95d] hover:underline font-bold cursor-pointer"
+                  className="text-xs text-neon hover:underline font-bold cursor-pointer"
                 >
                   ← Voltar à Biblioteca
                 </button>
               </div>
 
               {filteredModels.length === 0 ? (
-                <div className="py-20 text-center space-y-3 bg-[#111318] rounded-2xl border border-[#1e2128] p-8">
+                <div className="py-20 text-center space-y-3 bg-panel rounded-2xl border border-raised p-8">
                   <Heart className="w-10 h-10 text-neutral-600 mx-auto stroke-[1.5]" />
                   <h3 className="text-base font-bold text-white">Nenhum favorito salvo ainda</h3>
                   <p className="text-xs text-neutral-400 max-w-sm mx-auto">
@@ -1407,7 +1407,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   <button
                     type="button"
                     onClick={() => setActiveTab('catalog')}
-                    className="px-4 py-2 bg-[#e5a95d] text-neutral-950 font-bold text-xs rounded-xl shadow-sm cursor-pointer"
+                    className="px-4 py-2 bg-neon text-neutral-950 font-bold text-xs rounded-xl shadow-sm cursor-pointer"
                   >
                     Explorar Modelos
                   </button>
@@ -1433,7 +1433,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           {activeTab === 'downloads' && (
             <Suspense fallback={TabLoadingFallback}>
               <div className="space-y-6">
-                <div className="flex items-center justify-between border-b border-[#181a22] pb-4">
+                <div className="flex items-center justify-between border-b border-raised pb-4">
                   <div className="space-y-1">
                     <h1 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight">
                       Meus Downloads
@@ -1445,7 +1445,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   <button
                     type="button"
                     onClick={() => setActiveTab('catalog')}
-                    className="text-xs text-[#e5a95d] hover:underline font-bold cursor-pointer"
+                    className="text-xs text-neon hover:underline font-bold cursor-pointer"
                   >
                     ← Voltar à Biblioteca
                   </button>
@@ -1559,16 +1559,16 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           <div
             role="status"
             aria-live="polite"
-            className="fixed top-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-2xl bg-[#131620]/95 backdrop-blur-xl border border-[#ff5500]/65 shadow-[0_20px_50px_rgba(0,0,0,0.75),0_0_28px_rgba(255,85,0,0.2)] p-4 sm:p-5 text-left transition-all duration-300"
+            className="fixed top-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-2xl bg-panel/95 backdrop-blur-xl border border-neon/65 shadow-[0_20px_50px_rgba(0,0,0,0.75),0_0_28px_rgba(57,255,20,0.2)] p-4 sm:p-5 text-left transition-all duration-300"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff5500] to-[#ea580c] flex items-center justify-center text-white shadow-lg shadow-[#ff5500]/30 shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-neon to-lime-400 flex items-center justify-center text-black shadow-lg shadow-neon/30 shrink-0">
                   {isAfternoon ? <Layers className="w-4 h-4 stroke-[2.5]" /> : <Rocket className="w-4 h-4 stroke-[2.5]" />}
                 </div>
                 <div>
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#ff7733]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500] animate-pulse" />
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-neon">
+                    <span className="w-1.5 h-1.5 rounded-full bg-neon animate-pulse" />
                     <span>Alerta Diário • Central 3D</span>
                   </span>
                   <h4 className="text-sm font-black text-white leading-tight">
@@ -1581,7 +1581,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                 type="button"
                 onClick={() => setShowAcceleratorNotice(false)}
                 aria-label="Fechar notificação"
-                className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-[#1e2330] transition cursor-pointer shrink-0"
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-edge transition cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4 stroke-[2.5]" />
               </button>
@@ -1600,7 +1600,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                   setShowAcceleratorNotice(false);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="flex-1 py-2.5 px-3.5 rounded-xl bg-[#ff5500] hover:bg-[#ff661a] text-white text-xs font-black uppercase tracking-wider shadow-md shadow-[#ff5500]/30 flex items-center justify-center gap-1.5 transition cursor-pointer"
+                className="flex-1 py-2.5 px-3.5 rounded-xl bg-neon hover:bg-lime-300 text-black text-xs font-black uppercase tracking-wider shadow-md shadow-neon/30 flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
                 <span>{isAfternoon ? 'Acessar Aplicativos' : 'Conhecer Agora'}</span>
                 <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -1609,7 +1609,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
               <button
                 type="button"
                 onClick={() => setShowAcceleratorNotice(false)}
-                className="py-2.5 px-3 rounded-xl bg-[#1a1e2b] hover:bg-[#232838] border border-[#2a3042] text-neutral-300 hover:text-white text-xs font-bold transition cursor-pointer"
+                className="py-2.5 px-3 rounded-xl bg-raised hover:bg-edge border border-edge text-neutral-300 hover:text-white text-xs font-bold transition cursor-pointer"
               >
                 Depois
               </button>

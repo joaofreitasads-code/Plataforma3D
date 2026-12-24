@@ -436,7 +436,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onCtaClick }) =>
           boxShadow: '0 0 15px rgba(0, 102, 255, 0.35)',
         }}
       >
-        <span className="w-2 h-2 rounded-full bg-[#00d4ff] animate-pulse" />
+        <span className="w-2 h-2 rounded-full bg-neon animate-pulse" />
         MODELOS E IMPRESSÕES NA PRÁTICA
       </div>
     </div>
@@ -547,7 +547,7 @@ export const VideoTourPlayer: React.FC<VideoTourPlayerProps> = ({ src, poster, t
           type="button"
           onClick={handlePlay}
           aria-label={`Reproduzir vídeo com som: ${title}`}
-          className="absolute inset-0 z-10 w-full h-full flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0066ff]"
+          className="absolute inset-0 z-10 w-full h-full flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-neon"
         >
           <img
             src={poster}
@@ -841,7 +841,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenBasicModal
         >
           <div>
             <div className="text-center">
-              <div className="text-[11px] font-black tracking-widest uppercase text-[#00d964]">
+              <div className="text-[11px] font-black tracking-widest uppercase text-neon">
                 PAGAMENTO ÚNICO
               </div>
               <h3 className="mt-1 text-xl font-black uppercase text-white">PLANO BÁSICO</h3>
@@ -862,19 +862,19 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenBasicModal
 
             <ul className="mt-5 divide-y divide-white/10 text-xs sm:text-[13px] text-white/85">
               <li className="py-2.5 flex items-center gap-2.5">
-                <span className="text-[#00d964] font-bold flex-shrink-0">✓</span>
+                <span className="text-neon font-bold flex-shrink-0">✓</span>
                 <span>+150.000 Arquivos STL Organizados</span>
               </li>
               <li className="py-2.5 flex items-center gap-2.5">
-                <span className="text-[#00d964] font-bold flex-shrink-0">✓</span>
+                <span className="text-neon font-bold flex-shrink-0">✓</span>
                 <span>Acesso Vitalício (Sem mensalidades)</span>
               </li>
               <li className="py-2.5 flex items-center gap-2.5">
-                <span className="text-[#00d964] font-bold flex-shrink-0">✓</span>
+                <span className="text-neon font-bold flex-shrink-0">✓</span>
                 <span>Uso comercial liberado e sem limite</span>
               </li>
               <li className="py-2.5 flex items-center gap-2.5">
-                <span className="text-[#00d964] font-bold flex-shrink-0">✓</span>
+                <span className="text-neon font-bold flex-shrink-0">✓</span>
                 <span>Envio Imediato</span>
               </li>
               <li className="py-2.5 flex items-center gap-2.5 text-white/40">
@@ -1028,7 +1028,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenBasicModal
         >
           <div>
             <div className="text-center">
-              <div className="text-[11px] font-black tracking-widest uppercase text-[#00d964]">
+              <div className="text-[11px] font-black tracking-widest uppercase text-neon">
                 PAGAMENTO ÚNICO
               </div>
               <h3 className="mt-1 text-xl font-black uppercase text-white">PLANO PLUS</h3>
@@ -1049,39 +1049,39 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenBasicModal
 
             <ul className="mt-5 divide-y divide-white/10 text-xs sm:text-[13px] text-white/85">
               <li className="py-2 flex items-center gap-2.5">
-                <span className="text-[#00d964] font-bold flex-shrink-0">✓</span>
+                <span className="text-neon font-bold flex-shrink-0">✓</span>
                 <span>+150.000 Arquivos STL Organizados</span>
               </li>
               <li className="py-2 flex items-center gap-2.5">
-                <span className="text-[#00d964] font-bold flex-shrink-0">✓</span>
+                <span className="text-neon font-bold flex-shrink-0">✓</span>
                 <span>Acesso Vitalício (Sem mensalidades)</span>
               </li>
               <li className="py-2 flex items-center gap-2.5">
-                <span className="text-[#00d964] font-bold flex-shrink-0">✓</span>
+                <span className="text-neon font-bold flex-shrink-0">✓</span>
                 <span>Uso comercial liberado e sem limite</span>
               </li>
               <li className="py-2 flex items-center gap-2.5">
-                <span className="text-[#00d964] font-bold flex-shrink-0">✓</span>
+                <span className="text-neon font-bold flex-shrink-0">✓</span>
                 <span>Envio Imediato</span>
               </li>
               <li className="py-2 flex items-center gap-2.5">
-                <span className="text-[#00d964] font-bold flex-shrink-0">✓</span>
+                <span className="text-neon font-bold flex-shrink-0">✓</span>
                 <span>Bônus 1: Pack de Veículos 3D Profissionais</span>
               </li>
               <li className="py-2 flex items-center gap-2.5">
-                <span className="text-[#00d964] font-bold flex-shrink-0">✓</span>
+                <span className="text-neon font-bold flex-shrink-0">✓</span>
                 <span>Bônus 2: Coleção Heróis da Marvel</span>
               </li>
               <li className="py-2 flex items-center gap-2.5">
-                <span className="text-[#00d964] font-bold flex-shrink-0">✓</span>
+                <span className="text-neon font-bold flex-shrink-0">✓</span>
                 <span>Bônus 3: Pack de Chaveiros Rápidos</span>
               </li>
               <li className="py-2 flex items-center gap-2.5">
-                <span className="text-[#00d964] font-bold flex-shrink-0">✓</span>
+                <span className="text-neon font-bold flex-shrink-0">✓</span>
                 <span>Bônus 4: Modelos Flexíveis e Articulados</span>
               </li>
               <li className="py-2 flex items-center gap-2.5">
-                <span className="text-[#00d964] font-bold flex-shrink-0">✓</span>
+                <span className="text-neon font-bold flex-shrink-0">✓</span>
                 <span>Bônus 5: Coleção Clássicos dos Desenhos</span>
               </li>
               <li className="py-2.5 flex items-center gap-2.5 text-white/40">

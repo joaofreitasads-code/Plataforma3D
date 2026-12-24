@@ -343,18 +343,18 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
       : 'a lista colada';
 
   const inputCls =
-    'w-full px-3 py-2 rounded-xl bg-[#0d0f14] border border-[#262b3b] text-xs text-white placeholder:text-neutral-500 outline-none focus:border-[#ff5500]/60';
+    'w-full px-3 py-2 rounded-xl bg-ink border border-edge text-xs text-white placeholder:text-neutral-500 outline-none focus:border-neon/60';
 
   return (
     <div className="space-y-5">
       {/* 1. Itens */}
-      <section className="p-4 rounded-2xl bg-[#11141c] border border-[#222736] space-y-3">
+      <section className="p-4 rounded-2xl bg-panel border border-edge space-y-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <h4 className="text-xs font-black uppercase text-white">1. O que apresentar ({selectedItems.length} selecionado(s))</h4>
           <button
             type="button"
             onClick={() => setShowCustomForm((v) => !v)}
-            className="px-3 py-1.5 rounded-xl bg-[#181b25] border border-[#262b3b] text-[11px] font-bold text-neutral-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 rounded-xl bg-raised border border-edge text-[11px] font-bold text-neutral-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             Produto novo / item personalizado
@@ -362,14 +362,14 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
         </div>
 
         {showCustomForm && (
-          <div className="p-3 rounded-xl bg-[#0d0f14] border border-[#ff5500]/30 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="p-3 rounded-xl bg-ink border border-neon/30 grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input className={inputCls} placeholder="Nome do produto *" value={customDraft.title} onChange={(e) => setCustomDraft({ ...customDraft, title: e.target.value })} />
             <input className={inputCls} placeholder="Link (https://...) *" value={customDraft.url} onChange={(e) => setCustomDraft({ ...customDraft, url: e.target.value })} />
             <input className={`${inputCls} sm:col-span-2`} placeholder="Descrição curta" value={customDraft.subtitle} onChange={(e) => setCustomDraft({ ...customDraft, subtitle: e.target.value })} />
             <input className={inputCls} placeholder="Preço (ex: R$ 19,90)" value={customDraft.price} onChange={(e) => setCustomDraft({ ...customDraft, price: e.target.value })} />
             <input className={inputCls} placeholder="Selo (ex: NOVO)" value={customDraft.badge} onChange={(e) => setCustomDraft({ ...customDraft, badge: e.target.value })} />
             <input className={inputCls} placeholder="Texto do botão" value={customDraft.ctaLabel} onChange={(e) => setCustomDraft({ ...customDraft, ctaLabel: e.target.value })} />
-            <button type="button" onClick={addCustomItem} className="px-3 py-2 rounded-xl bg-[#ff5500] text-white text-xs font-black uppercase cursor-pointer">
+            <button type="button" onClick={addCustomItem} className="px-3 py-2 rounded-xl bg-neon text-black text-xs font-black uppercase cursor-pointer">
               Adicionar item
             </button>
           </div>
@@ -379,10 +379,10 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
           <div className="space-y-1.5">
             <div className="text-[10px] font-black uppercase text-neutral-400">Itens personalizados</div>
             {customItems.map((item) => (
-              <label key={item.id} className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#0d0f14] border border-[#262b3b] cursor-pointer">
-                <input type="checkbox" checked={selectedIds.includes(item.id)} onChange={() => toggleItem(item.id)} className="accent-[#ff5500]" />
+              <label key={item.id} className="flex items-center gap-2.5 p-2.5 rounded-xl bg-ink border border-edge cursor-pointer">
+                <input type="checkbox" checked={selectedIds.includes(item.id)} onChange={() => toggleItem(item.id)} className="accent-neon" />
                 <span className="text-xs font-bold text-white flex-1 truncate">{item.title}</span>
-                {item.price && <span className="text-[11px] font-black text-[#ff7733]">{item.price}</span>}
+                {item.price && <span className="text-[11px] font-black text-neon">{item.price}</span>}
               </label>
             ))}
           </div>
@@ -393,7 +393,7 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
             const Icon = group.icon;
             return (
               <div key={group.slot} className="space-y-1.5">
-                <div className="flex items-center gap-1.5 text-[10px] font-black uppercase text-[#ff7733]">
+                <div className="flex items-center gap-1.5 text-[10px] font-black uppercase text-neon">
                   <Icon className="w-3.5 h-3.5" />
                   {group.label}
                 </div>
@@ -401,13 +401,13 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
                   <label
                     key={item.id}
                     className={`flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${
-                      selectedIds.includes(item.id) ? 'bg-[#ff5500]/10 border-[#ff5500]/60' : 'bg-[#0d0f14] border-[#262b3b] hover:border-[#3a4155]'
+                      selectedIds.includes(item.id) ? 'bg-neon/10 border-neon/60' : 'bg-ink border-edge hover:border-[#3a4155]'
                     }`}
                   >
-                    <input type="checkbox" checked={selectedIds.includes(item.id)} onChange={() => toggleItem(item.id)} className="mt-0.5 accent-[#ff5500]" />
+                    <input type="checkbox" checked={selectedIds.includes(item.id)} onChange={() => toggleItem(item.id)} className="mt-0.5 accent-neon" />
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-white leading-snug">{item.title}</div>
-                      {item.price && <div className="text-[11px] font-black text-[#ff7733]">{item.price}</div>}
+                      {item.price && <div className="text-[11px] font-black text-neon">{item.price}</div>}
                     </div>
                   </label>
                 ))}
@@ -418,7 +418,7 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
       </section>
 
       {/* 2. Mensagem */}
-      <section className="p-4 rounded-2xl bg-[#11141c] border border-[#222736] space-y-3">
+      <section className="p-4 rounded-2xl bg-panel border border-edge space-y-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <h4 className="text-xs font-black uppercase text-white">2. Mensagem</h4>
           <div className="flex items-center gap-2 flex-1 sm:flex-none min-w-[240px]">
@@ -432,7 +432,7 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
               type="button"
               onClick={() => void handleAiCompose()}
               disabled={aiLoading}
-              className="shrink-0 px-3 py-2 rounded-xl bg-gradient-to-r from-[#ff5500] to-[#ff7a1a] text-white text-[11px] font-black uppercase flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+              className="shrink-0 px-3 py-2 rounded-xl bg-gradient-to-r from-neon to-[#ff7a1a] text-black text-[11px] font-black uppercase flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
             >
               {aiLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
               Escrever com IA
@@ -448,24 +448,24 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
         <button
           type="button"
           onClick={() => setShowPreview((v) => !v)}
-          className="text-[11px] font-bold text-[#ff7733] flex items-center gap-1.5 cursor-pointer"
+          className="text-[11px] font-bold text-neon flex items-center gap-1.5 cursor-pointer"
         >
           <Eye className="w-3.5 h-3.5" />
           {showPreview ? 'Esconder prévia' : 'Ver prévia'}
         </button>
         {showPreview && (
-          <div className="p-4 rounded-2xl bg-[#0a0b0e] border border-[#252a38] space-y-2">
-            <div className="text-[10px] font-black uppercase text-[#ff7733]">CENTRAL 3D • {categoryTag}</div>
+          <div className="p-4 rounded-2xl bg-black border border-edge space-y-2">
+            <div className="text-[10px] font-black uppercase text-neon">CENTRAL 3D • {categoryTag}</div>
             <div className="text-sm font-black text-white">{headline || 'Título da mensagem'}</div>
             <p className="text-xs text-neutral-300 whitespace-pre-line">{introText || 'Texto de apresentação'}</p>
             {selectedItems.map((item) => (
-              <div key={item.id} className="p-3 rounded-xl bg-[#141824] border border-[#242a3b]">
-                {item.badge && <span className="inline-block px-2 py-0.5 rounded bg-[#ff5500] text-white text-[9px] font-black uppercase mb-1">{item.badge}</span>}
+              <div key={item.id} className="p-3 rounded-xl bg-raised border border-edge">
+                {item.badge && <span className="inline-block px-2 py-0.5 rounded bg-neon text-black text-[9px] font-black uppercase mb-1">{item.badge}</span>}
                 <div className="text-xs font-black text-white">{item.title}</div>
                 <div className="text-[11px] text-neutral-400">{item.subtitle}</div>
                 <div className="mt-1.5 flex items-center gap-2">
-                  {item.price && <span className="text-xs font-black text-[#ff7733]">{item.price}</span>}
-                  <span className="px-2.5 py-1 rounded-lg bg-[#ff5500] text-white text-[10px] font-black uppercase">{item.ctaLabel} →</span>
+                  {item.price && <span className="text-xs font-black text-neon">{item.price}</span>}
+                  <span className="px-2.5 py-1 rounded-lg bg-neon text-black text-[10px] font-black uppercase">{item.ctaLabel} →</span>
                 </div>
               </div>
             ))}
@@ -474,25 +474,25 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
       </section>
 
       {/* 3. Destinatários e canais */}
-      <section className="p-4 rounded-2xl bg-[#11141c] border border-[#222736] space-y-3">
+      <section className="p-4 rounded-2xl bg-panel border border-edge space-y-3">
         <h4 className="text-xs font-black uppercase text-white">3. Para quem e por onde</h4>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <label className={`p-3 rounded-xl border cursor-pointer flex items-start gap-2.5 ${audience === 'all' ? 'bg-[#ff5500]/10 border-[#ff5500]/60' : 'bg-[#0d0f14] border-[#262b3b]'}`}>
-            <input type="radio" checked={audience === 'all'} onChange={() => setAudience('all')} className="mt-0.5 accent-[#ff5500]" />
+          <label className={`p-3 rounded-xl border cursor-pointer flex items-start gap-2.5 ${audience === 'all' ? 'bg-neon/10 border-neon/60' : 'bg-ink border-edge'}`}>
+            <input type="radio" checked={audience === 'all'} onChange={() => setAudience('all')} className="mt-0.5 accent-neon" />
             <div>
               <div className="text-xs font-black text-white flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> Todos os clientes ativos</div>
               <div className="text-[11px] text-neutral-400">{activeSubscribersCount} cliente(s) na sua lista (aba Clientes)</div>
             </div>
           </label>
-          <label className={`p-3 rounded-xl border cursor-pointer flex items-start gap-2.5 ${audience === 'pick' ? 'bg-[#ff5500]/10 border-[#ff5500]/60' : 'bg-[#0d0f14] border-[#262b3b]'}`}>
-            <input type="radio" checked={audience === 'pick'} onChange={() => setAudience('pick')} className="mt-0.5 accent-[#ff5500]" />
+          <label className={`p-3 rounded-xl border cursor-pointer flex items-start gap-2.5 ${audience === 'pick' ? 'bg-neon/10 border-neon/60' : 'bg-ink border-edge'}`}>
+            <input type="radio" checked={audience === 'pick'} onChange={() => setAudience('pick')} className="mt-0.5 accent-neon" />
             <div>
               <div className="text-xs font-black text-white flex items-center gap-1.5"><MousePointerClick className="w-3.5 h-3.5" /> Escolher clientes</div>
               <div className="text-[11px] text-neutral-400">Marque um a um quem vai receber</div>
             </div>
           </label>
-          <label className={`p-3 rounded-xl border cursor-pointer flex items-start gap-2.5 ${audience === 'list' ? 'bg-[#ff5500]/10 border-[#ff5500]/60' : 'bg-[#0d0f14] border-[#262b3b]'}`}>
-            <input type="radio" checked={audience === 'list'} onChange={() => setAudience('list')} className="mt-0.5 accent-[#ff5500]" />
+          <label className={`p-3 rounded-xl border cursor-pointer flex items-start gap-2.5 ${audience === 'list' ? 'bg-neon/10 border-neon/60' : 'bg-ink border-edge'}`}>
+            <input type="radio" checked={audience === 'list'} onChange={() => setAudience('list')} className="mt-0.5 accent-neon" />
             <div>
               <div className="text-xs font-black text-white flex items-center gap-1.5"><Upload className="w-3.5 h-3.5" /> Lista de clientes específica</div>
               <div className="text-[11px] text-neutral-400">Cole os e-mails ou envie um CSV exportado da plataforma de vendas</div>
@@ -516,19 +516,19 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
               </select>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <button type="button" onClick={() => setManyPicked(filteredClients.map((c) => c.email), true)} className="px-3 py-1.5 rounded-xl bg-[#181b25] border border-[#262b3b] text-[11px] font-bold text-neutral-200 cursor-pointer">
+              <button type="button" onClick={() => setManyPicked(filteredClients.map((c) => c.email), true)} className="px-3 py-1.5 rounded-xl bg-raised border border-edge text-[11px] font-bold text-neutral-200 cursor-pointer">
                 Marcar {filteredClients.length === clients.length ? 'todos' : 'os filtrados'} ({filteredClients.length})
               </button>
-              <button type="button" onClick={() => setManyPicked(filteredClients.map((c) => c.email), false)} className="px-3 py-1.5 rounded-xl bg-[#181b25] border border-[#262b3b] text-[11px] font-bold text-neutral-200 cursor-pointer">
+              <button type="button" onClick={() => setManyPicked(filteredClients.map((c) => c.email), false)} className="px-3 py-1.5 rounded-xl bg-raised border border-edge text-[11px] font-bold text-neutral-200 cursor-pointer">
                 Desmarcar {filteredClients.length === clients.length ? 'todos' : 'os filtrados'}
               </button>
-              <span className="text-[11px] font-black text-[#ff7733]">{picked.size} selecionado(s)</span>
+              <span className="text-[11px] font-black text-neon">{picked.size} selecionado(s)</span>
             </div>
-            <div className="max-h-[320px] overflow-y-auto rounded-xl border border-[#262b3b] divide-y divide-[#1c2030]">
+            <div className="max-h-[320px] overflow-y-auto rounded-xl border border-edge divide-y divide-edge">
               {filteredClients.length === 0 && <div className="p-3 text-[11px] text-neutral-500">Nenhum cliente encontrado.</div>}
               {filteredClients.slice(0, 500).map((c) => (
-                <label key={c.email} className={`flex items-center gap-2.5 px-3 py-2 cursor-pointer ${picked.has(c.email) ? 'bg-[#ff5500]/10' : 'bg-[#0d0f14] hover:bg-[#141824]'}`}>
-                  <input type="checkbox" checked={picked.has(c.email)} onChange={() => togglePick(c.email)} className="accent-[#ff5500]" />
+                <label key={c.email} className={`flex items-center gap-2.5 px-3 py-2 cursor-pointer ${picked.has(c.email) ? 'bg-neon/10' : 'bg-ink hover:bg-raised'}`}>
+                  <input type="checkbox" checked={picked.has(c.email)} onChange={() => togglePick(c.email)} className="accent-neon" />
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-white truncate">{c.name}</div>
                     <div className="text-[11px] text-neutral-400 truncate">{c.email}</div>
@@ -565,10 +565,10 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
                   e.target.value = '';
                 }}
               />
-              <button type="button" onClick={() => fileInputRef.current?.click()} className="px-3 py-1.5 rounded-xl bg-[#181b25] border border-[#262b3b] text-[11px] font-bold text-neutral-200 flex items-center gap-1.5 cursor-pointer">
+              <button type="button" onClick={() => fileInputRef.current?.click()} className="px-3 py-1.5 rounded-xl bg-raised border border-edge text-[11px] font-bold text-neutral-200 flex items-center gap-1.5 cursor-pointer">
                 <Upload className="w-3.5 h-3.5" /> Enviar arquivo CSV
               </button>
-              <button type="button" onClick={() => void handleCheckList()} disabled={!recipientsText.trim()} className="px-3 py-1.5 rounded-xl bg-[#181b25] border border-[#262b3b] text-[11px] font-bold text-neutral-200 disabled:opacity-40 cursor-pointer">
+              <button type="button" onClick={() => void handleCheckList()} disabled={!recipientsText.trim()} className="px-3 py-1.5 rounded-xl bg-raised border border-edge text-[11px] font-bold text-neutral-200 disabled:opacity-40 cursor-pointer">
                 Verificar lista
               </button>
               {listCheck && (
@@ -579,7 +579,7 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
               )}
             </div>
             <label className="flex items-center gap-2 text-[11px] text-neutral-300 cursor-pointer">
-              <input type="checkbox" checked={saveToList} onChange={(e) => setSaveToList(e.target.checked)} className="accent-[#ff5500]" />
+              <input type="checkbox" checked={saveToList} onChange={(e) => setSaveToList(e.target.checked)} className="accent-neon" />
               Salvar estes contatos na minha lista de clientes (para os próximos disparos)
             </label>
           </div>
@@ -587,12 +587,12 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
 
         <div className="flex flex-wrap gap-4 pt-1">
           <label className="flex items-center gap-2 text-xs font-bold text-white cursor-pointer">
-            <input type="checkbox" checked={sendEmail} onChange={(e) => setSendEmail(e.target.checked)} className="accent-[#ff5500]" />
-            <Mail className="w-3.5 h-3.5 text-[#ff7733]" /> Enviar por e-mail
+            <input type="checkbox" checked={sendEmail} onChange={(e) => setSendEmail(e.target.checked)} className="accent-neon" />
+            <Mail className="w-3.5 h-3.5 text-neon" /> Enviar por e-mail
           </label>
           <label className="flex items-center gap-2 text-xs font-bold text-white cursor-pointer">
-            <input type="checkbox" checked={showInApp} onChange={(e) => setShowInApp(e.target.checked)} className="accent-[#ff5500]" />
-            <Bell className="w-3.5 h-3.5 text-[#ff7733]" /> Mostrar no sino de notificações da plataforma
+            <input type="checkbox" checked={showInApp} onChange={(e) => setShowInApp(e.target.checked)} className="accent-neon" />
+            <Bell className="w-3.5 h-3.5 text-neon" /> Mostrar no sino de notificações da plataforma
           </label>
         </div>
         {sendEmail && !providerReady && (
@@ -603,14 +603,14 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
       </section>
 
       {/* 4. Enviar */}
-      <section className="p-4 rounded-2xl bg-[#11141c] border border-[#ff5500]/30 flex flex-col lg:flex-row lg:items-center gap-3 justify-between">
+      <section className="p-4 rounded-2xl bg-panel border border-neon/30 flex flex-col lg:flex-row lg:items-center gap-3 justify-between">
         <div className="flex items-center gap-2 flex-1 min-w-0">
           <input className={`${inputCls} max-w-xs`} placeholder="seu@email.com" value={testEmail} onChange={(e) => setTestEmail(e.target.value)} />
           <button
             type="button"
             onClick={() => void postBroadcast('test')}
             disabled={sending !== null}
-            className="shrink-0 px-3 py-2 rounded-xl bg-[#181b25] border border-[#262b3b] text-xs font-bold text-white flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+            className="shrink-0 px-3 py-2 rounded-xl bg-raised border border-edge text-xs font-bold text-white flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
           >
             {sending === 'test' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Mail className="w-3.5 h-3.5" />}
             Enviar teste
@@ -624,7 +624,7 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
             else setConfirmOpen(true);
           }}
           disabled={sending !== null}
-          className="px-5 py-2.5 rounded-xl bg-[#ff5500] hover:bg-[#ff661a] text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#ff5500]/25 disabled:opacity-50 cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-neon hover:bg-lime-300 text-black text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-neon/25 disabled:opacity-50 cursor-pointer"
         >
           <Send className="w-4 h-4" />
           Disparar agora
@@ -634,12 +634,12 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
       {/* Avisos publicados */}
       <section className="space-y-2">
         <h4 className="text-xs font-black uppercase text-white flex items-center gap-2">
-          <Bell className="w-3.5 h-3.5 text-[#ff7733]" />
+          <Bell className="w-3.5 h-3.5 text-neon" />
           Avisos ativos no sino da plataforma ({notices.length})
         </h4>
         {notices.length === 0 && <p className="text-[11px] text-neutral-500">Nenhum aviso publicado ainda.</p>}
         {notices.map((n) => (
-          <div key={n.id} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0d0f14] border border-[#262b3b]">
+          <div key={n.id} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-ink border border-edge">
             <div className="min-w-0">
               <div className="text-xs font-bold text-white truncate">{n.headline}</div>
               <div className="text-[10px] text-neutral-500">
@@ -660,22 +660,22 @@ export const BroadcastComposer: React.FC<BroadcastComposerProps> = ({
 
       {confirmOpen && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={() => setConfirmOpen(false)}>
-          <div className="w-full max-w-md p-5 rounded-2xl bg-[#13151a] border border-[#ff5500]/50 space-y-4 text-left" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-md p-5 rounded-2xl bg-panel border border-neon/50 space-y-4 text-left" onClick={(e) => e.stopPropagation()}>
             <h4 className="text-sm font-black uppercase text-white">Confirmar disparo</h4>
             <ul className="text-xs text-neutral-300 space-y-1.5">
               <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" /> {selectedItems.length} item(ns): {selectedItems.map((i) => i.title).join(', ')}</li>
-              {sendEmail && <li className="flex gap-2"><Mail className="w-4 h-4 text-[#ff7733] shrink-0" /> E-mail para {recipientsLabel}</li>}
-              {showInApp && <li className="flex gap-2"><Bell className="w-4 h-4 text-[#ff7733] shrink-0" /> Aviso no sino para todos os membros</li>}
+              {sendEmail && <li className="flex gap-2"><Mail className="w-4 h-4 text-neon shrink-0" /> E-mail para {recipientsLabel}</li>}
+              {showInApp && <li className="flex gap-2"><Bell className="w-4 h-4 text-neon shrink-0" /> Aviso no sino para todos os membros</li>}
             </ul>
             <div className="flex gap-2 justify-end">
-              <button type="button" onClick={() => setConfirmOpen(false)} className="px-4 py-2 rounded-xl bg-[#181b25] text-xs font-bold text-neutral-300 cursor-pointer">
+              <button type="button" onClick={() => setConfirmOpen(false)} className="px-4 py-2 rounded-xl bg-raised text-xs font-bold text-neutral-300 cursor-pointer">
                 Cancelar
               </button>
               <button
                 type="button"
                 onClick={() => void postBroadcast('real')}
                 disabled={sending !== null}
-                className="px-4 py-2 rounded-xl bg-[#ff5500] text-white text-xs font-black uppercase flex items-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-neon text-black text-xs font-black uppercase flex items-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 {sending === 'real' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                 Confirmar e disparar

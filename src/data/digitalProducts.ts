@@ -1,3 +1,5 @@
+export const STORE_NAME = 'Nossa Loja Exclusiva para Membros';
+
 /**
  * Produtos de ENTREGA ÚNICA: sem banco de dados, sem login, sem liberação manual.
  *

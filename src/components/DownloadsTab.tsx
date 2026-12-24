@@ -21,7 +21,7 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({
   return (
     <div className="space-y-6 max-w-5xl mx-auto text-left">
       {/* Header (Black & White) */}
-      <div className="border-b border-[#262626] pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="border-b border-raised pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block font-black">
             HISTÓRICO LOCAL
@@ -38,7 +38,7 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({
           {downloadedModels.length > 0 && (
             <button
               onClick={onClearDownloads}
-              className="px-3.5 py-2 rounded-lg bg-[#181818] hover:bg-[#252525] text-neutral-300 hover:text-white border border-[#303030] text-xs font-mono font-bold transition-all flex items-center gap-1.5 uppercase cursor-pointer"
+              className="px-3.5 py-2 rounded-lg bg-panel hover:bg-raised text-neutral-300 hover:text-white border border-edge text-xs font-mono font-bold transition-all flex items-center gap-1.5 uppercase cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>Limpar Histórico</span>
@@ -59,8 +59,8 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({
 
       {/* Downloads List or Empty State */}
       {downloadedModels.length === 0 ? (
-        <div className="p-16 text-center border border-[#262626] rounded-xl bg-[#141414] space-y-4">
-          <div className="w-12 h-12 rounded-full bg-[#0c0c0c] text-white flex items-center justify-center mx-auto border border-white/20">
+        <div className="p-16 text-center border border-raised rounded-xl bg-ink space-y-4">
+          <div className="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center mx-auto border border-white/20">
             <Download className="w-6 h-6 stroke-[2.5]" />
           </div>
           <div className="space-y-1">
@@ -81,13 +81,13 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({
           {downloadedModels.map((model) => (
             <div
               key={model.id}
-              className="p-3.5 rounded-2xl border border-[#262933] hover:border-[#ff6600] bg-[#13151a] hover:bg-[#181a20] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="p-3.5 rounded-2xl border border-edge hover:border-neon bg-panel hover:bg-panel transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div 
                 className="flex items-center gap-3.5 cursor-pointer flex-1"
                 onClick={() => onOpenModel(model)}
               >
-                <div className="w-14 h-14 rounded-xl bg-[#090a0d] border border-[#262933] shrink-0 overflow-hidden flex items-center justify-center">
+                <div className="w-14 h-14 rounded-xl bg-black border border-edge shrink-0 overflow-hidden flex items-center justify-center">
                   {(model.thumbnailUrl || model.imageUrl) ? (
                     <ResilientImg
                       rawSrc={model.thumbnailUrl || model.imageUrl || ''}
@@ -98,16 +98,16 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({
                       className="w-full h-full object-cover object-center"
                     />
                   ) : (
-                    <Box className="w-6 h-6 text-[#ff6600]" />
+                    <Box className="w-6 h-6 text-neon" />
                   )}
                 </div>
 
                 <div className="space-y-1 text-left min-w-0">
                   <div className="flex items-center gap-2 text-[10px] font-mono font-bold text-neutral-400 uppercase">
-                    <span className="text-[#ff6600] font-black">{model.category}</span>
+                    <span className="text-neon font-black">{model.category}</span>
                     {model.fileSize && <span>• {model.fileSize}</span>}
                   </div>
-                  <h4 className="text-sm font-extrabold text-white truncate hover:text-[#ff6600] transition">
+                  <h4 className="text-sm font-extrabold text-white truncate hover:text-neon transition">
                     {model.title}
                   </h4>
                   <div className="flex items-center gap-3 text-xs text-neutral-400 font-mono">
@@ -121,7 +121,7 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({
                 <button
                   type="button"
                   onClick={() => onReDownload(model)}
-                  className="px-3.5 py-2.5 bg-[#1e2129] hover:bg-[#282c37] text-white font-mono font-bold text-xs uppercase rounded-xl border border-[#262933] hover:border-[#ff6600] transition flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  className="px-3.5 py-2.5 bg-raised hover:bg-edge text-white font-mono font-bold text-xs uppercase rounded-xl border border-edge hover:border-neon transition flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
                   <Download className="w-3.5 h-3.5 stroke-[2.5]" />
                   <span>Baixar Novamente</span>
@@ -131,7 +131,7 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({
                   href={model.driveUrl || VIP_DRIVE_MAIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3.5 py-2.5 bg-[#ff6600] hover:bg-[#ea580c] active:bg-[#c2410c] text-white font-mono font-black text-xs uppercase rounded-xl transition flex items-center gap-1.5 shadow-md shadow-[#ff6600]/25"
+                  className="px-3.5 py-2.5 bg-neon hover:bg-lime-300 active:bg-lime-400 text-black font-mono font-black text-xs uppercase rounded-xl transition flex items-center gap-1.5 shadow-md shadow-neon/25"
                   title="Acessar pasta no Drive"
                 >
                   <ExternalLink className="w-3.5 h-3.5 stroke-[2.5]" />

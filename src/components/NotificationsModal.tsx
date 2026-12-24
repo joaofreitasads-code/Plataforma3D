@@ -78,10 +78,10 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg bg-[#13151a] border border-[#262933] rounded-2xl shadow-2xl text-left overflow-hidden"
+        className="relative w-full max-w-lg bg-panel border border-edge rounded-2xl shadow-2xl text-left overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#262933] bg-[#0d0e12]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-edge bg-ink">
           <div className="space-y-0.5">
             <h3 className="text-sm font-black text-white uppercase tracking-wider">
               3 Notificações Diárias & Novidades
@@ -93,7 +93,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl border border-[#262933] bg-[#181a20] text-neutral-300 hover:text-white transition-all cursor-pointer"
+            className="p-1.5 rounded-xl border border-edge bg-panel text-neutral-300 hover:text-white transition-all cursor-pointer"
             aria-label="Fechar"
           >
             <X className="w-4 h-4 stroke-[2.5]" />
@@ -104,10 +104,10 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
           {broadcastNotices.map((b) => (
             <div
               key={b.id}
-              className="p-3.5 rounded-2xl border border-[#ff6600] bg-gradient-to-br from-[#ff5500]/15 to-[#181a20] shadow-md shadow-[#ff6600]/15 text-left"
+              className="p-3.5 rounded-2xl border border-neon bg-gradient-to-br from-neon/15 to-panel shadow-md shadow-neon/15 text-left"
             >
               <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-[10px] font-mono font-black uppercase text-white bg-[#ff6600] px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-mono font-black uppercase text-black bg-neon px-2 py-0.5 rounded-full">
                   {b.categoryTag}
                 </span>
                 <span className="text-[10px] font-mono text-neutral-400">{formatNoticeDate(b.createdAt)}</span>
@@ -121,17 +121,17 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-3 rounded-xl bg-[#13151a] border border-[#262933] hover:border-[#ff6600]/70 px-3 py-2 transition"
+                    className="flex items-center justify-between gap-3 rounded-xl bg-panel border border-edge hover:border-neon/70 px-3 py-2 transition"
                   >
                     <div className="min-w-0">
                       <div className="text-[11px] font-black text-white truncate">{item.title}</div>
                       {(item.badge || item.price) && (
-                        <div className="text-[10px] font-bold text-[#ff8a3d] uppercase">
+                        <div className="text-[10px] font-bold text-neon uppercase">
                           {[item.badge, item.price].filter(Boolean).join(' • ')}
                         </div>
                       )}
                     </div>
-                    <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-black uppercase text-white bg-[#ff5500] rounded-lg px-2.5 py-1.5">
+                    <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-black uppercase text-black bg-neon rounded-lg px-2.5 py-1.5">
                       {item.ctaLabel || 'Ver'}
                       <ArrowRight className="w-3 h-3" />
                     </span>
@@ -151,10 +151,10 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
             return (
               <div
                 key={n.id}
-                className="p-3.5 rounded-2xl border border-[#ff6600]/60 bg-[#181a20] shadow-md shadow-[#ff6600]/10 transition-all text-left"
+                className="p-3.5 rounded-2xl border border-neon/60 bg-panel shadow-md shadow-neon/10 transition-all text-left"
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="text-[10px] font-mono font-black uppercase text-white bg-[#ff6600] px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-mono font-black uppercase text-black bg-neon px-2 py-0.5 rounded-full">
                     {n.tag}
                   </span>
                   <span className="text-[10px] font-mono text-neutral-400">{n.timeLabel}</span>
@@ -164,7 +164,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleNoticeAction(n.targetTab)}
-                  className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ff5500] hover:bg-[#ff661a] text-white text-[11px] font-black uppercase tracking-wider transition cursor-pointer shadow-md shadow-[#ff5500]/25"
+                  className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-neon hover:bg-lime-300 text-black text-[11px] font-black uppercase tracking-wider transition cursor-pointer shadow-md shadow-neon/25"
                 >
                   <Icon className="w-3.5 h-3.5 stroke-[2.5]" />
                   <span>{n.ctaLabel}</span>
@@ -177,10 +177,10 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
           {EXTRA_NOTICES.map((n) => (
             <div
               key={n.id}
-              className="p-3.5 rounded-2xl border border-[#262933] bg-[#13151a] transition-all text-left"
+              className="p-3.5 rounded-2xl border border-edge bg-panel transition-all text-left"
             >
               <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-[10px] font-mono font-black uppercase text-neutral-200 bg-[#232734] px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-mono font-black uppercase text-neutral-200 bg-edge px-2 py-0.5 rounded-full">
                   {n.tag}
                 </span>
                 <span className="text-[10px] font-mono text-neutral-400">{n.time}</span>
@@ -191,13 +191,13 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
           ))}
         </div>
 
-        <div className="px-5 py-3.5 border-t border-[#262933] bg-[#0d0e12] flex items-center justify-between">
+        <div className="px-5 py-3.5 border-t border-edge bg-ink flex items-center justify-between">
           <span className="text-[11px] font-mono text-neutral-400">3 alertas diários por e-mail e app</span>
           <a
             href={VIP_DRIVE_MAIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-black text-white bg-[#ff6600] hover:bg-[#ea580c] px-3.5 py-1.5 rounded-xl transition shadow-md shadow-[#ff6600]/25"
+            className="text-xs font-black text-black bg-neon hover:bg-lime-300 px-3.5 py-1.5 rounded-xl transition shadow-md shadow-neon/25"
           >
             Acessar Raiz VIP
           </a>

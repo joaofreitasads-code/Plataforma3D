@@ -163,13 +163,13 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
       onClick={onClose}
     >
       <div 
-        className="relative w-full max-w-2xl bg-[#141414] border border-[#333333] rounded-2xl shadow-2xl my-8 text-left overflow-hidden"
+        className="relative w-full max-w-2xl bg-ink border border-edge rounded-2xl shadow-2xl my-8 text-left overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header (Central 3D Style - Black & Orange) */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#262933] bg-[#0d0e12]">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-edge bg-ink">
           <div className="flex items-center gap-2 text-xs font-mono tracking-wider uppercase font-black">
-            <span className="text-[#ff6600]">CENTRAL 3D</span>
+            <span className="text-neon">CENTRAL 3D</span>
             <span className="text-neutral-500">/</span>
             <span className="text-neutral-300">{model.category}</span>
           </div>
@@ -180,8 +180,8 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
               onClick={() => onToggleFavorite(model.id)}
               className={`p-2 rounded-xl border transition-all cursor-pointer ${
                 isFavorite
-                  ? 'bg-[#ff6600] text-white border-[#ff6600] shadow-md shadow-[#ff6600]/30'
-                  : 'bg-[#181a20] border-[#262933] text-neutral-300 hover:text-white hover:border-[#ff6600]'
+                  ? 'bg-neon text-black border-neon shadow-md shadow-neon/30'
+                  : 'bg-panel border-edge text-neutral-300 hover:text-white hover:border-neon'
               }`}
               title={isFavorite ? "Remover dos favoritos" : "Salvar nos favoritos"}
             >
@@ -191,7 +191,7 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-xl border border-[#262933] bg-[#181a20] text-neutral-300 hover:bg-white hover:text-black transition-all cursor-pointer"
+              className="p-2 rounded-xl border border-edge bg-panel text-neutral-300 hover:bg-white hover:text-black transition-all cursor-pointer"
               aria-label="Fechar"
             >
               <X className="w-4 h-4 stroke-[2.5]" />
@@ -200,11 +200,11 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
         </div>
 
         {/* Content Body */}
-        <div className="p-5 sm:p-6 space-y-6 max-h-[82vh] overflow-y-auto bg-[#13151a]">
+        <div className="p-5 sm:p-6 space-y-6 max-h-[82vh] overflow-y-auto bg-panel">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
             {/* Visual with Full Gallery */}
             <div className="space-y-3">
-              <div className="w-full aspect-square rounded-2xl overflow-hidden border border-[#262933] bg-[#0d0e12] flex items-center justify-center relative group/modalImage shadow-inner">
+              <div className="w-full aspect-square rounded-2xl overflow-hidden border border-edge bg-ink flex items-center justify-center relative group/modalImage shadow-inner">
                 {/* Photorealistic Studio Wooden Table Background */}
                 <ResilientImg
                   rawSrc={model.imageUrl?.startsWith("/modelos/colecionaveis/") && model.imageUrl.endsWith(".png") ? "/modelos/mesa.png" : "/model_card_bg.webp"}
@@ -305,7 +305,7 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
                         className={`w-14 h-14 rounded-lg overflow-hidden border shrink-0 transition-all cursor-pointer ${
                           idx === selectedImageIndex
                             ? 'border-2 border-white ring-2 ring-white/50 shadow-md'
-                            : 'border-[#333333] opacity-70 hover:opacity-100 hover:border-white'
+                            : 'border-edge opacity-70 hover:opacity-100 hover:border-white'
                         }`}
                       >
                         <ResilientImg
@@ -314,7 +314,7 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
                           alt=""
                           loading="lazy"
                           decoding="async"
-                          className="w-full h-full object-contain object-center p-1 bg-[#141414]"
+                          className="w-full h-full object-contain object-center p-1 bg-ink"
                         />
                       </button>
                     ))}
@@ -347,7 +347,7 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
               )}
 
               {/* Technical Specifications */}
-              <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#262626] space-y-2.5 text-xs">
+              <div className="p-3.5 rounded-xl bg-black border border-raised space-y-2.5 text-xs">
                 <span className="text-white font-extrabold uppercase tracking-wider block text-[10px]">
                   Ficha Técnica da Impressão 3D
                 </span>
@@ -395,10 +395,10 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
 
               {/* STL & 3MF Files List */}
               {model.stlFiles && model.stlFiles.length > 0 && (
-                <div className="p-3 rounded-xl bg-[#0c0d11] border border-[#262933] space-y-2">
+                <div className="p-3 rounded-xl bg-ink border border-edge space-y-2">
                   <div className="flex items-center justify-between text-[11px] font-bold text-neutral-400">
                     <span className="text-white uppercase tracking-wider flex items-center gap-1.5 font-mono text-[10px]">
-                      <Box className="w-3.5 h-3.5 text-[#ff6600]" />
+                      <Box className="w-3.5 h-3.5 text-neon" />
                       Arquivos Inclusos ({model.stlFiles.length})
                     </span>
                     <span className="text-[10px] text-neutral-400">Download individual</span>
@@ -412,10 +412,10 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => onRecordDownload && onRecordDownload(model)}
-                        className="flex items-center justify-between p-2 rounded-lg bg-[#14161d] hover:bg-[#1c1f29] border border-[#2b303c] hover:border-[#ff6600] transition group text-xs cursor-pointer"
+                        className="flex items-center justify-between p-2 rounded-lg bg-panel hover:bg-raised border border-edge hover:border-neon transition group text-xs cursor-pointer"
                       >
                         <div className="flex items-center gap-2 truncate min-w-0">
-                          <Download className="w-3.5 h-3.5 text-[#ff6600] group-hover:scale-110 transition shrink-0" />
+                          <Download className="w-3.5 h-3.5 text-neon group-hover:scale-110 transition shrink-0" />
                           <span className="text-neutral-200 group-hover:text-white font-medium truncate">
                             {file.name}
                           </span>
@@ -439,7 +439,7 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
                   className={`w-full flex items-center justify-center gap-2 py-3 px-4 font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-md cursor-pointer ${
                     isVipCheckout
                       ? 'bg-amber-400 hover:bg-amber-300 text-black'
-                      : 'bg-[#ff6600] hover:bg-[#ea580c] active:bg-[#c2410c] text-white shadow-md shadow-[#ff6600]/30 hover:shadow-[#ff6600]/50'
+                      : 'bg-neon hover:bg-lime-300 active:bg-lime-400 text-black shadow-md shadow-neon/30 hover:shadow-neon/50'
                   }`}
                 >
                   {isVipCheckout && <Lock className="w-4 h-4 stroke-[2.5]" />}

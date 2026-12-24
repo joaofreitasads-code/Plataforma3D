@@ -416,9 +416,9 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
   if (!adminToken) {
     const isClaimMode = authStatus && !authStatus.configured;
     return (
-      <div className="bg-[#13151a] border border-[#262933] rounded-3xl p-6 space-y-4">
+      <div className="bg-panel border border-edge rounded-3xl p-6 space-y-4">
         <div className="flex items-start gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#ff5500]/15 border border-[#ff5500]/40 flex items-center justify-center text-[#ff5500] shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-neon/15 border border-neon/40 flex items-center justify-center text-neon shrink-0">
             <Mail className="w-5 h-5 stroke-[2.2]" />
           </div>
           <div className="space-y-1">
@@ -426,7 +426,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
               <h3 className="text-sm sm:text-base font-black uppercase text-white">
                 Disparos Automáticos de E-mail (3x por Dia)
               </h3>
-              <span className="px-2 py-0.5 rounded-md bg-[#ff5500]/20 text-[#ff7733] text-[10px] font-black uppercase">
+              <span className="px-2 py-0.5 rounded-md bg-neon/20 text-neon text-[10px] font-black uppercase">
                 ÁREA ADMIN
               </span>
             </div>
@@ -446,13 +446,13 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
               value={passcodeInput}
               onChange={(e) => setPasscodeInput(e.target.value)}
               placeholder={isClaimMode ? 'Crie qualquer senha nova (mín. 6 caracteres)' : 'Sua senha de administrador'}
-              className="w-full bg-[#0c0e13] border border-[#242836] focus:border-[#ff5500] rounded-xl pl-10 pr-4 py-2.5 text-xs text-white outline-none"
+              className="w-full bg-ink border border-edge focus:border-neon rounded-xl pl-10 pr-4 py-2.5 text-xs text-white outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={authLoading || passcodeInput.trim().length < (isClaimMode ? 6 : 1)}
-            className="px-5 py-2.5 rounded-xl bg-[#ff5500] hover:bg-[#ff661a] disabled:opacity-50 text-white text-xs font-black uppercase tracking-wider cursor-pointer transition shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-neon hover:bg-lime-300 disabled:opacity-50 text-black text-xs font-black uppercase tracking-wider cursor-pointer transition shrink-0"
           >
             {authLoading ? 'Verificando...' : isClaimMode ? 'Criar Senha e Entrar' : 'Acessar Painel'}
           </button>
@@ -468,11 +468,11 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
   const activeSubscribersCount = overview?.subscribers.filter((s) => s.subscribed).length || 0;
 
   return (
-    <div className="bg-[#13151a] border border-[#262933] rounded-3xl p-5 sm:p-6 space-y-6">
+    <div className="bg-panel border border-edge rounded-3xl p-5 sm:p-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#202430] pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-edge pb-4">
         <div className="flex items-start gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#ff5500] to-[#e63300] flex items-center justify-center text-white shadow-lg shadow-[#ff5500]/25 shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-neon to-lime-400 flex items-center justify-center text-black shadow-lg shadow-neon/25 shrink-0">
             <Mail className="w-5 h-5 stroke-[2.2]" />
           </div>
           <div>
@@ -503,7 +503,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
             className={`px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 border transition cursor-pointer ${
               overview?.automationEnabled
                 ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25'
-                : 'bg-[#1a1e2b] border-[#2a3042] text-neutral-300 hover:text-white'
+                : 'bg-raised border-edge text-neutral-300 hover:text-white'
             }`}
           >
             <Power className="w-3.5 h-3.5" />
@@ -516,7 +516,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
               setAdminToken(null);
               setOverview(null);
             }}
-            className="px-3 py-2 rounded-xl bg-[#181b25] hover:bg-[#222736] text-xs font-bold text-neutral-300 border border-[#262b3b] cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-raised hover:bg-edge text-xs font-bold text-neutral-300 border border-edge cursor-pointer"
           >
             Bloquear
           </button>
@@ -552,13 +552,13 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
             Para que os e-mails reais cheguem na caixa de entrada dos clientes, adicione na Vercel em <strong className="text-white">Settings → Environment Variables</strong> e faça um novo deploy:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1 font-mono text-[11px]">
-            <div className="p-2.5 rounded-xl bg-[#0d0f14] border border-[#252a38]">
-              <strong className="text-[#ff7733] block mb-1">Opção 1 — Seu Gmail (Recomendado):</strong>
+            <div className="p-2.5 rounded-xl bg-ink border border-edge">
+              <strong className="text-neon block mb-1">Opção 1 — Seu Gmail (Recomendado):</strong>
               <span className="text-neutral-300 block">SMTP_USER = seuemail@gmail.com</span>
               <span className="text-neutral-300 block">SMTP_PASS = Senha de App do Google</span>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#0d0f14] border border-[#252a38]">
-              <strong className="text-[#ff7733] block mb-1">Opção 2 — API Resend:</strong>
+            <div className="p-2.5 rounded-xl bg-ink border border-edge">
+              <strong className="text-neon block mb-1">Opção 2 — API Resend:</strong>
               <span className="text-neutral-300 block">RESEND_API_KEY = re_...</span>
               <span className="text-neutral-300 block">EMAIL_FROM = Central 3D &lt;contato@seudominio.com&gt;</span>
             </div>
@@ -610,8 +610,8 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
                     {job.sent} de {job.total} enviados{job.failed ? ` • ${job.failed} falha(s)` : ''}
                   </span>
                 </div>
-                <div className="h-2 rounded-full bg-[#0d0f14] overflow-hidden">
-                  <div className="h-full bg-[#ff5500] transition-all" style={{ width: `${pct}%` }} />
+                <div className="h-2 rounded-full bg-ink overflow-hidden">
+                  <div className="h-full bg-neon transition-all" style={{ width: `${pct}%` }} />
                 </div>
                 <div className="flex justify-end">
                   <button
@@ -636,7 +636,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
             <button
               type="button"
               onClick={() => void runQueue()}
-              className="px-3.5 py-2 rounded-xl bg-[#ff5500] text-white text-[11px] font-black uppercase cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-neon text-black text-[11px] font-black uppercase cursor-pointer"
             >
               Continuar envio agora
             </button>
@@ -645,14 +645,14 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
       )}
 
       {/* Sub-navigation */}
-      <div className="flex items-center gap-2 border-b border-[#202430] pb-3 flex-wrap">
+      <div className="flex items-center gap-2 border-b border-edge pb-3 flex-wrap">
         <button
           type="button"
           onClick={() => setActiveSubTab('broadcast')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition ${
             activeSubTab === 'broadcast'
-              ? 'bg-[#ff5500] text-white'
-              : 'bg-[#181b25] text-neutral-300 hover:text-white'
+              ? 'bg-neon text-black'
+              : 'bg-raised text-neutral-300 hover:text-white'
           }`}
         >
           <Send className="w-3.5 h-3.5" />
@@ -664,8 +664,8 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
           onClick={() => setActiveSubTab('push')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition ${
             activeSubTab === 'push'
-              ? 'bg-[#ff5500] text-white'
-              : 'bg-[#181b25] text-neutral-300 hover:text-white'
+              ? 'bg-neon text-black'
+              : 'bg-raised text-neutral-300 hover:text-white'
           }`}
         >
           <BellRing className="w-3.5 h-3.5" />
@@ -677,8 +677,8 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
           onClick={() => setActiveSubTab('campaigns')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition ${
             activeSubTab === 'campaigns'
-              ? 'bg-[#ff5500] text-white'
-              : 'bg-[#181b25] text-neutral-300 hover:text-white'
+              ? 'bg-neon text-black'
+              : 'bg-raised text-neutral-300 hover:text-white'
           }`}
         >
           <Clock className="w-3.5 h-3.5" />
@@ -690,8 +690,8 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
           onClick={() => setActiveSubTab('subscribers')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition ${
             activeSubTab === 'subscribers'
-              ? 'bg-[#ff5500] text-white'
-              : 'bg-[#181b25] text-neutral-300 hover:text-white'
+              ? 'bg-neon text-black'
+              : 'bg-raised text-neutral-300 hover:text-white'
           }`}
         >
           <Users className="w-3.5 h-3.5" />
@@ -703,8 +703,8 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
           onClick={() => setActiveSubTab('logs')}
           className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition ${
             activeSubTab === 'logs'
-              ? 'bg-[#ff5500] text-white'
-              : 'bg-[#181b25] text-neutral-300 hover:text-white'
+              ? 'bg-neon text-black'
+              : 'bg-raised text-neutral-300 hover:text-white'
           }`}
         >
           <History className="w-3.5 h-3.5" />
@@ -739,7 +739,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
       {activeSubTab === 'campaigns' && overview && (
         <div className="space-y-4">
           {/* Quick Test Email Target */}
-          <div className="p-3.5 rounded-2xl bg-[#0d0f14] border border-[#202430] flex flex-col sm:flex-row sm:items-center gap-2.5 justify-between">
+          <div className="p-3.5 rounded-2xl bg-ink border border-edge flex flex-col sm:flex-row sm:items-center gap-2.5 justify-between">
             <span className="text-xs font-bold text-neutral-300">
               E-mail para receber testes antes de disparar:
             </span>
@@ -748,7 +748,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
               value={testEmail}
               onChange={(e) => setTestEmail(e.target.value)}
               placeholder="seuemail@gmail.com"
-              className="sm:w-72 bg-[#141822] border border-[#262b3b] focus:border-[#ff5500] rounded-xl px-3 py-2 text-xs text-white outline-none"
+              className="sm:w-72 bg-raised border border-edge focus:border-neon rounded-xl px-3 py-2 text-xs text-white outline-none"
             />
           </div>
 
@@ -756,12 +756,12 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
             {overview.campaigns.map((camp) => (
               <div
                 key={camp.id}
-                className="p-4 sm:p-5 rounded-2xl bg-[#161922] border border-[#242a3a] space-y-3"
+                className="p-4 sm:p-5 rounded-2xl bg-raised border border-edge space-y-3"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="px-2.5 py-0.5 rounded-lg bg-[#ff5500] text-white text-[10px] font-black uppercase">
+                      <span className="px-2.5 py-0.5 rounded-lg bg-neon text-black text-[10px] font-black uppercase">
                         {camp.time} BRT
                       </span>
                       <span className="text-xs font-black text-white uppercase">
@@ -793,11 +793,11 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
                 </div>
 
                 {/* Actions */}
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#222838]">
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-edge">
                   <button
                     type="button"
                     onClick={() => setPreviewCampaign(camp)}
-                    className="px-3 py-1.5 rounded-xl bg-[#1d2230] hover:bg-[#252b3d] text-neutral-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-edge hover:bg-edge text-neutral-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>Pré-visualizar</span>
@@ -806,7 +806,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
                   <button
                     type="button"
                     onClick={() => setEditingSlot({ ...camp })}
-                    className="px-3 py-1.5 rounded-xl bg-[#1d2230] hover:bg-[#252b3d] text-neutral-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-edge hover:bg-edge text-neutral-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                   >
                     <Clock className="w-3.5 h-3.5" />
                     <span>Editar Horário / Texto</span>
@@ -816,9 +816,9 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
                     type="button"
                     disabled={sendingSlotId !== null}
                     onClick={() => handleSendTest(camp.id)}
-                    className="px-3 py-1.5 rounded-xl bg-[#252a38] hover:bg-[#2e3547] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="px-3 py-1.5 rounded-xl bg-edge hover:bg-[#2e3547] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#ff7733]" />
+                    <Sparkles className="w-3.5 h-3.5 text-neon" />
                     <span>{sendingSlotId === `test-${camp.id}` ? 'Enviando...' : 'Enviar Teste'}</span>
                   </button>
 
@@ -826,7 +826,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
                     type="button"
                     disabled={sendingSlotId !== null}
                     onClick={() => setConfirmBlastSlot(camp)}
-                    className="px-3.5 py-1.5 rounded-xl bg-[#ff5500] hover:bg-[#ff661a] text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer disabled:opacity-50 ml-auto"
+                    className="px-3.5 py-1.5 rounded-xl bg-neon hover:bg-lime-300 text-black text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer disabled:opacity-50 ml-auto"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>{sendingSlotId === `all-${camp.id}` ? 'Disparando...' : 'Disparar Agora'}</span>
@@ -841,7 +841,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
       {/* TAB 2: SUBSCRIBERS LIST */}
       {activeSubTab === 'subscribers' && overview && (
         <div className="space-y-4">
-          <div className="p-4 rounded-2xl bg-[#0d0f14] border border-[#202430] space-y-3">
+          <div className="p-4 rounded-2xl bg-ink border border-edge space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h4 className="text-xs font-black uppercase text-white">Adicionar ou Importar Clientes</h4>
@@ -852,7 +852,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
               <button
                 type="button"
                 onClick={() => setShowBulkImport(!showBulkImport)}
-                className="px-3 py-1.5 rounded-xl bg-[#1a1f2c] hover:bg-[#242b3d] border border-[#2b3245] text-xs font-bold text-[#ff7733] flex items-center gap-1.5 cursor-pointer shrink-0 self-start"
+                className="px-3 py-1.5 rounded-xl bg-raised hover:bg-edge border border-[#2b3245] text-xs font-bold text-neon flex items-center gap-1.5 cursor-pointer shrink-0 self-start"
               >
                 <Upload className="w-3.5 h-3.5" />
                 <span>{showBulkImport ? 'Fechar Importação' : 'Importar Lista em Lote'}</span>
@@ -865,7 +865,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
                 value={newSubName}
                 onChange={(e) => setNewSubName(e.target.value)}
                 placeholder="Nome do cliente"
-                className="sm:w-44 bg-[#141822] border border-[#262b3b] focus:border-[#ff5500] rounded-xl px-3 py-2 text-xs text-white outline-none"
+                className="sm:w-44 bg-raised border border-edge focus:border-neon rounded-xl px-3 py-2 text-xs text-white outline-none"
               />
               <input
                 type="email"
@@ -873,11 +873,11 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
                 onChange={(e) => setNewSubEmail(e.target.value)}
                 placeholder="email@cliente.com"
                 required
-                className="flex-1 bg-[#141822] border border-[#262b3b] focus:border-[#ff5500] rounded-xl px-3 py-2 text-xs text-white outline-none"
+                className="flex-1 bg-raised border border-edge focus:border-neon rounded-xl px-3 py-2 text-xs text-white outline-none"
               />
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#ff5500] hover:bg-[#ff661a] text-white text-xs font-black uppercase flex items-center justify-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-neon hover:bg-lime-300 text-black text-xs font-black uppercase flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Adicionar</span>
@@ -885,13 +885,13 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
             </form>
 
             {showBulkImport && (
-              <div className="space-y-2 pt-2 border-t border-[#1e2330]">
+              <div className="space-y-2 pt-2 border-t border-edge">
                 <textarea
                   rows={4}
                   value={bulkImportText}
                   onChange={(e) => setBulkImportText(e.target.value)}
                   placeholder="Cole vários e-mails (um por linha ou separados por vírgula), ex:&#10;Maria Silva <maria@gmail.com>&#10;joao@hotmail.com"
-                  className="w-full bg-[#141822] border border-[#262b3b] focus:border-[#ff5500] rounded-xl p-3 text-xs text-white outline-none"
+                  className="w-full bg-raised border border-edge focus:border-neon rounded-xl p-3 text-xs text-white outline-none"
                 />
                 <button
                   type="button"
@@ -905,7 +905,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
           </div>
 
           {overview.subscribers.length === 0 ? (
-            <div className="p-8 text-center rounded-2xl bg-[#0d0f14] border border-[#202430] text-xs text-neutral-400">
+            <div className="p-8 text-center rounded-2xl bg-ink border border-edge text-xs text-neutral-400">
               Nenhum cliente cadastrado ainda. Assim que um membro fizer login ou você importar sua lista, os e-mails aparecerão aqui.
             </div>
           ) : (
@@ -913,12 +913,12 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
               {overview.subscribers.map((sub) => (
                 <div
                   key={sub.email}
-                  className="p-3 rounded-xl bg-[#161922] border border-[#222736] flex items-center justify-between gap-3 text-xs"
+                  className="p-3 rounded-xl bg-raised border border-edge flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <strong className="text-white truncate">{sub.name}</strong>
-                      <span className="px-1.5 py-0.5 rounded bg-[#212636] text-neutral-400 text-[9px] uppercase font-bold">
+                      <span className="px-1.5 py-0.5 rounded bg-edge text-neutral-400 text-[9px] uppercase font-bold">
                         {sub.source}
                       </span>
                     </div>
@@ -957,18 +957,18 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
       {activeSubTab === 'logs' && overview && (
         <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
           {overview.logs.length === 0 ? (
-            <div className="p-8 text-center rounded-2xl bg-[#0d0f14] border border-[#202430] text-xs text-neutral-400">
+            <div className="p-8 text-center rounded-2xl bg-ink border border-edge text-xs text-neutral-400">
               Nenhum disparo registrado ainda.
             </div>
           ) : (
             overview.logs.map((log) => (
               <div
                 key={log.id}
-                className="p-3.5 rounded-xl bg-[#161922] border border-[#222736] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                className="p-3.5 rounded-xl bg-raised border border-edge flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
               >
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2 py-0.5 rounded bg-[#232838] text-neutral-200 text-[10px] font-black uppercase">
+                    <span className="px-2 py-0.5 rounded bg-edge text-neutral-200 text-[10px] font-black uppercase">
                       {log.mode}
                     </span>
                     <strong className="text-white">{log.slotLabel}</strong>
@@ -1010,7 +1010,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
       {/* MODAL: EDIT CAMPAIGN */}
       {editingSlot && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-[#12151e] border border-[#262b3b] rounded-3xl p-5 sm:p-6 space-y-4">
+          <div className="w-full max-w-lg bg-panel border border-edge rounded-3xl p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h4 className="text-sm font-black uppercase text-white">Editar {editingSlot.slotLabel}</h4>
               <button
@@ -1029,7 +1029,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
                   type="time"
                   value={editingSlot.time}
                   onChange={(e) => setEditingSlot({ ...editingSlot, time: e.target.value })}
-                  className="bg-[#0b0d13] border border-[#252b3b] rounded-xl px-3 py-2 text-white outline-none"
+                  className="bg-ink border border-edge rounded-xl px-3 py-2 text-white outline-none"
                 />
               </div>
               <div>
@@ -1038,7 +1038,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
                   type="text"
                   value={editingSlot.subject}
                   onChange={(e) => setEditingSlot({ ...editingSlot, subject: e.target.value })}
-                  className="w-full bg-[#0b0d13] border border-[#252b3b] rounded-xl px-3 py-2 text-white outline-none"
+                  className="w-full bg-ink border border-edge rounded-xl px-3 py-2 text-white outline-none"
                 />
               </div>
               <div>
@@ -1047,7 +1047,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
                   type="text"
                   value={editingSlot.headline}
                   onChange={(e) => setEditingSlot({ ...editingSlot, headline: e.target.value })}
-                  className="w-full bg-[#0b0d13] border border-[#252b3b] rounded-xl px-3 py-2 text-white outline-none"
+                  className="w-full bg-ink border border-edge rounded-xl px-3 py-2 text-white outline-none"
                 />
               </div>
               <div>
@@ -1056,7 +1056,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
                   rows={3}
                   value={editingSlot.introText}
                   onChange={(e) => setEditingSlot({ ...editingSlot, introText: e.target.value })}
-                  className="w-full bg-[#0b0d13] border border-[#252b3b] rounded-xl px-3 py-2 text-white outline-none"
+                  className="w-full bg-ink border border-edge rounded-xl px-3 py-2 text-white outline-none"
                 />
               </div>
             </div>
@@ -1065,14 +1065,14 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
               <button
                 type="button"
                 onClick={() => setEditingSlot(null)}
-                className="px-4 py-2 rounded-xl bg-[#1b202d] text-xs font-bold text-neutral-300 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-raised text-xs font-bold text-neutral-300 cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 onClick={() => handleSaveCampaign(editingSlot)}
-                className="px-4 py-2 rounded-xl bg-[#ff5500] hover:bg-[#ff661a] text-white text-xs font-black uppercase flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-neon hover:bg-lime-300 text-black text-xs font-black uppercase flex items-center gap-1.5 cursor-pointer"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>Salvar Alterações</span>
@@ -1085,10 +1085,10 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
       {/* MODAL: SAFE JSX PREVIEW OF EMAIL */}
       {previewCampaign && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-          <div className="w-full max-w-lg max-h-[88vh] overflow-y-auto bg-[#0e1118] border border-[#262b3b] rounded-3xl shadow-2xl">
-            <div className="p-4 border-b border-[#1c202e] flex items-center justify-between bg-[#141824] sticky top-0">
+          <div className="w-full max-w-lg max-h-[88vh] overflow-y-auto bg-panel border border-edge rounded-3xl shadow-2xl">
+            <div className="p-4 border-b border-raised flex items-center justify-between bg-raised sticky top-0">
               <div>
-                <span className="text-[10px] font-black uppercase text-[#ff7733] block">
+                <span className="text-[10px] font-black uppercase text-neon block">
                   Pré-visualização do E-mail
                 </span>
                 <strong className="text-xs text-white">{previewCampaign.subject}</strong>
@@ -1096,7 +1096,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
               <button
                 type="button"
                 onClick={() => setPreviewCampaign(null)}
-                className="p-1.5 rounded-lg bg-[#1d2230] text-neutral-300 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg bg-edge text-neutral-300 hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1104,7 +1104,7 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
 
             <div className="p-5 sm:p-6 space-y-4">
               <div className="space-y-1">
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#ff7733]">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neon">
                   CENTRAL 3D • {previewCampaign.categoryTag}
                 </span>
                 <h4 className="text-lg font-black text-white leading-snug">
@@ -1120,10 +1120,10 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
                 {previewCampaign.items.map((item) => (
                   <div
                     key={item.id}
-                    className="p-4 rounded-2xl bg-[#141824] border border-[#242a3b] space-y-2"
+                    className="p-4 rounded-2xl bg-raised border border-edge space-y-2"
                   >
                     {item.badge && (
-                      <span className="inline-block px-2 py-0.5 rounded bg-[#ff5500] text-white text-[10px] font-black uppercase">
+                      <span className="inline-block px-2 py-0.5 rounded bg-neon text-black text-[10px] font-black uppercase">
                         {item.badge}
                       </span>
                     )}
@@ -1131,11 +1131,11 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
                     <p className="text-xs text-neutral-400">{item.subtitle}</p>
                     <div className="flex items-center justify-between pt-1">
                       {item.price ? (
-                        <span className="text-sm font-black text-[#ff7733]">{item.price}</span>
+                        <span className="text-sm font-black text-neon">{item.price}</span>
                       ) : (
                         <span />
                       )}
-                      <span className="px-3 py-1.5 rounded-lg bg-[#ff5500] text-white text-[11px] font-black uppercase">
+                      <span className="px-3 py-1.5 rounded-lg bg-neon text-black text-[11px] font-black uppercase">
                         {item.ctaLabel} →
                       </span>
                     </div>
@@ -1150,25 +1150,25 @@ export const EmailAutomationPanel: React.FC<EmailAutomationPanelProps> = ({ defa
       {/* MODAL: EXPLICIT CONFIRMATION BEFORE BLASTING ALL CLIENTS */}
       {confirmBlastSlot && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-[#12151e] border border-[#ff5500]/50 rounded-3xl p-6 space-y-4">
+          <div className="w-full max-w-md bg-panel border border-neon/50 rounded-3xl p-6 space-y-4">
             <h4 className="text-base font-black text-white uppercase">
               Confirmar Envio para Todos os Clientes?
             </h4>
             <p className="text-xs text-neutral-300 leading-relaxed">
-              Você está prestes a enviar o e-mail <strong className="text-white">"{confirmBlastSlot.subject}"</strong> para <strong className="text-[#ff7733]">{activeSubscribersCount} cliente(s)</strong> ativo(s). Deseja continuar?
+              Você está prestes a enviar o e-mail <strong className="text-white">"{confirmBlastSlot.subject}"</strong> para <strong className="text-neon">{activeSubscribersCount} cliente(s)</strong> ativo(s). Deseja continuar?
             </p>
             <div className="flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setConfirmBlastSlot(null)}
-                className="px-4 py-2 rounded-xl bg-[#1b202d] text-xs font-bold text-neutral-300 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-raised text-xs font-bold text-neutral-300 cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 onClick={() => handleSendNowToAll(confirmBlastSlot)}
-                className="px-4 py-2 rounded-xl bg-[#ff5500] hover:bg-[#ff661a] text-white text-xs font-black uppercase cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-neon hover:bg-lime-300 text-black text-xs font-black uppercase cursor-pointer"
               >
                 Confirmar Envio
               </button>

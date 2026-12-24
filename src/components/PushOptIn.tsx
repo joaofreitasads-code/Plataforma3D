@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Bell, BellRing, Share, X, CheckCircle2, Loader2 } from 'lucide-react';
 
 /**
- * Card "Ative as notificações da Loja 3D".
+ * Card "Ative as notificações da Nossa Loja Exclusiva para Membros".
  * - Android / Chrome / computador: pede permissão e inscreve o aparelho.
  * - iPhone: notificação só funciona com o app instalado na Tela de Início (iOS 16.4+),
  *   então mostra o passo a passo de instalação.
@@ -173,8 +173,8 @@ export const PushOptIn: React.FC<PushOptInProps> = ({ user, variant = 'card' }) 
 
   const wrap =
     variant === 'card'
-      ? 'relative overflow-hidden rounded-2xl border border-[#ff7a1a]/40 bg-gradient-to-r from-[#2a1406] via-[#1a1009] to-[#12141c] p-4 sm:p-5 shadow-[0_10px_30px_-12px_rgba(255,110,0,.55)]'
-      : 'rounded-2xl border border-[#262b39] bg-[#12141c] p-4 sm:p-5';
+      ? 'relative overflow-hidden rounded-2xl border border-[#ff7a1a]/40 bg-gradient-to-r from-[#2a1406] via-[#1a1009] to-panel p-4 sm:p-5 shadow-[0_10px_30px_-12px_rgba(255,110,0,.55)]'
+      : 'rounded-2xl border border-edge bg-panel p-4 sm:p-5';
 
   return (
     <div className={wrap}>
@@ -189,17 +189,17 @@ export const PushOptIn: React.FC<PushOptInProps> = ({ user, variant = 'card' }) 
         </button>
       )}
       <div className="flex items-start gap-3 sm:gap-4 pr-6">
-        <div className="shrink-0 w-11 h-11 rounded-xl bg-[#ff6a00] flex items-center justify-center shadow-[0_0_24px_rgba(255,106,0,.6)]">
+        <div className="shrink-0 w-11 h-11 rounded-xl bg-neon flex items-center justify-center shadow-[0_0_24px_rgba(255,106,0,.6)]">
           {state === 'subscribed' ? <BellRing className="w-5 h-5 text-white" /> : <Bell className="w-5 h-5 text-white" />}
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-[15px] font-black text-white leading-tight">
-            {state === 'subscribed' ? 'Notificações ativadas neste aparelho' : 'Receba as novidades da Loja 3D no celular'}
+            {state === 'subscribed' ? 'Notificações ativadas neste aparelho' : 'Receba as novidades da Nossa Loja Exclusiva para Membros no celular'}
           </p>
           <p className="mt-1 text-xs sm:text-[13px] text-neutral-300 leading-snug">
             {state === 'subscribed'
-              ? 'Você vai receber um aviso sempre que sair modelo novo, coleção nova ou oferta na Loja 3D.'
-              : 'Lançamentos de modelos, coleções novas e ofertas da Loja 3D chegam direto na tela do seu celular.'}
+              ? 'Você vai receber um aviso sempre que sair modelo novo, coleção nova ou oferta na Nossa Loja Exclusiva para Membros.'
+              : 'Lançamentos de modelos, coleções novas e ofertas da Nossa Loja Exclusiva para Membros chegam direto na tela do seu celular.'}
           </p>
 
           {state === 'default' && (
@@ -208,7 +208,7 @@ export const PushOptIn: React.FC<PushOptInProps> = ({ user, variant = 'card' }) 
                 type="button"
                 onClick={activate}
                 disabled={busy}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#ff6a00] hover:bg-[#ff7d1f] disabled:opacity-60 text-white text-sm font-black cursor-pointer shadow-[0_8px_20px_-8px_rgba(255,106,0,.9)]"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neon hover:bg-[#ff7d1f] disabled:opacity-60 text-black text-sm font-black cursor-pointer shadow-[0_8px_20px_-8px_rgba(255,106,0,.9)]"
               >
                 {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <BellRing className="w-4 h-4" />}
                 Ativar notificações

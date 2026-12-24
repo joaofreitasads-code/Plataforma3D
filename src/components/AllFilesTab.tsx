@@ -183,18 +183,18 @@ export const AllFilesTab: React.FC<AllFilesTabProps> = ({
   return (
     <div className="space-y-6 text-left max-w-7xl w-full mx-auto select-none">
       {/* 1. Header Hero Banner - Estilo Área de Membros Preto e Laranja */}
-      <div className="bg-[#13151a] border-2 border-[#ff6600] rounded-3xl p-5 sm:p-7 shadow-2xl space-y-4 text-left relative overflow-hidden">
+      <div className="bg-panel border-2 border-neon rounded-3xl p-5 sm:p-7 shadow-2xl space-y-4 text-left relative overflow-hidden">
         {/* Subtle orange ambient glow in background */}
-        <div className="absolute -right-20 -top-20 w-80 h-80 bg-[#ff6600]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -right-20 -top-20 w-80 h-80 bg-neon/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
           <div className="space-y-1.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ff6600]/20 border border-[#ff6600]/50 text-[#ff6600] text-xs font-black uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon/20 border border-neon/50 text-neon text-xs font-black uppercase tracking-wider">
               <Folder className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>BIBLIOTECA COMPLETA DE ARQUIVOS VIP</span>
             </div>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white uppercase font-sans leading-tight">
-              TODOS OS <span className="text-[#ff6600]">ARQUIVOS</span> & PASTAS STL
+              TODOS OS <span className="text-neon">ARQUIVOS</span> & PASTAS STL
             </h1>
             <p className="text-neutral-300 text-xs sm:text-sm font-medium leading-relaxed">
               Explore o acervo completo de arquivos STL e 3MF organizados por coleções e categorias. Acesse diretamente a pasta oficial no Google Drive ou baixe individualmente cada modelo com os cards em laranja.
@@ -206,7 +206,7 @@ export const AllFilesTab: React.FC<AllFilesTabProps> = ({
               href={VIP_DRIVE_MAIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-[#ff6600] via-[#ea580c] to-[#f59e0b] hover:brightness-110 active:scale-95 text-white text-xs font-black uppercase tracking-wider transition shadow-lg shadow-[#ff6600]/30 flex items-center justify-center gap-2.5 cursor-pointer select-none"
+              className="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-neon to-lime-400 hover:brightness-110 active:scale-95 text-black text-xs font-black uppercase tracking-wider transition shadow-lg shadow-neon/30 flex items-center justify-center gap-2.5 cursor-pointer select-none"
             >
               <HardDrive className="w-4 h-4 stroke-[2.5]" />
               <span>ABRIR DRIVE VIP (RAIZ)</span>
@@ -229,7 +229,7 @@ export const AllFilesTab: React.FC<AllFilesTabProps> = ({
               }
             }}
             placeholder="Pesquisar arquivos por nome, coleção, categoria ou formato STL..."
-            className="w-full bg-white text-neutral-900 text-sm sm:text-base pl-12 pr-12 py-3.5 sm:py-4 rounded-2xl border border-neutral-300 focus:border-[#ff6600] focus:ring-4 focus:ring-[#ff6600]/25 outline-none transition placeholder:text-neutral-400 font-bold shadow-md"
+            className="w-full bg-white text-neutral-900 text-sm sm:text-base pl-12 pr-12 py-3.5 sm:py-4 rounded-2xl border border-neutral-300 focus:border-neon focus:ring-4 focus:ring-neon/25 outline-none transition placeholder:text-neutral-400 font-bold shadow-md"
           />
           {searchQuery && (
             <button
@@ -260,8 +260,8 @@ export const AllFilesTab: React.FC<AllFilesTabProps> = ({
                   }}
                   className={`px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider shrink-0 transition-all cursor-pointer select-none flex items-center gap-2 ${
                     isSelected
-                      ? 'bg-[#ff6600] text-white shadow-lg shadow-[#ff6600]/40 ring-2 ring-[#ff6600]'
-                      : 'bg-[#181a20] hover:bg-[#22252e] text-neutral-300 hover:text-white border border-[#262933]'
+                      ? 'bg-neon text-black shadow-lg shadow-neon/40 ring-2 ring-neon'
+                      : 'bg-panel hover:bg-raised text-neutral-300 hover:text-white border border-edge'
                   }`}
                 >
                   <span>{cat.label}</span>
@@ -273,7 +273,7 @@ export const AllFilesTab: React.FC<AllFilesTabProps> = ({
       </div>
 
       {/* 4. Barra de Modos de Visualização & Ordenação */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-bold pt-1 border-b border-[#1e2129] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-bold pt-1 border-b border-raised pb-4">
         {/* Left: View Mode Buttons (Por Seções vs Grade Completa) */}
         <div className="flex items-center gap-2">
           <span className="text-neutral-400 text-[11px] font-mono uppercase mr-1">Visualização:</span>
@@ -285,8 +285,8 @@ export const AllFilesTab: React.FC<AllFilesTabProps> = ({
             }}
             className={`px-3 py-1.5 rounded-xl font-black uppercase text-xs flex items-center gap-1.5 transition cursor-pointer ${
               viewMode === 'sections'
-                ? 'bg-[#ff6600] text-white shadow-md shadow-[#ff6600]/30'
-                : 'bg-[#13151a] text-neutral-400 hover:text-white border border-[#262933]'
+                ? 'bg-neon text-black shadow-md shadow-neon/30'
+                : 'bg-panel text-neutral-400 hover:text-white border border-edge'
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
@@ -298,8 +298,8 @@ export const AllFilesTab: React.FC<AllFilesTabProps> = ({
             onClick={() => setViewMode('grid')}
             className={`px-3 py-1.5 rounded-xl font-black uppercase text-xs flex items-center gap-1.5 transition cursor-pointer ${
               viewMode === 'grid'
-                ? 'bg-[#ff6600] text-white shadow-md shadow-[#ff6600]/30'
-                : 'bg-[#13151a] text-neutral-400 hover:text-white border border-[#262933]'
+                ? 'bg-neon text-black shadow-md shadow-neon/30'
+                : 'bg-panel text-neutral-400 hover:text-white border border-edge'
             }`}
           >
             <Grid className="w-3.5 h-3.5" />
@@ -318,7 +318,7 @@ export const AllFilesTab: React.FC<AllFilesTabProps> = ({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="bg-[#13151a] border border-[#262933] text-white text-xs font-bold rounded-xl px-3 py-1.5 outline-none focus:border-[#ff6600] cursor-pointer"
+              className="bg-panel border border-edge text-white text-xs font-bold rounded-xl px-3 py-1.5 outline-none focus:border-neon cursor-pointer"
             >
               <option value="recent">Mais Recentes</option>
               <option value="name">Nome (A - Z)</option>
@@ -334,10 +334,10 @@ export const AllFilesTab: React.FC<AllFilesTabProps> = ({
         <div className="space-y-10">
           {curatedSections.map((sec) => (
             <section key={sec.id} className="space-y-4">
-              <div className="flex items-end justify-between border-b border-[#1e2129] pb-3">
+              <div className="flex items-end justify-between border-b border-raised pb-3">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#ff6600]" />
+                    <span className="w-2 h-2 rounded-full bg-neon" />
                     <h2 className="text-lg sm:text-xl font-black text-white uppercase tracking-tight font-sans">
                       {sec.title}
                     </h2>
@@ -350,7 +350,7 @@ export const AllFilesTab: React.FC<AllFilesTabProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSelectSection(sec.id)}
-                  className="px-3 py-1.5 rounded-lg bg-[#181a20] hover:bg-[#ff6600] text-neutral-300 hover:text-white border border-[#262933] hover:border-[#ff6600] text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shrink-0"
+                  className="px-3 py-1.5 rounded-lg bg-panel hover:bg-neon text-neutral-300 hover:text-black border border-edge hover:border-neon text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shrink-0"
                 >
                   <span>Ver todos ({sec.models.length})</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -381,7 +381,7 @@ export const AllFilesTab: React.FC<AllFilesTabProps> = ({
       {(viewMode === 'grid' || deferredSearch.trim() !== '' || selectedCategory !== 'all') && (
         <>
           {filteredModels.length === 0 ? (
-            <div className="p-16 text-center border-2 border-[#262933] rounded-3xl bg-[#13151a] space-y-4">
+            <div className="p-16 text-center border-2 border-edge rounded-3xl bg-panel space-y-4">
               <Box className="w-12 h-12 text-neutral-600 mx-auto" />
               <div className="space-y-1">
                 <p className="text-white text-base font-black">Nenhum arquivo encontrado</p>
@@ -392,7 +392,7 @@ export const AllFilesTab: React.FC<AllFilesTabProps> = ({
                   setSearchQuery('');
                   setSelectedCategory('all');
                 }}
-                className="px-5 py-2.5 bg-[#ff6600] hover:bg-[#ea580c] text-white text-xs font-black uppercase rounded-xl transition cursor-pointer shadow-md shadow-[#ff6600]/25"
+                className="px-5 py-2.5 bg-neon hover:bg-lime-300 text-black text-xs font-black uppercase rounded-xl transition cursor-pointer shadow-md shadow-neon/25"
               >
                 Ver Todos os Arquivos
               </button>
@@ -425,10 +425,10 @@ export const AllFilesTab: React.FC<AllFilesTabProps> = ({
                   <button
                     type="button"
                     onClick={() => setVisibleCount(prev => prev + 36)}
-                    className="px-8 py-3.5 bg-[#13151a] hover:bg-[#181a20] text-white border-2 border-[#ff6600] hover:border-[#ff8833] text-xs font-black uppercase tracking-wider rounded-2xl transition-all shadow-md shadow-[#ff6600]/20 cursor-pointer active:scale-95 flex items-center justify-center gap-2 mx-auto"
+                    className="px-8 py-3.5 bg-panel hover:bg-panel text-white border-2 border-neon hover:border-[#ff8833] text-xs font-black uppercase tracking-wider rounded-2xl transition-all shadow-md shadow-neon/20 cursor-pointer active:scale-95 flex items-center justify-center gap-2 mx-auto"
                   >
                     <span>Carregar Mais Arquivos</span>
-                    <span className="text-[#ff6600] font-bold">↓</span>
+                    <span className="text-neon font-bold">↓</span>
                   </button>
                 </div>
               )}

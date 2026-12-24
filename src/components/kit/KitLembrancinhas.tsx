@@ -1,6 +1,6 @@
 import React from 'react';
 import { Check, ExternalLink, Lock, LockOpen, Mail } from 'lucide-react';
-import { DIGITAL_PRODUCTS } from '../../data/digitalProducts';
+import { DIGITAL_PRODUCTS, STORE_NAME } from '../../data/digitalProducts';
 
 /**
  * Vitrine da Loja 3D. Não consulta banco nem verifica compra:
@@ -10,8 +10,8 @@ export const FerramentasVitrine: React.FC = () => {
   const single = DIGITAL_PRODUCTS.length === 1;
   return (
   <div className="space-y-6">
-    <div className="rounded-3xl border border-[#c9a227]/40 bg-gradient-to-br from-[#1b1408] via-[#12151e] to-[#0d0f14] p-5 sm:p-7 space-y-2">
-      <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Loja 3D</h2>
+    <div className="rounded-3xl border border-neon/40 bg-gradient-to-br from-forest via-panel to-ink p-5 sm:p-7 space-y-2">
+      <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">{STORE_NAME}</h2>
       <p className="text-sm text-neutral-300 max-w-3xl">
         Materiais prontos para vender mais e com cara de loja profissional. Compra uma vez e usa para sempre.
       </p>
@@ -19,7 +19,7 @@ export const FerramentasVitrine: React.FC = () => {
 
     <div className={single ? 'grid grid-cols-1 gap-4' : 'grid grid-cols-1 md:grid-cols-2 gap-5'}>
       {DIGITAL_PRODUCTS.map((p) => (
-        <article key={p.id} className={`rounded-2xl bg-[#11141c] border border-[#222736] overflow-hidden ${single ? 'grid grid-cols-1 lg:grid-cols-2' : 'flex flex-col'}`}>
+        <article key={p.id} className={`rounded-2xl bg-panel border border-edge overflow-hidden ${single ? 'grid grid-cols-1 lg:grid-cols-2' : 'flex flex-col'}`}>
           <div className={`relative ${single ? 'bg-[#e6dfd3] flex items-center' : ''}`}>
             {p.unlocked ? (
               <a href={p.checkoutUrl} target="_blank" rel="noopener noreferrer" className="group block relative" aria-label={`Acessar ${p.title}`}>
@@ -27,7 +27,7 @@ export const FerramentasVitrine: React.FC = () => {
                   src={p.cover}
                   alt={p.title}
                   loading="lazy"
-                  className={`w-full aspect-[16/10] bg-[#020617] ${p.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`}
+                  className={`w-full aspect-[16/10] bg-panel ${p.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`}
                 />
                 <span className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <span className="w-14 h-14 rounded-full bg-emerald-500 border-2 border-white/80 flex items-center justify-center shadow-[0_0_24px_rgba(16,185,129,0.8)] group-hover:scale-110 transition">
@@ -41,27 +41,27 @@ export const FerramentasVitrine: React.FC = () => {
                   src={p.cover}
                   alt={p.title}
                   loading="lazy"
-                  className={`w-full aspect-[16/10] bg-[#020617] ${p.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`}
+                  className={`w-full aspect-[16/10] bg-panel ${p.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`}
                 />
                 <span className="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition flex items-center justify-center">
-                  <span className="w-16 h-16 rounded-full bg-black/75 border-2 border-[#facc15] flex items-center justify-center shadow-[0_0_30px_rgba(250,204,21,0.45)] group-hover:scale-110 transition">
-                    <Lock className="w-7 h-7 text-[#facc15]" />
+                  <span className="w-16 h-16 rounded-full bg-black/75 border-2 border-neon flex items-center justify-center shadow-[0_0_30px_rgba(57,255,20,0.45)] group-hover:scale-110 transition">
+                    <Lock className="w-7 h-7 text-neon" />
                   </span>
                 </span>
               </a>
             ) : p.salesUrl ? (
               <a href={p.salesUrl} target="_blank" rel="noopener" className="block" aria-label={`Conhecer ${p.title}`}>
-                <img src={p.cover} alt={p.title} loading="lazy" className={`w-full aspect-[16/10] bg-[#0d0f14] ${p.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`} />
+                <img src={p.cover} alt={p.title} loading="lazy" className={`w-full aspect-[16/10] bg-ink ${p.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`} />
               </a>
             ) : (
-              <img src={p.cover} alt={p.title} loading="lazy" className={`w-full aspect-[16/10] bg-[#0d0f14] ${p.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`} />
+              <img src={p.cover} alt={p.title} loading="lazy" className={`w-full aspect-[16/10] bg-ink ${p.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`} />
             )}
             {p.unlocked ? (
               <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-emerald-500/90 border border-emerald-300 text-white text-[10px] font-black uppercase flex items-center gap-1 pointer-events-none">
                 <LockOpen className="w-3 h-3" /> Liberado para você
               </span>
             ) : (
-              <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-[#facc15]/60 text-[#facc15] text-[10px] font-black uppercase flex items-center gap-1 pointer-events-none">
+              <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-neon/60 text-neon text-[10px] font-black uppercase flex items-center gap-1 pointer-events-none">
                 <Lock className="w-3 h-3" /> {p.price || 'Bloqueado'}
               </span>
             )}
@@ -81,7 +81,7 @@ export const FerramentasVitrine: React.FC = () => {
                 href={p.checkoutUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-black uppercase flex items-center justify-center gap-2"
+                className="py-3 rounded-xl bg-neon hover:bg-lime-300 text-black text-sm font-black uppercase flex items-center justify-center gap-2"
               >
                 <LockOpen className="w-4 h-4" /> Acessar aplicativos <ExternalLink className="w-4 h-4" />
               </a>
@@ -90,7 +90,7 @@ export const FerramentasVitrine: React.FC = () => {
                 href={p.salesUrl}
                 target="_blank"
                 rel="noopener"
-                className="py-3 rounded-xl bg-gradient-to-r from-[#facc15] to-[#fb923c] hover:brightness-110 text-black text-sm font-black uppercase flex items-center justify-center gap-2"
+                className="py-3 rounded-xl bg-gradient-to-r from-neon to-lime-400 hover:brightness-110 text-black text-sm font-black uppercase flex items-center justify-center gap-2"
               >
                 Conhecer o método • {p.price} <ExternalLink className="w-4 h-4" />
               </a>
@@ -99,7 +99,7 @@ export const FerramentasVitrine: React.FC = () => {
                 href={p.checkoutUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-3 rounded-xl bg-[#facc15] hover:bg-[#fde047] text-black text-sm font-black uppercase flex items-center justify-center gap-2"
+                className="py-3 rounded-xl bg-neon hover:bg-lime-300 text-black text-sm font-black uppercase flex items-center justify-center gap-2"
               >
                 {p.locked ? (
                   <>
@@ -112,7 +112,7 @@ export const FerramentasVitrine: React.FC = () => {
                 )}
               </a>
             ) : (
-              <span className="py-3 rounded-xl bg-[#2a2f40] text-neutral-300 text-sm font-black uppercase text-center">Lançamento em breve • {p.price}</span>
+              <span className="py-3 rounded-xl bg-edge text-neutral-300 text-sm font-black uppercase text-center">Lançamento em breve • {p.price}</span>
             )}
           </div>
         </article>

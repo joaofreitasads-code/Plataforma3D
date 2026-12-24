@@ -205,15 +205,15 @@ const ModelCardComponent: React.FC<ModelCardProps> = ({
           onOpenDetails(model);
         }
       }}
-      className="group rounded-2xl overflow-hidden cursor-pointer transition-colors duration-150 flex flex-col justify-between text-left bg-[#141720] hover:bg-[#181c27] border border-[#202534] hover:border-[#ff5500]/60 hover:shadow-[0_12px_28px_rgba(0,0,0,0.6)] relative select-none [content-visibility:auto] [contain-intrinsic-size:1px_330px] [contain:layout_style]"
+      className="group rounded-2xl overflow-hidden cursor-pointer transition-colors duration-150 flex flex-col justify-between text-left bg-panel hover:bg-raised border border-edge hover:border-neon/60 hover:shadow-[0_12px_28px_rgba(0,0,0,0.6)] relative select-none [content-visibility:auto] [contain-intrinsic-size:1px_330px] [contain:layout_style]"
     >
       {model.isNew && (
-        <div className="w-full shrink-0 bg-[#ff650f] text-center text-[10px] leading-[18px] font-black tracking-[0.18em] text-[#17100c]">
+        <div className="w-full shrink-0 bg-neon text-center text-[10px] leading-[18px] font-black tracking-[0.18em] text-[#17100c]">
           NOVOS
         </div>
       )}
       {/* Top Image Container with Studio Wooden Table Background */}
-      <div className="w-full aspect-square relative overflow-hidden bg-[#0d0f14] group/image select-none">
+      <div className="w-full aspect-square relative overflow-hidden bg-ink group/image select-none">
         {(isCutoutOrSvg || !hasPhoto) && (
           <ResilientImg
             rawSrc={model.imageUrl?.startsWith("/modelos/colecionaveis/") && model.imageUrl.endsWith(".png") ? "/modelos/mesa.png" : "/model_card_bg.webp"}
@@ -256,7 +256,7 @@ const ModelCardComponent: React.FC<ModelCardProps> = ({
 
         {/* VIP Badge for VIP Checkout only */}
         {isVipCheckout && (
-          <div className="absolute top-2.5 left-2.5 z-20 bg-[#ff5500] text-white font-black text-[10px] px-2 py-0.5 rounded-md flex items-center gap-1 shadow-md uppercase tracking-wider pointer-events-none">
+          <div className="absolute top-2.5 left-2.5 z-20 bg-neon text-black font-black text-[10px] px-2 py-0.5 rounded-md flex items-center gap-1 shadow-md uppercase tracking-wider pointer-events-none">
             <Lock className="w-3 h-3 stroke-[2.5]" />
             <span>ACESSO VIP</span>
           </div>
@@ -271,7 +271,7 @@ const ModelCardComponent: React.FC<ModelCardProps> = ({
           }}
           className={`absolute top-2.5 left-2.5 w-7 h-7 rounded-full transition-all z-20 flex items-center justify-center ${
             isFavorite
-              ? 'bg-[#ff5500] text-white shadow-md scale-105'
+              ? 'bg-neon text-black shadow-md scale-105'
               : 'bg-black/65 hover:bg-black/85 text-white/90 hover:text-white border border-white/15'
           }`}
           title={isFavorite ? "Remover dos favoritos" : "Salvar nos favoritos"}
@@ -281,7 +281,7 @@ const ModelCardComponent: React.FC<ModelCardProps> = ({
         </button>
 
         {/* Bottom-Left: Format / Badge Pill */}
-        <div className="absolute bottom-2.5 left-2.5 z-20 bg-black/80 text-[#38bdf8] text-[10px] font-bold px-2 py-0.5 rounded-md border border-[#0284c7]/40 pointer-events-none shadow-sm">
+        <div className="absolute bottom-2.5 left-2.5 z-20 bg-black/80 text-neon text-[10px] font-bold px-2 py-0.5 rounded-md border border-neon/40 pointer-events-none shadow-sm">
           {model.badge || badgeText}
         </div>
 
@@ -309,10 +309,10 @@ const ModelCardComponent: React.FC<ModelCardProps> = ({
       </div>
 
       {/* Card Body */}
-      <div className="p-3.5 flex flex-col justify-between flex-1 gap-2.5 bg-[#141720]">
+      <div className="p-3.5 flex flex-col justify-between flex-1 gap-2.5 bg-panel">
         <div className="space-y-1">
           <h3
-            className="text-sm font-bold text-white group-hover:text-[#ff5500] transition-colors line-clamp-2 leading-snug"
+            className="text-sm font-bold text-white group-hover:text-neon transition-colors line-clamp-2 leading-snug"
             title={model.title}
           >
             {model.title}
@@ -326,17 +326,17 @@ const ModelCardComponent: React.FC<ModelCardProps> = ({
           </div>
 
           <div className="pt-0.5">
-            <span className="inline-block bg-[#0f2438] text-[#38bdf8] text-[10px] font-semibold px-2 py-0.5 rounded-md border border-[#0284c7]/30">
+            <span className="inline-block bg-forest text-neon text-[10px] font-semibold px-2 py-0.5 rounded-md border border-neon/30">
               {model.scale || model.dimensions || 'Escala 1:10'}
             </span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-[#1e2330] text-xs">
+        <div className="flex items-center justify-between pt-2 border-t border-edge text-xs">
           <button
             type="button"
             onClick={handleAccessFolder}
-            className="text-[#ff5500] hover:text-[#ff7733] font-bold tracking-wide uppercase flex items-center gap-1 transition-colors cursor-pointer text-[11px]"
+            className="text-neon hover:text-neon font-bold tracking-wide uppercase flex items-center gap-1 transition-colors cursor-pointer text-[11px]"
           >
             <span>{model.driveUrl === '#' ? 'EM BREVE' : model.driveUrl?.startsWith('/') ? 'BAIXAR ARQUIVO' : 'BAIXAR NO DRIVE'}</span>
             <span className="text-sm">→</span>
