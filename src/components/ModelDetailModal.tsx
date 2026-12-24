@@ -1,3 +1,5 @@
+import { archiveFormat, fileDownload, modelDownload } from '../utils/modelDownload';
+import { ArchiveAccess } from './ArchiveAccess';
 import React, { useState, useEffect, useRef } from 'react';
 import { X, ExternalLink, Download, Heart, Box, ChevronLeft, ChevronRight, Images, Lock } from 'lucide-react';
 import { ModelItem, VIP_DRIVE_MAIN_URL } from '../data/catalogMeta';
@@ -93,6 +95,7 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
   }, [isOpen, currentSrc, activeBlobUrl]);
 
   if (!isOpen || !model) return null;
+  const format = archiveFormat(model);
 
   const isVipCheckout = model.id === 'produto-vip-vitalicio-cadeado';
   const hasPhoto = Boolean(displaySrc && !imageError);
@@ -154,7 +157,7 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
   const handleOpenDrive = () => {
     if (model.driveUrl === '#') return;
     if (onRecordDownload) onRecordDownload(model);
-    window.open(model.driveUrl || VIP_DRIVE_MAIN_URL, '_blank', 'noopener,noreferrer');
+    window.open(modelDownload(model) || VIP_DRIVE_MAIN_URL, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -346,7 +349,7 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
                 </p>
               )}
 
-              {/* Technical Specifications */}
+              {Boolean(model.printTimeHours || model.weightGrams || model.suggestedPrice || model.infill || model.walls || model.amsSupport !== undefined) && (
               <div className="p-3.5 rounded-xl bg-black border border-raised space-y-2.5 text-xs">
                 <span className="text-white font-extrabold uppercase tracking-wider block text-[10px]">
                   Ficha Técnica da Impressão 3D
@@ -393,8 +396,9 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
                 </div>
               </div>
 
+              )}
               {/* STL & 3MF Files List */}
-              {model.stlFiles && model.stlFiles.length > 0 && (
+              {!format && model.stlFiles && model.stlFiles.length > 0 && (
                 <div className="p-3 rounded-xl bg-ink border border-edge space-y-2">
                   <div className="flex items-center justify-between text-[11px] font-bold text-neutral-400">
                     <span className="text-white uppercase tracking-wider flex items-center gap-1.5 font-mono text-[10px]">
@@ -407,7 +411,7 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
                     {model.stlFiles.map((file, idx) => (
                       <a
                         key={idx}
-                        href={file.url}
+                        href={fileDownload(file.url)}
                         download={file.name}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -431,7 +435,7 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
                 </div>
               )}
 
-              {/* Direct Actions (Black & Orange Primary Button) */}
+              {format ? <ArchiveAccess key={model.id} model={model} format={format} record={onRecordDownload} /> : (
               <div className="space-y-2.5 pt-2">
                 <button
                   type="button"
@@ -444,9 +448,10 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
                 >
                   {isVipCheckout && <Lock className="w-4 h-4 stroke-[2.5]" />}
                   <ExternalLink className="w-4 h-4 stroke-[2.5]" />
-                  <span>{isVipCheckout ? 'ACESSAR PRODUTO' : model.driveUrl === '#' ? 'DOWNLOAD EM BREVE' : model.driveUrl?.startsWith('/') ? 'BAIXAR ARQUIVO STL' : model.driveUrl?.includes('/file/d/') ? 'ACESSAR ARQUIVO NO GOOGLE DRIVE' : 'ACESSAR PASTA NO GOOGLE DRIVE'}</span>
+                  <span>{isVipCheckout ? 'ACESSAR PRODUTO' : model.driveUrl === '#' ? 'DOWNLOAD EM BREVE' : model.driveUrl?.startsWith('/') ? 'BAIXAR ARQUIVO STL' : model.driveUrl?.includes('/file/d/') ? 'BAIXAR ARQUIVO' : 'ACESSAR PASTA NO GOOGLE DRIVE'}</span>
                 </button>
               </div>
+              )}
             </div>
           </div>
         </div>

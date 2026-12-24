@@ -1,3 +1,4 @@
+import { archiveFormat, modelDownload } from '../utils/modelDownload';
 import React from 'react';
 import { Download, ExternalLink, HardDrive, Trash2, Box } from 'lucide-react';
 import { ModelItem, VIP_DRIVE_MAIN_URL } from '../data/catalogMeta';
@@ -120,23 +121,24 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
-                  onClick={() => onReDownload(model)}
+                  onClick={() => { onReDownload(model); window.open(modelDownload(model) || VIP_DRIVE_MAIN_URL, '_blank', 'noopener,noreferrer'); }}
                   className="px-3.5 py-2.5 bg-raised hover:bg-edge text-white font-mono font-bold text-xs uppercase rounded-xl border border-edge hover:border-neon transition flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
                   <Download className="w-3.5 h-3.5 stroke-[2.5]" />
                   <span>Baixar Novamente</span>
                 </button>
 
-                <a
-                  href={model.driveUrl || VIP_DRIVE_MAIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3.5 py-2.5 bg-neon hover:bg-lime-300 active:bg-lime-400 text-black font-mono font-black text-xs uppercase rounded-xl transition flex items-center gap-1.5 shadow-md shadow-neon/25"
-                  title="Acessar pasta no Drive"
-                >
-                  <ExternalLink className="w-3.5 h-3.5 stroke-[2.5]" />
-                  <span>Acessar Pasta</span>
-                </a>
+                {archiveFormat(model) ? (
+                  <button type="button" onClick={() => onOpenModel(model)}
+                    className="rounded-xl bg-neon px-3 py-2.5 text-xs font-bold text-black">
+                    Extrair peças
+                  </button>
+                ) : (
+                  <a href={model.driveUrl || VIP_DRIVE_MAIN_URL} target="_blank" rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 rounded-xl bg-neon px-3 py-2.5 text-xs font-bold text-black">
+                    <ExternalLink className="size-4" /> Abrir Drive
+                  </a>
+                )}
               </div>
             </div>
           ))}

@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
@@ -8,6 +9,22 @@ export default defineConfig(() => {
   return {
     plugins: [
       react(),
+      {
+        name: "archive-assets",
+        // The worker loads the WASM binary relative to its own URL.
+        buildStart() {
+          for (const name of ["worker-bundle.js", "libarchive.wasm"]) {
+            this.emitFile({ type: "asset", fileName: "extractor/" + name, source: fs.readFileSync(path.resolve("node_modules/libarchive.js/dist", name)) });
+          }
+        },
+        configureServer(server) {
+          server.middlewares.use("/extractor", (req, res, next) => {
+            if (req.url !== "/worker-bundle.js" && req.url !== "/libarchive.wasm") return next();
+            res.setHeader("Content-Type", req.url.endsWith(".js") ? "text/javascript" : "application/wasm");
+            fs.createReadStream("node_modules/libarchive.js/dist" + req.url).pipe(res);
+          });
+        },
+      },
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',

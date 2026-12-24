@@ -1,3 +1,4 @@
+import { archiveFormat, modelDownload } from '../utils/modelDownload';
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, Lock } from 'lucide-react';
 import { ModelItem, VIP_DRIVE_MAIN_URL } from '../data/catalogMeta';
@@ -175,9 +176,10 @@ const ModelCardComponent: React.FC<ModelCardProps> = ({
   const handleAccessFolder = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
     if (model.driveUrl === '#') return;
+    if (archiveFormat(model)) return onOpenDetails(model);
     if (onDirectDownload) onDirectDownload(model);
-    window.open(model.driveUrl || VIP_DRIVE_MAIN_URL, '_blank', 'noopener,noreferrer');
-  }, [onDirectDownload, model]);
+    window.open(modelDownload(model) || VIP_DRIVE_MAIN_URL, '_blank', 'noopener,noreferrer');
+  }, [onDirectDownload, onOpenDetails, model]);
 
   const isVipCheckout = model.id === 'produto-vip-vitalicio-cadeado';
   const hasPhoto = Boolean(displaySrc && !imageError);
@@ -338,7 +340,7 @@ const ModelCardComponent: React.FC<ModelCardProps> = ({
             onClick={handleAccessFolder}
             className="text-neon hover:text-neon font-bold tracking-wide uppercase flex items-center gap-1 transition-colors cursor-pointer text-[11px]"
           >
-            <span>{model.driveUrl === '#' ? 'EM BREVE' : model.driveUrl?.startsWith('/') ? 'BAIXAR ARQUIVO' : 'BAIXAR NO DRIVE'}</span>
+            <span>{model.driveUrl === '#' ? 'EM BREVE' : archiveFormat(model) ? 'BAIXAR E EXTRAIR' : model.driveUrl?.startsWith('/') ? 'BAIXAR ARQUIVO' : 'BAIXAR NO DRIVE'}</span>
             <span className="text-sm">→</span>
           </button>
 
