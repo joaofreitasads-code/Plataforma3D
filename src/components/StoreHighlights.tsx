@@ -1,22 +1,14 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight, Lock, Store } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Store } from 'lucide-react';
 import { DIGITAL_PRODUCTS } from '../data/digitalProducts';
 
-const dashboard = {
-  id: 'dashboard',
-  title: 'Dashboard Financeiro 3D',
-  href: 'https://gestao3d-coral.vercel.app/',
-  cover: '',
-  action: 'Desbloquear',
-};
-
-const products = [dashboard, ...DIGITAL_PRODUCTS.map(product => ({
+const products = DIGITAL_PRODUCTS.map(product => ({
   id: product.id,
   title: product.title,
   href: product.salesUrl || product.checkoutUrl,
   cover: product.cover,
   action: product.unlocked ? 'Acessar' : product.locked ? 'Desbloquear' : product.price || 'Conhecer',
-}))];
+}));
 
 export function StoreHighlights({ onOpenStore }: { onOpenStore: () => void }) {
   return (
@@ -30,28 +22,17 @@ export function StoreHighlights({ onOpenStore }: { onOpenStore: () => void }) {
           Ver loja completa <ArrowRight size={15} />
         </button>
       </div>
-      <div className="grid grid-cols-2 gap-2 @[580px]:grid-cols-4 @[580px]:gap-3 @[1050px]:grid-cols-8">
+      <div className="grid grid-cols-2 gap-2 @[580px]:grid-cols-4 @[580px]:gap-3 @[1050px]:grid-cols-7">
         {products.map(product => (
           <a key={product.id} href={product.href || undefined} target="_blank" rel="noopener noreferrer"
-            className="group flex min-w-0 flex-col gap-2 overflow-hidden rounded-xl border border-white/10 bg-[#151922] p-2 transition-colors first:border-emerald-400/40 first:bg-[#0d2424] hover:border-orange-400 focus-visible:outline-orange-400">
-            {product.cover ? (
-              <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-lg bg-black/30">
-                <div className="absolute inset-0 bg-cover bg-center opacity-45 blur-md" style={{ backgroundImage: `url("${product.cover}")` }} />
-                <img src={product.cover} alt="" className="absolute inset-0 size-full object-contain" />
-              </div>
-            ) : (
-              <div className="relative flex aspect-square w-full shrink-0 items-end justify-center gap-1 rounded-lg bg-gradient-to-t from-emerald-600/20 to-black/30 p-1 @[580px]:p-2">
-                {[23, 41, 35, 60, 50, 74, 65, 94].map(height => (
-                  <span key={height} className="max-w-5 flex-1 rounded-t-sm bg-gradient-to-t from-emerald-600 to-teal-300" style={{ height: height + '%' }} />
-                ))}
-                <span className="absolute inset-0 grid place-items-center">
-                  <Lock className="size-10 rounded-xl bg-amber-400 p-2 text-black shadow-lg" />
-                </span>
-              </div>
-            )}
+            className="flex min-w-0 flex-col gap-2 overflow-hidden rounded-xl border border-white/10 bg-[#151922] p-2 transition-colors hover:border-orange-400 focus-visible:outline-orange-400">
+            <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-lg bg-black/30">
+              <div className="absolute inset-0 bg-cover bg-center opacity-45 blur-md" style={{ backgroundImage: `url("${product.cover}")` }} />
+              <img src={product.cover} alt="" className="absolute inset-0 size-full object-contain" />
+            </div>
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
               <span className="text-[11px] font-bold leading-tight text-white [overflow-wrap:anywhere] @[580px]:text-xs">{product.title}</span>
-              <span className="mt-auto flex items-center justify-between text-[10px] font-bold text-orange-400 group-first:text-emerald-300 @[580px]:text-xs">
+              <span className="mt-auto flex items-center justify-between text-[10px] font-bold text-orange-400 @[580px]:text-xs">
                 {product.href ? product.action : 'Em breve'}
                 {product.href && <ArrowUpRight size={14} className="hidden @[580px]:block" />}
               </span>
