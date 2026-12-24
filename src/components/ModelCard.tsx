@@ -1,4 +1,4 @@
-import { archiveFormat, modelDownload } from '../utils/modelDownload';
+import { archiveFormat, hasModelAccess, isFolder, modelDownload } from '../utils/modelDownload';
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, Lock } from 'lucide-react';
 import { ModelItem, VIP_DRIVE_MAIN_URL } from '../data/catalogMeta';
@@ -340,13 +340,14 @@ const ModelCardComponent: React.FC<ModelCardProps> = ({
             onClick={handleAccessFolder}
             className="text-neon hover:text-neon font-bold tracking-wide uppercase flex items-center gap-1 transition-colors cursor-pointer text-[11px]"
           >
-            <span>{model.driveUrl === '#' ? 'EM BREVE' : archiveFormat(model) ? 'BAIXAR E EXTRAIR' : model.driveUrl?.startsWith('/') ? 'BAIXAR ARQUIVO' : 'BAIXAR NO DRIVE'}</span>
+            <span>{model.driveUrl === '#' ? 'EM BREVE' : archiveFormat(model) ? 'BAIXAR E EXTRAIR' : isVipCheckout ? 'ACESSAR' : isFolder(modelDownload(model)) ? 'ABRIR PASTA' : 'BAIXAR ARQUIVO'}</span>
             <span className="text-sm">→</span>
           </button>
 
-          <span className="text-neutral-400 hover:text-neutral-200 transition-colors text-xs font-normal">
-            Ver detalhes
-          </span>
+          <button type="button" className="cursor-pointer py-1 text-xs text-neutral-300 hover:text-neon"
+            onClick={event => { event.stopPropagation(); onOpenDetails(model); }}>
+            {hasModelAccess(model) && !archiveFormat(model) ? 'Extrair e ajuda' : 'Ver detalhes'}
+          </button>
         </div>
       </div>
     </article>

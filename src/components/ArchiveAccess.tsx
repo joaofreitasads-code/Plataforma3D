@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { proxy, wrap } from 'comlink';
 import type { ModelItem } from '../data/catalogMeta';
-import { modelDownload } from '../utils/modelDownload';
+import { isFolder, modelDownload } from '../utils/modelDownload';
 
 type Entry = { path: string; size: number; type: string };
 type Reader = {
@@ -14,8 +14,10 @@ const fallback = 'No computador, use o 7-Zip ou o Keka para extrair o pacote.';
 const extensions = /\.(stl|3mf|obj)$/i;
 
 export function ArchiveAccess({ model, format, record }: {
-  model: ModelItem; format: string; record?: (model: ModelItem) => void;
+  model: ModelItem; format?: string; record?: (model: ModelItem) => void;
 }) {
+  const url = modelDownload(model);
+  const folder = isFolder(url);
   const [status, setStatus] = useState('');
   const [links, setLinks] = useState<{ path: string; url: string }[]>([]);
   const cleanup = useRef(() => {});
@@ -84,10 +86,15 @@ export function ArchiveAccess({ model, format, record }: {
         <summary className="cursor-pointer font-semibold text-neon">▶ Passo a passo em vídeo · 2min12s</summary>
         <video controls playsInline preload="none" className="mt-2 max-h-[52vh] w-full rounded-lg" src="/guia-stl.mp4" aria-label="Como baixar e extrair os arquivos STL" />
       </details>
-      <a className="block rounded-lg bg-neon p-3 text-center font-bold text-black" href={modelDownload(model)}
+      <a className="block rounded-lg bg-neon p-3 text-center font-bold text-black" href={url}
         target="_blank" rel="noopener noreferrer" onClick={() => record?.(model)}>
-        1. Baixar pacote {format} {model.fileSize && `· ${model.fileSize}`}
+        1. {folder ? 'Abrir pasta no Drive' : format ? 'Baixar pacote ' + format : 'Baixar arquivo'} {model.fileSize && `· ${model.fileSize}`}
       </a>
+      {isFolder(model.driveUrl) && !folder && (
+        <a className="block text-center text-neon underline" href={model.driveUrl} target="_blank" rel="noopener noreferrer">Ver pasta completa no Drive</a>
+      )}
+      {folder && <p>Na pasta, baixe os arquivos desejados. Se houver várias peças, salve cada uma.</p>}
+      {!format && <p><b>Recebeu um STL, OBJ ou 3MF?</b> Abra direto no fatiador. Use a etapa 2 apenas para ZIP, RAR ou 7Z.</p>}
       <p>Se o Google pedir confirmação, confira o nome e toque em Baixar. No iPhone, salve em Arquivos → Downloads e volte aqui.</p>
       <label className="relative block cursor-pointer rounded-lg border border-neon p-3 text-center font-bold text-neon focus-within:ring-2">
         2. Selecionar pacote e extrair
@@ -103,12 +110,22 @@ export function ArchiveAccess({ model, format, record }: {
         <a key={url} href={url} download={path.split(/[\\/]/).pop()}
           className="block break-all rounded-lg bg-forest p-3 font-semibold text-neon">Salvar {path}</a>
       ))}
-      <p><b>3. Abra o STL no fatiador.</b> No computador, importe as peças no Bambu Studio, Cura ou PrusaSlicer. Selecione sua impressora e o material antes de fatiar.</p>
+      <details>
+        <summary className="cursor-pointer text-neon">Outra opção de extração online</summary>
+        <p className="mt-2">Escolha o formato para abrir o ezyZip em outra aba. Selecione o pacote no site e salve as peças. A Central 3D não envia seu arquivo nem o link do Drive.</p>
+        <div className="mt-2 flex gap-2">
+          {['ZIP', 'RAR', '7Z'].map(ext => (
+            <a key={ext} href={`https://www.ezyzip.com/descompactar-ficheiros-${ext.toLowerCase()}-online.html`}
+              target="_blank" rel="noopener noreferrer" className="flex-1 rounded-lg bg-forest py-3 text-center font-bold text-neon">{ext}</a>
+          ))}
+        </div>
+      </details>
+      <p><b>3. Abra o modelo no fatiador.</b> No computador, importe as peças no Bambu Studio, Cura ou PrusaSlicer. Selecione sua impressora e o material antes de fatiar.</p>
       <details>
         <summary className="cursor-pointer text-neon">Apareceu “tipo de arquivo incompatível”?</summary>
         <p className="mt-2">O Drive pode não mostrar a prévia. Abra esta página no Safari ou Chrome e use o botão 1. No app Drive, toque em ⋯ → Abrir em ou Enviar uma cópia → Salvar em Arquivos.</p>
         <p className="mt-2">Para pacotes grandes, use <a className="underline" href="https://www.7-zip.org/" target="_blank" rel="noopener noreferrer">7-Zip (Windows)</a> ou <a className="underline" href="https://www.keka.io/" target="_blank" rel="noopener noreferrer">Keka (Mac)</a>. Extraia para uma pasta e procure os arquivos .stl.</p>
-        <a className="mt-2 block underline" href={model.driveUrl} target="_blank" rel="noopener noreferrer">Abrir original no Drive</a>
+        {!isFolder(model.driveUrl) && model.driveUrl.startsWith("https://drive.google.com/") && <a className="mt-2 block underline" href={model.driveUrl} target="_blank" rel="noopener noreferrer">Abrir original no Drive</a>}
       </details>
     </section>
   );

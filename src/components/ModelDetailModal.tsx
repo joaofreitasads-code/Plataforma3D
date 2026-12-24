@@ -1,4 +1,4 @@
-import { archiveFormat, fileDownload, modelDownload } from '../utils/modelDownload';
+import { archiveFormat, fileDownload, hasModelAccess, modelDownload } from '../utils/modelDownload';
 import { ArchiveAccess } from './ArchiveAccess';
 import React, { useState, useEffect, useRef } from 'react';
 import { X, ExternalLink, Download, Heart, Box, ChevronLeft, ChevronRight, Images, Lock } from 'lucide-react';
@@ -435,7 +435,7 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
                 </div>
               )}
 
-              {format ? <ArchiveAccess key={model.id} model={model} format={format} record={onRecordDownload} /> : (
+              {hasModelAccess(model) ? <ArchiveAccess key={model.id} model={model} format={format} record={onRecordDownload} /> : (
               <div className="space-y-2.5 pt-2">
                 <button
                   type="button"

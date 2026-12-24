@@ -1,4 +1,4 @@
-import { archiveFormat, modelDownload } from '../utils/modelDownload';
+import { hasModelAccess, isFolder, modelDownload } from '../utils/modelDownload';
 import React from 'react';
 import { Download, ExternalLink, HardDrive, Trash2, Box } from 'lucide-react';
 import { ModelItem, VIP_DRIVE_MAIN_URL } from '../data/catalogMeta';
@@ -125,10 +125,10 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({
                   className="px-3.5 py-2.5 bg-raised hover:bg-edge text-white font-mono font-bold text-xs uppercase rounded-xl border border-edge hover:border-neon transition flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
                   <Download className="w-3.5 h-3.5 stroke-[2.5]" />
-                  <span>Baixar Novamente</span>
+                  <span>{isFolder(modelDownload(model)) ? 'Abrir pasta' : 'Baixar novamente'}</span>
                 </button>
 
-                {archiveFormat(model) ? (
+                {hasModelAccess(model) ? (
                   <button type="button" onClick={() => onOpenModel(model)}
                     className="rounded-xl bg-neon px-3 py-2.5 text-xs font-bold text-black">
                     Extrair peças
