@@ -211,7 +211,7 @@ const ModelCardComponent: React.FC<ModelCardProps> = ({
       <div className="w-full aspect-square relative overflow-hidden bg-[#0d0f14] group/image select-none">
         {(isCutoutOrSvg || !hasPhoto) && (
           <ResilientImg
-            rawSrc="/model_card_bg.webp"
+            rawSrc={model.imageUrl?.startsWith("/modelos/colecionaveis/") && model.imageUrl.endsWith(".png") ? "/modelos/mesa.png" : "/model_card_bg.webp"}
             externalFallback="https://i.imgur.com/dxozWx0.png"
             width={300}
             height={300}
@@ -225,7 +225,7 @@ const ModelCardComponent: React.FC<ModelCardProps> = ({
 
         {hasPhoto ? (
           <img
-            src={displaySrc}
+            src={displaySrc} data-figure={model.id}
             alt={model.title}
             width={300}
             height={300}

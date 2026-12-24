@@ -67,3 +67,23 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #ff6600;
 }
+
+/* Keep the transparent figures on the tabletop in both catalog views. */
+img[data-figure^="colecionavel-"][src*=".png"] {
+  padding: 10% 9% 15%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 4px 4px rgb(0 0 0 / 40%));
+}
+img[data-figure="colecionavel-clayface-chibi"] {
+  clip-path: polygon(0 0,100% 0,100% 100%,17% 100%,17% 65%,0 65%);
+}
+img[data-figure="colecionavel-capitao-patria-chibi"] {
+  clip-path: inset(0 0 0 32%);
+}
+img[data-figure="colecionavel-scooby-doo-chibi"] {
+  clip-path: polygon(0 0,100% 0,100% 100%,0 100%,0 82%,28% 82%,33% 73%,35% 73%,35% 70%,33% 66%,33% 60%,0 60%);
+}
+img[data-figure="colecionavel-fred-chibi"] {
+  padding: 6% 5% 10%;
+}

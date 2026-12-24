@@ -207,7 +207,7 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
               <div className="w-full aspect-square rounded-2xl overflow-hidden border border-[#262933] bg-[#0d0e12] flex items-center justify-center relative group/modalImage shadow-inner">
                 {/* Photorealistic Studio Wooden Table Background */}
                 <ResilientImg
-                  rawSrc="/model_card_bg.webp"
+                  rawSrc={model.imageUrl?.startsWith("/modelos/colecionaveis/") && model.imageUrl.endsWith(".png") ? "/modelos/mesa.png" : "/model_card_bg.webp"}
                   externalFallback="https://i.imgur.com/dxozWx0.png"
                   alt=""
                   aria-hidden="true"
@@ -219,7 +219,7 @@ export const ModelDetailModal: React.FC<ModelDetailModalProps> = ({
 
                 {hasPhoto ? (
                   <img
-                    src={displaySrc}
+                    src={displaySrc} data-figure={model.id}
                     alt={model.title}
                     referrerPolicy={displaySrc.startsWith('http') ? 'no-referrer' : undefined}
                     decoding="async"
