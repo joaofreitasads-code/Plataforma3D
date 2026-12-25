@@ -3,6 +3,10 @@ import type { ModelItem } from './catalogMeta';
 type Collectible = [slug: string, title: string, section: string, fileId: string | null, format: string | null, size: string | null, extension?: 'png' | 'jpg'];
 
 const latest: Collectible[] = [
+  ["sonic-mini", "Sonic Mini", "destaques-dashboard", "1VOKxZ2-WtBRNoeBK06ZV-aMYp3a5BLKX", "RAR", "372.2 MB", "png"],
+  ["shadow-mini", "Shadow Mini", "destaques-dashboard", "1ucoi374qrSOcn5ToVB0xJxIkrNFkN1Q4", "RAR", "377.5 MB", "png"],
+  ["cyclizar", "Cyclizar • Pokémon", "pokemon", "15Z16-ybmNak-2AGEZUkKIxpwhZp4EEfK", "RAR", "13.6 MB", "png"],
+  ["sneasler", "Sneasler • Pokémon", "pokemon", "1cqg_xhDlO204N9Bm1zR9sG3ZGAkBDDXG", "RAR", "6.8 MB", "png"],
   ["nobara-kugisaki", "Nobara Kugisaki • Jujutsu Kaisen", "destaques-dashboard", "1pCMFFrXkGuAG4uiDI1NJN3HdAkVFxKGk", "7Z", "58.2 MB", "png"],
   ["yuji-itadori", "Yuji Itadori • Jujutsu Kaisen", "destaques-dashboard", "1qAz-B5a9gPFutQ7PRQbtlOId4J2kQnhB", "7Z", "30.9 MB", "png"],
   ["krang-chibi", "Krang Chibi • Tartarugas Ninja", "destaques-dashboard", "1BhuIRrvznVOKteteSYYGPk8vgjI2Osdb", "ZIP", "173.1 MB", "png"],
