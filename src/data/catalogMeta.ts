@@ -233,7 +233,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "gamepad",
     accentColor: "text-neutral-400",
     description: "148 estatuetas colecionáveis e bustos detalhados de personagens icônicos da TV mundial com fotos de estúdio e arquivos STL completos.",
-    count: 148,
+    count: 133,
     driveFolderUrl: "https://drive.google.com/drive/folders/1m5RkHJtlzZJu4-ZvVWgCn5VC0KXMoS9x?usp=drive_link",
   },
   {
@@ -313,7 +313,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "sword",
     accentColor: "text-neutral-400",
     description: "Wandinha Addams 500%, Medusa mitológica, Master Chief Mecha, Soldado Toy Story, Ninjas e figuras exclusivas.",
-    count: 44,
+    count: 43,
     driveFolderUrl: "https://drive.google.com/drive/folders/1mDsdUmRKH5MbxcZz0-AAfV0vixWAm78R?usp=drive_link",
   },
   {
@@ -373,7 +373,7 @@ export const SECTIONS: SectionCategory[] = [
     iconType: "sparkles",
     accentColor: "text-neutral-400",
     description: "Personagens em escala colecionável de Naruto, Dragon Ball Z, One Piece, Bleach, Cavaleiros do Zodíaco e ícones da animação japonesa.",
-    count: 146,
+    count: 140,
     driveFolderUrl: "https://drive.google.com/drive/folders/1UAEzplPgeSiZKwHe7c86aL7H60nL0a_s",
   },
   {
