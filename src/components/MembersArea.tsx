@@ -1,11 +1,11 @@
 import React, { useState, useMemo, useEffect, useRef, useDeferredValue, useCallback, startTransition, lazy, Suspense } from 'react';
 import { StoreHighlights } from './StoreHighlights';
-import { StoreInviteBanner } from './StoreInviteBanner';
+import { StoreInviteBanner, STORE_INVITE_URL } from './StoreInviteBanner';
 import { PushOptIn } from './PushOptIn';
 import { useBroadcastNotices } from '../hooks/useBroadcastNotices';
 import {
   Search, Bell, Heart, Menu, X, Box, LogOut,
-  Crown, Download, ExternalLink, User, Trophy, Lock, LockOpen, Rocket, ArrowRight, Layers
+  Crown, Download, ExternalLink, User, Trophy, Lock, LockOpen, Rocket, ArrowRight, Layers, Store
 } from 'lucide-react';
 import { ModelItem, VIP_DRIVE_MAIN_URL } from '../data/catalogMeta';
 import { FRONT_DASHBOARD_MODELS } from '../data/frontDashboardModels';
@@ -1541,85 +1541,59 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
         </Suspense>
       )}
 
-      {/* Notificação automática alinhada aos 3 disparos diários (Manhã: Produtos / Tarde: Plataformas / Noite: Aceleradores) */}
-      {showAcceleratorNotice && activeTab !== 'aceleradores' && (() => {
-        const hour = new Date().getHours();
-        const isAfternoon = hour >= 12 && hour < 18;
-        const isNight = hour >= 18;
-        const targetTab: TabKey = 'aceleradores';
-        const noticeTitle = isAfternoon
-          ? 'Combo Maker 3D liberado para você'
-          : isNight
-          ? 'Aceleradores de Resultados • 60% OFF'
-          : 'Produtos VIP para Imprimir e Lucrar';
-        const noticeDesc = isAfternoon
-          ? `Olá, ${firstName}! Gestão Financeira 3D, Vitrine 3D PRO, PrintMaster 3D e ModelaAI 3D já estão desbloqueados no seu acesso.`
-          : isNight
-          ? `Olá, ${firstName}! Evite falhas na impressão, use a calculadora de lucro real e garanta o Pacote Completo com 60% OFF hoje.`
-          : `Olá, ${firstName}! Confira os guias práticos, os 15 nichos mais lucrativos e os produtos oficiais disponíveis aqui dentro da Central 3D.`;
-
-        return (
-          <div
-            role="status"
-            aria-live="polite"
-            className="fixed top-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-2xl bg-panel/95 backdrop-blur-xl border border-neon/65 shadow-[0_20px_50px_rgba(0,0,0,0.75),0_0_28px_rgba(57,255,20,0.2)] p-4 sm:p-5 text-left transition-all duration-300"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-neon to-lime-400 flex items-center justify-center text-black shadow-lg shadow-neon/30 shrink-0">
-                  {isAfternoon ? <Layers className="w-4 h-4 stroke-[2.5]" /> : <Rocket className="w-4 h-4 stroke-[2.5]" />}
-                </div>
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-neon">
-                    <span className="w-1.5 h-1.5 rounded-full bg-neon animate-pulse" />
-                    <span>Alerta Diário • Central 3D</span>
-                  </span>
-                  <h4 className="text-sm font-black text-white leading-tight">
-                    {noticeTitle}
-                  </h4>
-                </div>
+      {/* Notificação de entrada: convite para a nossa loja */}
+      {showAcceleratorNotice && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed top-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-sm rounded-2xl bg-panel/95 backdrop-blur-xl border border-neon/65 shadow-[0_20px_50px_rgba(0,0,0,0.75),0_0_28px_rgba(57,255,20,0.2)] p-4 sm:p-5 text-left transition-all duration-300"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-neon to-lime-400 flex items-center justify-center text-black shadow-lg shadow-neon/30 shrink-0">
+                <Store className="w-4 h-4 stroke-[2.5]" />
               </div>
-
-              <button
-                type="button"
-                onClick={() => setShowAcceleratorNotice(false)}
-                aria-label="Fechar notificação"
-                className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-edge transition cursor-pointer shrink-0"
-              >
-                <X className="w-4 h-4 stroke-[2.5]" />
-              </button>
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-neon">
+                  <span className="w-1.5 h-1.5 rounded-full bg-neon animate-pulse" />
+                  <span>Nossa Loja • Central 3D</span>
+                </span>
+                <h4 className="text-sm font-black text-white leading-tight">Venha fazer parte da nossa loja</h4>
+              </div>
             </div>
-
-            <p className="mt-2.5 text-xs text-neutral-300 leading-relaxed">
-              {noticeDesc}
-            </p>
-
-            <div className="mt-4 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  if (isAfternoon) window.open('https://aplicativos3d.vercel.app/', '_blank', 'noopener,noreferrer');
-                  else setActiveTab(targetTab);
-                  setShowAcceleratorNotice(false);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="flex-1 py-2.5 px-3.5 rounded-xl bg-neon hover:bg-lime-300 text-black text-xs font-black uppercase tracking-wider shadow-md shadow-neon/30 flex items-center justify-center gap-1.5 transition cursor-pointer"
-              >
-                <span>{isAfternoon ? 'Acessar Aplicativos' : 'Conhecer Agora'}</span>
-                <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShowAcceleratorNotice(false)}
-                className="py-2.5 px-3 rounded-xl bg-raised hover:bg-edge border border-edge text-neutral-300 hover:text-white text-xs font-bold transition cursor-pointer"
-              >
-                Depois
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setShowAcceleratorNotice(false)}
+              aria-label="Fechar notificação"
+              className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-edge transition cursor-pointer shrink-0"
+            >
+              <X className="w-4 h-4 stroke-[2.5]" />
+            </button>
           </div>
-        );
-      })()}
+          <p className="mt-2.5 text-xs text-neutral-300 leading-relaxed">
+            Olá, {firstName}! Conheça a loja da Central 3D e aproveite tudo o que preparamos para você.
+          </p>
+          <div className="mt-4 flex items-center gap-2">
+            <a
+              href={STORE_INVITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setShowAcceleratorNotice(false)}
+              className="flex-1 py-2.5 px-3.5 rounded-xl bg-neon hover:bg-lime-300 text-black text-xs font-black uppercase tracking-wider shadow-md shadow-neon/30 flex items-center justify-center gap-1.5 transition cursor-pointer"
+            >
+              <span>Acessar a loja</span>
+              <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
+            </a>
+            <button
+              type="button"
+              onClick={() => setShowAcceleratorNotice(false)}
+              className="py-2.5 px-3 rounded-xl bg-raised hover:bg-edge border border-edge text-neutral-300 hover:text-white text-xs font-bold transition cursor-pointer"
+            >
+              Depois
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
