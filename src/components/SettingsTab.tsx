@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { User, ShieldCheck, Download, Sliders, CheckCircle2, HardDrive, Printer, Sparkles, RefreshCw, Key } from 'lucide-react';
-import { VIP_DRIVE_MAIN_URL } from '../data/catalogMeta';
+import { User, ShieldCheck, Download, Sliders, CheckCircle2, Printer, Sparkles, RefreshCw, Key } from 'lucide-react';
 import { OWNER_ADMIN_EMAIL } from '../data/dailyNotifications';
 import { PWAInstallButton } from './PWAInstallButton';
 import { EmailAutomationPanel } from './EmailAutomationPanel';
@@ -25,40 +24,6 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ favoriteCount, onClear
 
   return (
     <div className="space-y-8 text-left max-w-4xl">
-      {/* Profile Header */}
-      <section className="bg-panel border border-edge p-6 sm:p-8 rounded-3xl relative overflow-hidden">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon to-lime-400 flex items-center justify-center font-black text-black text-2xl shadow-xl shrink-0">
-              C3D
-            </div>
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-black uppercase text-white font-sans">
-                  MEMBRO VIP CENTRAL <span className="text-neon">3D</span>
-                </h1>
-                <span className="bg-neon/20 text-neon border border-neon/40 text-[9px] font-mono font-black px-2 py-0.5 rounded">
-                  ATIVO ✅
-                </span>
-              </div>
-              <p className="text-xs text-neutral-400 font-mono">
-                Licença Comercial Autorizada • Acesso Vitalício Irrestrito
-              </p>
-            </div>
-          </div>
-
-          <a
-            href={VIP_DRIVE_MAIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="py-2.5 px-4 bg-neon hover:bg-lime-300 active:bg-lime-400 text-black font-black text-xs font-mono uppercase tracking-wider rounded-xl flex items-center gap-2 transition cursor-pointer shadow-md shadow-neon/30"
-          >
-            <HardDrive className="w-4 h-4" />
-            <span>ACESSAR PASTA OFICIAL DRIVE</span>
-          </a>
-        </div>
-      </section>
-
       {/* Install Mobile App (PWA) Card */}
       <PWAInstallButton variant="card" />
 
