@@ -10,8 +10,10 @@ export function fileDownload(url: string) {
   return url;
 }
 
+// confirm=t pula a tela em inglês "Google Drive can't scan this file for viruses",
+// que aparece em arquivos grandes e os membros confundem com pedido de autorização.
 function driveDownload(id: string) {
-  return `https://drive.usercontent.google.com/download?id=${id}&export=download`;
+  return `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
 }
 
 export function hasModelAccess(model: ModelItem) {
