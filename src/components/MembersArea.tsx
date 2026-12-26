@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef, useDeferredValue, useCallback, startTransition, lazy, Suspense } from 'react';
 import { StoreHighlights } from './StoreHighlights';
+import { StoreInviteBanner } from './StoreInviteBanner';
 import { PushOptIn } from './PushOptIn';
 import { useBroadcastNotices } from '../hooks/useBroadcastNotices';
 import {
@@ -654,6 +655,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           {/* VIEW: CATALOG */}
           {activeTab === 'catalog' && (
             <div className="space-y-8">
+              <StoreInviteBanner />
               <StoreHighlights onOpenStore={() => handleDesktopSelectTab("lembrancinhas")} />
 
               {/* Top Hero Banner */}
@@ -922,6 +924,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           {/* VIEW: FERRAMENTAS 3D (vitrine dos produtos de entrega única) */}
           {activeTab === 'lembrancinhas' && (
             <Suspense fallback={TabLoadingFallback}>
+              <StoreInviteBanner />
               <KitLembrancinhas />
             </Suspense>
           )}
