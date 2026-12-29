@@ -3,6 +3,20 @@ import type { ModelItem } from './catalogMeta';
 type Collectible = [slug: string, title: string, section: string, fileId: string | null, format: string | null, size: string | null, extension?: 'png' | 'jpg'];
 
 const latest: Collectible[] = [
+  ["bomberman-urbano", "Bomberman Urbano", "destaques-dashboard", "1lzhnzSglPzHwcNvLGCb2UZCtFqlgDjzp", "STL", "23.8 MB", "png"],
+  ["looney-tunes-diorama", "Looney Tunes • Diorama", "destaques-dashboard", "1PTkHNmc6HUqDym5s9gSmCGfLI08xSSoO", "ZIP", "268.6 MB", "png"],
+  ["mecha-shadow", "Mecha Shadow", "destaques-dashboard", "1GCOqV3FcYxc5tDWPKDHG9QxHfCvXMLHR", "ZIP", "21.4 MB", "png"],
+  ["batgirl-1966", "Batgirl 1966", "destaques-dashboard", "1Kh6nDeL1e3So1x__I5yDZ9Z6rUNRc3CU", "RAR", "224.1 MB", "png"],
+  ["super-vegeta-dragon-ball", "Super Vegeta • Dragon Ball", "dragonball", "16RNbHS5vQG7X3xBkAErRPpy-gk9zg-dE", "RAR", "700.2 MB", "png"],
+  ["motoqueiro-fantasma-cosmico-e-baby-thanos", "Motoqueiro Fantasma Cósmico e Baby Thanos", "destaques-dashboard", "1GL7qpDrVNzZZF8EPykIBBbjQl6_fdKXx", "RAR", "725.2 MB", "png"],
+  ["mascara-uka-uka-crash-bandicoot", "Máscara Uka Uka • Crash Bandicoot", "destaques-dashboard", "1K45ttL2SgLieNpe6o9_GAoyatJ2aFqaM", "ZIP", "15.7 MB", "png"],
+  ["grogu-de-bone", "Grogu de Boné", "destaques-dashboard", "1-SRlrDiOsaXzUVeCRuYJng8uYfp5SwBj", "ZIP", "23.1 MB", "png"],
+  ["porta-joias-de-morcego", "Porta-joias de Morcego", "destaques-dashboard", "1IiQxw7j-fIHZaLX6rn3vZzhV5yRk2265", "RAR", "4.8 MB", "png"],
+  ["zumbi-transformavel-halloween", "Zumbi Transformável • Halloween", "destaques-dashboard", "1ci1NbrdreBnflZ0-QFPPagj-O2RWpd-P", "ZIP", "8.4 MB", "png"],
+  ["frankenstein-transformavel-halloween", "Frankenstein Transformável • Halloween", "destaques-dashboard", "1ttaCnwfgG8QKwvbPUxY5o0YGqJddd0tJ", "ZIP", "6.9 MB", "png"],
+  ["dracula-transformavel-halloween", "Drácula Transformável • Halloween", "destaques-dashboard", "1A927BdBdIBwq-AZ-bFzHaWLO58724yqr", "ZIP", "10.0 MB", "png"],
+  ["rambo-wicked", "Rambo • Wicked", "destaques-dashboard", "1n-ipvz9uxRJ3FbNAwME7x4rYNS0H8MeA", "RAR", "1994.9 MB", "png"],
+  ["tom-de-jaqueta-tom-e-jerry", "Tom de Jaqueta • Tom e Jerry", "destaques-dashboard", "143iVMByregVjLp_6WcCAmixnlH9DWx4W", "3MF", "122.9 MB", "png"],
   ["bobba-duck", "Bobba Duck", "destaques-dashboard", "1scBZOsYy5zK6RHT92L0EsEh6jh4KYr8s", "ZIP", "487.4 MB", "png"],
   ["tubarao-branco-articulado", "Tubarão Branco Articulado", "pocketpals", "1NRz8bxn2QJq63Wc1XmTTpPRhtFFZau8v", "ZIP", "91.9 MB", "png"],
   ["print-and-play-colecao-de-novembro", "Print and Play • Coleção de Novembro", "destaques-dashboard", "1FxtAX9gXolz_Ah-tQn_4idfRf50pwQE2", "RAR", "1039.8 MB", "png"],
