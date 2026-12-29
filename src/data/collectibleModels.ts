@@ -3,6 +3,13 @@ import type { ModelItem } from './catalogMeta';
 type Collectible = [slug: string, title: string, section: string, fileId: string | null, format: string | null, size: string | null, extension?: 'png' | 'jpg'];
 
 const latest: Collectible[] = [
+  ["sonic-com-fones-45-cm-projeto-3mf", "Sonic com Fones 45 cm • Projeto 3MF", "destaques-dashboard", "197cEJ5_ladNZajUlGaRqi592466Zh-9E", "RAR", "733.5 MB", "png"],
+  ["cuia-deadpool-com-borda", "Cuia Deadpool com Borda", "destaques-dashboard", "1eOEKYgjxmII8iz1cYb2plLkLy3bv1DHz", "ZIP", "91.0 MB", "png"],
+  ["cuia-banguela", "Cuia Banguela", "destaques-dashboard", "1LRLxi5r4_QO3wvUE0j89FCe7VVEkuTsb", "ZIP", "7.8 MB", "png"],
+  ["cuia-hellboy", "Cuia Hellboy", "destaques-dashboard", "10SlIRX8oxTE5niXzpa0s17ye08yLbtHy", "ZIP", "0.5 MB", "png"],
+  ["cuia-deadpool-sem-borda", "Cuia Deadpool sem Borda", "destaques-dashboard", "1CIZ6f-VmDXtPeSM7bu8BBSvP5CPWsXHg", "ZIP", "9.1 MB", "png"],
+  ["cuia-garfield", "Cuia Garfield", "destaques-dashboard", "1Hy8xEa2XE_xeF417q94_wbq7ub_PGTvm", "ZIP", "4.9 MB", "png"],
+  ["globo-godzilla", "Globo Godzilla", "destaques-dashboard", "1azL5LT0F6Rs7Vyv6xzHbGIlwNpqoCKZM", "ZIP", "58.5 MB", "png"],
   ["mascara-guilty", "Máscara Guilty", "destaques-dashboard", "1mb0KULH0kaYpqFXITDzzhLIMkKwGmTiG", "STL", "45.4 MB", "png"],
   ["mascara-springtrap-five-nights-at-freddy-s", "Máscara Springtrap • Five Nights at Freddy’s", "destaques-dashboard", "1edJ7hrJ17M55wOmxLnvaQxhfaoDGTBXA", "ZIP", "160.5 MB", "png"],
   ["capacete-sengoku-lord-draken", "Capacete Sengoku Lord Draken", "destaques-dashboard", "1BOHYfxu9NOHF2vgetSew8PL8zz4OBlR0", "RAR", "388.3 MB", "png"],
