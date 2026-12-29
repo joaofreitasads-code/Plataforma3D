@@ -3,6 +3,19 @@ import type { ModelItem } from './catalogMeta';
 type Collectible = [slug: string, title: string, section: string, fileId: string | null, format: string | null, size: string | null, extension?: 'png' | 'jpg'];
 
 const latest: Collectible[] = [
+  ["mascara-guilty", "Máscara Guilty", "destaques-dashboard", "1mb0KULH0kaYpqFXITDzzhLIMkKwGmTiG", "STL", "45.4 MB", "png"],
+  ["mascara-springtrap-five-nights-at-freddy-s", "Máscara Springtrap • Five Nights at Freddy’s", "destaques-dashboard", "1edJ7hrJ17M55wOmxLnvaQxhfaoDGTBXA", "ZIP", "160.5 MB", "png"],
+  ["capacete-sengoku-lord-draken", "Capacete Sengoku Lord Draken", "destaques-dashboard", "1BOHYfxu9NOHF2vgetSew8PL8zz4OBlR0", "RAR", "388.3 MB", "png"],
+  ["capacete-sengoku-black-ranger", "Capacete Sengoku Black Ranger", "destaques-dashboard", "1ALVAeiUT2oZxYfnL1m13uomfNzNGJFyu", "7Z", "129.5 MB", "png"],
+  ["mascara-miles-morales-homem-aranha", "Máscara Miles Morales • Homem-Aranha", "destaques-dashboard", "1bT2iDzia4KtgS1mgc7rHot4N6lOXjeHo", "7Z", "411.1 MB", "png"],
+  ["capacete-godzilla", "Capacete Godzilla", "destaques-dashboard", "1FAqE5xVTkKDUw4hEYFFOeEF_adnxVx3D", "7Z", "192.6 MB", "png"],
+  ["mascara-bane-quadrinhos", "Máscara Bane • Quadrinhos", "destaques-dashboard", "1bIfuG0CNr11z1Rq0jpCTLEBofli0_SWI", "ZIP", "97.5 MB", "png"],
+  ["mascara-beerus-dragon-ball", "Máscara Beerus • Dragon Ball", "dragonball", "1Ysc1UgeSEByvm9tRlvVn1AdLBElPP6gY", "ZIP", "83.7 MB", "png"],
+  ["mascara-ai", "Máscara AI", "destaques-dashboard", "1hWwC85ipZuSvoAG_rLm87q0y6d-jMuOA", "7Z", "39.9 MB", "png"],
+  ["mascara-homem-aranha-virando-venom", "Máscara Homem-Aranha Virando Venom", "destaques-dashboard", "1BUutsvbvV29hLNQfiRlJhCEff7hG2_zs", "7Z", "150.1 MB", "png"],
+  ["capacete-darth-vader-samurai", "Capacete Darth Vader Samurai", "destaques-dashboard", "1A8xaXXsIZLIt9rSDN11nlaUAw5vo0akE", "RAR", "535.2 MB", "png"],
+  ["mascara-spawn", "Máscara Spawn", "destaques-dashboard", "1uMTM3bC0AcVoZt1pftWMMu_NZy4QJbay", "7Z", "219.3 MB", "png"],
+  ["mascara-wolverine-e-deadpool", "Máscara Wolverine e Deadpool", "destaques-dashboard", "1Asw4epnOXl4Y75zcCO_Kw34VnJw4OlAi", "RAR", "330.4 MB", "png"],
   ["bomberman-urbano", "Bomberman Urbano", "destaques-dashboard", "1lzhnzSglPzHwcNvLGCb2UZCtFqlgDjzp", "STL", "23.8 MB", "png"],
   ["looney-tunes-diorama", "Looney Tunes • Diorama", "destaques-dashboard", "1PTkHNmc6HUqDym5s9gSmCGfLI08xSSoO", "ZIP", "268.6 MB", "png"],
   ["mecha-shadow", "Mecha Shadow", "destaques-dashboard", "1GCOqV3FcYxc5tDWPKDHG9QxHfCvXMLHR", "ZIP", "21.4 MB", "png"],
