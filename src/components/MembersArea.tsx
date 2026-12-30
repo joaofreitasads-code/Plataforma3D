@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect, useRef, useDeferredValue, useCallback, startTransition, lazy, Suspense } from 'react';
 import { StoreHighlights } from './StoreHighlights';
 import { StoreInviteBanner, STORE_INVITE_URL } from './StoreInviteBanner';
+import { TelegramGroupBanner } from './TelegramGroupBanner';
 import { PushOptIn } from './PushOptIn';
 import { useBroadcastNotices } from '../hooks/useBroadcastNotices';
 import {
@@ -656,6 +657,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           {activeTab === 'catalog' && (
             <div className="space-y-8">
               <StoreInviteBanner />
+              <TelegramGroupBanner />
               <StoreHighlights onOpenStore={() => handleDesktopSelectTab("lembrancinhas")} />
 
               {/* Top Hero Banner */}
@@ -925,6 +927,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
           {activeTab === 'lembrancinhas' && (
             <Suspense fallback={TabLoadingFallback}>
               <StoreInviteBanner />
+              <TelegramGroupBanner />
               <KitLembrancinhas />
             </Suspense>
           )}
