@@ -3,6 +3,11 @@ import type { ModelItem } from './catalogMeta';
 type Collectible = [slug: string, title: string, section: string, fileId: string | null, format: string | null, size: string | null, extension?: 'png' | 'jpg'];
 
 const latest: Collectible[] = [
+  ["shikamaru-e-sombras-naruto", "Shikamaru e Sombras • Naruto", "destaques-dashboard", "14EWa3Ny3OMbHTc-XJ_tA7s7mzJTRpJ03", "RAR", "1098.7 MB", "png"],
+  ["sasuke-chibi-v2", "Sasuke Chibi V2", "destaques-dashboard", "1t22C2qo9LWKpJgbUpfBH7BBD0BfmQJW5", "RAR", "355.3 MB", "png"],
+  ["naruto-chibi-v2", "Naruto Chibi V2", "destaques-dashboard", "1kAftn4W5xEZanKUaF2Qk2A9FM3s5x55e", "RAR", "356.4 MB", "png"],
+  ["vegeta-chibi", "Vegeta Chibi", "dragonball", "1Ev35Ydq1GpkDQ6PyUUNlS-N1D5WPP-jj", "RAR", "124.4 MB", "png"],
+  ["blaidd-chibi-elden-ring", "Blaidd Chibi • Elden Ring", "destaques-dashboard", "1pBsGNyd9ydnPnd1DYIyHJstq1GHaVRaN", "ZIP", "919.4 MB", "png"],
   ["sonic-com-fones-45-cm-projeto-3mf", "Sonic com Fones 45 cm • Projeto 3MF", "destaques-dashboard", "197cEJ5_ladNZajUlGaRqi592466Zh-9E", "RAR", "733.5 MB", "png"],
   ["cuia-deadpool-com-borda", "Cuia Deadpool com Borda", "destaques-dashboard", "1eOEKYgjxmII8iz1cYb2plLkLy3bv1DHz", "ZIP", "91.0 MB", "png"],
   ["cuia-banguela", "Cuia Banguela", "destaques-dashboard", "1LRLxi5r4_QO3wvUE0j89FCe7VVEkuTsb", "ZIP", "7.8 MB", "png"],
