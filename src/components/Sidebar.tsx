@@ -6,7 +6,7 @@ import {
 import { MemberUser } from '../types/auth';
 import { PWAInstallButton } from './PWAInstallButton';
 
-export type TabKey = 'catalog' | 'all-files' | 'aceleradores' | 'lembrancinhas' | 'plataformas' | 'favorites' | 'downloads' | 'explicacoes' | 'calculator' | 'video-aula' | 'bonus' | 'recentes' | 'settings';
+export type TabKey = 'catalog' | 'mais-vendidos' | 'all-files' | 'aceleradores' | 'lembrancinhas' | 'plataformas' | 'favorites' | 'downloads' | 'explicacoes' | 'calculator' | 'video-aula' | 'bonus' | 'recentes' | 'settings';
 
 interface SidebarProps {
   activeTab: TabKey;
@@ -153,14 +153,15 @@ const SidebarComponent: React.FC<SidebarProps> = ({
         {/* 4. Mais Vendidos (with 'NOVO' red badge) */}
         <button
           type="button"
-          onClick={() => {
-            onSelectTab('catalog');
-            onSelectCategoryFilter('all');
-          }}
-          className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-neutral-300 hover:text-white hover:bg-panel transition-colors text-left cursor-pointer"
+          onClick={() => onSelectTab('mais-vendidos')}
+          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-left cursor-pointer ${
+            activeTab === 'mais-vendidos'
+              ? 'text-white bg-raised font-bold'
+              : 'text-neutral-300 hover:text-white hover:bg-panel'
+          }`}
         >
           <div className="flex items-center gap-3">
-            <Flame className="w-4 h-4 text-neutral-400 stroke-[2]" />
+            <Flame className={`w-4 h-4 stroke-[2] ${activeTab === 'mais-vendidos' ? 'text-neon' : 'text-neutral-400'}`} />
             <span>Mais Vendidos</span>
           </div>
           <span className="text-[9px] font-black px-2 py-0.5 rounded-md bg-[#e60026] text-white uppercase tracking-wider">
