@@ -6,11 +6,13 @@ import { PushOptIn } from './PushOptIn';
 import { useBroadcastNotices } from '../hooks/useBroadcastNotices';
 import {
   Search, Bell, Heart, Menu, X, Box, LogOut,
-  Crown, Download, ExternalLink, User, Trophy, Lock, LockOpen, Rocket, ArrowRight, Layers, Store
+  Crown, Download, ExternalLink, User, Trophy, Lock, LockOpen, Rocket, ArrowRight, Layers, Store,
+  Flame,
 } from 'lucide-react';
 import { ModelItem, VIP_DRIVE_MAIN_URL } from '../data/catalogMeta';
 import { FRONT_DASHBOARD_MODELS } from '../data/frontDashboardModels';
 import { ModelCard } from './ModelCard';
+import { BEST_SELLER_IDS } from '../data/bestSellers';
 import { ResilientImg } from './ResilientImg';
 import { CategoryItem } from '../data/categoriesData';
 import { Sidebar, TabKey } from './Sidebar';
@@ -92,6 +94,7 @@ const TAB_FROM_LINK: Record<string, TabKey> = {
   aceleradores: 'aceleradores',
   bonus: 'bonus',
   favoritos: 'favorites',
+  'mais-vendidos': 'mais-vendidos',
   calculadora: 'calculator',
 };
 
@@ -353,6 +356,12 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
     if (activeTab !== 'favorites') return [];
     return modelsList.filter(m => favoriteSet.has(m.id));
   }, [activeTab, modelsList, favoriteSet]);
+
+  const bestSellerModels = useMemo(() => {
+    if (activeTab !== 'mais-vendidos') return [];
+    const byId = new Map(modelsList.map((m) => [m.id, m]));
+    return BEST_SELLER_IDS.map((id) => byId.get(id)).filter((m): m is ModelItem => Boolean(m));
+  }, [activeTab, modelsList]);
 
   const filteredModels = activeTab === 'favorites'
     ? favoriteModels
@@ -1380,6 +1389,49 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
                 />
               </div>
             </Suspense>
+          )}
+
+          {/* VIEW: MAIS VENDIDOS */}
+          {activeTab === 'mais-vendidos' && (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between border-b border-raised pb-4">
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#e60026]/15 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-[#ff4d6a]">
+                    <Flame className="w-3.5 h-3.5" /> Os favoritos dos membros
+                  </div>
+                  <h1 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-tight">
+                    Mais Vendidos
+                  </h1>
+                  <p className="text-xs sm:text-sm text-neutral-400 font-normal">
+                    Os modelos que mais saem na Central 3D: lançamentos e clássicos do acervo, prontos para imprimir e vender.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('catalog')}
+                  className="text-xs text-neon hover:underline font-bold cursor-pointer shrink-0"
+                >
+                  ← Voltar à Biblioteca
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-3 sm:gap-3.5">
+                {bestSellerModels.map((model, index) => (
+                  <div key={model.id} className="relative">
+                    <span className="pointer-events-none absolute -left-1.5 -top-1.5 z-20 flex size-8 items-center justify-center rounded-full bg-[#e60026] text-[11px] font-black text-white shadow-[0_4px_14px_rgba(230,0,38,0.55)] ring-2 ring-ink">
+                      {index + 1}º
+                    </span>
+                    <ModelCard
+                      model={model}
+                      isFavorite={favoriteSet.has(model.id)}
+                      onToggleFavorite={handleToggleFavorite}
+                      onOpenDetails={handleOpenModel}
+                      onDirectDownload={handleDirectDownload}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
           )}
 
           {/* VIEW: MEUS FAVORITOS */}
