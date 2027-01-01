@@ -17,6 +17,7 @@ const ALLOWED_METHODS = new Set([
   'getMe',
   'getUpdates',
   'getChat',
+  'getWebhookInfo',
   'sendMessage',
   'sendPhoto',
   'sendVideo',
@@ -38,8 +39,101 @@ function safeEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(da, db);
 }
 
+
+const PUBLIC_URL = 'https://plataforma3-d.vercel.app';
+const WEBHOOK_PATH = '/api/telegram/webhook';
+
+/** Segredo do webhook derivado da chave da ponte: não precisa de outra variável na Vercel. */
+function webhookSecret(bridgeKey: string): string {
+  return crypto.createHmac('sha256', bridgeKey).update('telegram-webhook').digest('hex');
+}
+
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+async function callTelegram(token: string, method: string, body: Record<string, unknown>) {
+  const tg = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(20_000),
+  });
+  return tg.json().catch(() => ({ ok: false }));
+}
+
+/** Mensagem de boas-vindas com o nome (clicável) de quem entrou. */
+export function welcomeMessage(userId: number, firstName: string): string {
+  const name = escapeHtml((firstName || 'maker').trim().slice(0, 64)) || 'maker';
+  return [
+    `👋 Olá, <a href="tg://user?id=${userId}">${name}</a>! Seja muito bem-vindo(a) ao <b>Central 3D Prime</b> 💚`,
+    '',
+    'Aqui você recebe em primeira mão:',
+    '🆕 Modelos novos toda semana',
+    '🚀 Lançamentos antes de todo mundo',
+    '💸 Ofertas e descontos exclusivos para membros',
+    '',
+    '🔔 <b>Ative as notificações do grupo</b> para não perder nenhuma novidade.',
+    '📌 Confira as mensagens fixadas no topo para ver as ofertas do momento.',
+    '',
+    `🖨️ Acesse a plataforma: <a href="${PUBLIC_URL}/">Central 3D</a>`,
+  ].join('\n');
+}
+
 export function registerTelegramBridge(app: express.Express) {
   const jsonParser = express.json({ limit: '1mb' });
+
+  // Avisos que o Telegram manda para cá (ex.: alguém entrou no grupo).
+  app.post(WEBHOOK_PATH, jsonParser, async (req, res) => {
+    const token = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
+    const bridgeKey = (process.env.TELEGRAM_BRIDGE_KEY || '').trim();
+    const sent = String(req.get('x-telegram-bot-api-secret-token') || '');
+    if (!token || !bridgeKey || !sent || !safeEqual(sent, webhookSecret(bridgeKey))) {
+      res.status(401).end();
+      return;
+    }
+    try {
+      const update = req.body || {};
+      const cm = update.chat_member;
+      const joined =
+        cm &&
+        ['left', 'kicked'].includes(cm.old_chat_member?.status) &&
+        ['member', 'restricted'].includes(cm.new_chat_member?.status) &&
+        cm.new_chat_member?.user &&
+        !cm.new_chat_member.user.is_bot &&
+        ['group', 'supergroup'].includes(cm.chat?.type);
+      if (joined) {
+        const user = cm.new_chat_member.user;
+        await callTelegram(token, 'sendMessage', {
+          chat_id: cm.chat.id,
+          text: welcomeMessage(user.id, user.first_name),
+          parse_mode: 'HTML',
+          disable_web_page_preview: true,
+        });
+      }
+    } catch {
+      // Nunca devolve erro ao Telegram: ele tentaria reenviar o mesmo aviso.
+    }
+    res.status(200).json({ ok: true });
+  });
+
+  // Liga o webhook acima (chamado uma vez, pela ponte, com a chave X-Bridge-Key).
+  app.post('/api/telegram/setup-webhook', jsonParser, async (req, res) => {
+    const token = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
+    const bridgeKey = (process.env.TELEGRAM_BRIDGE_KEY || '').trim();
+    const sent = String(req.get('x-bridge-key') || '').trim();
+    if (!token || !bridgeKey || !sent || !safeEqual(sent, bridgeKey)) {
+      res.status(401).json({ ok: false, error: 'Chave inválida.' });
+      return;
+    }
+    const data = await callTelegram(token, 'setWebhook', {
+      url: `${PUBLIC_URL}${WEBHOOK_PATH}`,
+      secret_token: webhookSecret(bridgeKey),
+      allowed_updates: ['chat_member'],
+      drop_pending_updates: true,
+    });
+    res.json(data);
+  });
 
   app.post('/api/telegram/:method', jsonParser, async (req, res) => {
     const token = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
