@@ -31,7 +31,7 @@ const ALLOWED_METHODS = new Set([
 ]);
 
 // Métodos que não pertencem a um chat específico
-const NO_CHAT_METHODS = new Set(['getMe', 'getUpdates']);
+const NO_CHAT_METHODS = new Set(['getMe', 'getUpdates', 'getWebhookInfo']);
 
 function safeEqual(a: string, b: string): boolean {
   const da = crypto.createHash('sha256').update(a).digest();
@@ -62,22 +62,42 @@ async function callTelegram(token: string, method: string, body: Record<string, 
   return tg.json().catch(() => ({ ok: false }));
 }
 
-/** Mensagem de boas-vindas com o nome (clicável) de quem entrou. */
+/** Produtos que vendemos: aparecem nas boas-vindas, cada um com o link de acesso. */
+export const PRODUCTS = [
+  { emoji: '🔳', name: 'Prime QR', desc: 'placas de QR Code 3D para vender aos comércios', price: 'R$ 37', url: 'https://appdigitalhub.com.br/c/6D43966B' },
+  { emoji: '💰', name: 'Gestão Financeira 3D', desc: 'seu lucro real, preço certo e estoque de filamento', price: 'R$ 47', url: 'https://appdigitalhub.com.br/c/BED2B572' },
+  { emoji: '🚀', name: '4 Plataformas Exclusivas', desc: 'ModelaAI, PrintMaster, Vitrine 3D PRO e Gestão Financeira', price: 'R$ 57', url: 'https://appdigitalhub.com.br/c/B0D884D2' },
+];
+const STORE_URL = `${PUBLIC_URL}/?aba=loja`;
+
+/** Mensagem de boas-vindas com o nome (clicável) de quem entrou e o acesso aos produtos. */
 export function welcomeMessage(userId: number, firstName: string): string {
   const name = escapeHtml((firstName || 'maker').trim().slice(0, 64)) || 'maker';
   return [
     `👋 Olá, <a href="tg://user?id=${userId}">${name}</a>! Seja muito bem-vindo(a) ao <b>Central 3D Prime</b> 💚`,
     '',
-    'Aqui você recebe em primeira mão:',
-    '🆕 Modelos novos toda semana',
-    '🚀 Lançamentos antes de todo mundo',
-    '💸 Ofertas e descontos exclusivos para membros',
+    'Aqui você recebe em primeira mão modelos novos, lançamentos e ofertas exclusivas para membros 🆕🚀',
     '',
-    '🔔 <b>Ative as notificações do grupo</b> para não perder nenhuma novidade.',
-    '📌 Confira as mensagens fixadas no topo para ver as ofertas do momento.',
+    `🛍️ <b>${name}, estes são os produtos que preparamos para você:</b>`,
     '',
-    `🖨️ Acesse a plataforma: <a href="${PUBLIC_URL}/">Central 3D</a>`,
+    ...PRODUCTS.flatMap((p) => [
+      `${p.emoji} <b>${p.name}</b> (${p.price}): ${p.desc}`,
+      `👉 <a href="${p.url}">Clique aqui e acesse agora</a>`,
+      '',
+    ]),
+    `🏪 <a href="${STORE_URL}"><b>Ver todos os produtos na nossa loja</b></a>`,
+    '',
+    '🔔 Ative as notificações do grupo e confira as mensagens fixadas no topo.',
   ].join('\n');
+}
+
+export function welcomeKeyboard() {
+  return {
+    inline_keyboard: [
+      ...PRODUCTS.map((p) => [{ text: `${p.emoji} ${p.name} • ${p.price}`, url: p.url }]),
+      [{ text: '🏪 Ver todos os produtos', url: STORE_URL }],
+    ],
+  };
 }
 
 export function registerTelegramBridge(app: express.Express) {
@@ -109,6 +129,7 @@ export function registerTelegramBridge(app: express.Express) {
           text: welcomeMessage(user.id, user.first_name),
           parse_mode: 'HTML',
           disable_web_page_preview: true,
+          reply_markup: welcomeKeyboard(),
         });
       }
     } catch {
