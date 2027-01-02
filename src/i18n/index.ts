@@ -37,6 +37,16 @@ export function setLang(lang: Lang) {
 
 let dict: Map<string, string> | null = null;
 
+/** Textos que mudam (busca, contagens): traduzidos por padrão. */
+const PATTERNS: [RegExp, string][] = [
+  [/^Modelos para (.+)$/s, 'Models for $1'],
+  [/^RESULTADOS DA BUSCA: (.+)$/s, 'SEARCH RESULTS: $1'],
+  [/^\+ Ver todos os (\d+) bônus inclusos •$/, '+ See all $1 bonuses included •'],
+  [/^− Ocultar os outros (\d+) bônus •$/, '− Hide the other $1 bonuses •'],
+  [/^Reproduzir vídeo com som: (.+)$/s, 'Play video with sound: $1'],
+  [/^Ir para (\d+)$/, 'Go to $1'],
+];
+
 function normalize(text: string) {
   return text.replace(/\s+/g, ' ').trim();
 }
@@ -48,6 +58,9 @@ function translate(value: string): string | null {
   if (!key || !/[A-Za-zÀ-ú]/.test(key)) return null;
   const exact = dict.get(key);
   if (exact !== undefined) return value.replace(value.trim(), exact);
+  for (const [re, to] of PATTERNS) {
+    if (re.test(key)) return value.replace(value.trim(), key.replace(re, to));
+  }
   const m = key.match(EDGE);
   if (m && m[2] && (m[1] || m[3])) {
     const core = dict.get(m[2]);
