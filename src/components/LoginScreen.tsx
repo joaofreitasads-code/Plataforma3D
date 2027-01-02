@@ -1,3 +1,4 @@
+import { LanguageSwitch } from './LanguageSwitch';
 import React, { useState } from 'react';
 import { User, Mail, ShieldCheck, Sparkles, Box, ArrowRight, CheckCircle2, Lock } from 'lucide-react';
 import { MemberUser, STORAGE_USER_KEY } from '../types/auth';
@@ -91,6 +92,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
       </div>
 
       <div className="w-full max-w-md relative z-10 space-y-6">
+        <div className="flex justify-center">
+          <LanguageSwitch />
+        </div>
+
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon/15 border border-neon/30 text-neon text-xs font-bold uppercase tracking-wider mb-2 shadow-lg shadow-neon/40">

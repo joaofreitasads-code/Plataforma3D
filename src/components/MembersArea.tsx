@@ -17,6 +17,7 @@ import { ResilientImg } from './ResilientImg';
 import { CategoryItem } from '../data/categoriesData';
 import { Sidebar, TabKey } from './Sidebar';
 import { PWAInstallButton } from './PWAInstallButton';
+import { LanguageSwitch } from './LanguageSwitch';
 import { MemberUser } from '../types/auth';
 
 // Lazy-load secondary tabs and modals so initial catalog render is ultra-light
@@ -501,6 +502,7 @@ export const MembersArea: React.FC<MembersAreaProps> = ({ currentUser, onLogout 
 
         {/* Right: Install App, Notifications & Meu Perfil Pill */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <LanguageSwitch className="hidden sm:inline-flex" />
           <PWAInstallButton variant="header" />
 
           <button

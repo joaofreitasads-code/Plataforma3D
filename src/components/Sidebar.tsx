@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { MemberUser } from '../types/auth';
 import { PWAInstallButton } from './PWAInstallButton';
+import { LanguageSwitch } from './LanguageSwitch';
 
 export type TabKey = 'catalog' | 'mais-vendidos' | 'all-files' | 'aceleradores' | 'lembrancinhas' | 'plataformas' | 'favorites' | 'downloads' | 'explicacoes' | 'calculator' | 'video-aula' | 'bonus' | 'recentes' | 'settings';
 
@@ -272,6 +273,12 @@ const SidebarComponent: React.FC<SidebarProps> = ({
 
         {/* 10. Instalar no Celular (PWA) */}
         <PWAInstallButton variant="sidebar" />
+
+        {/* 11. Idioma (Português / English) */}
+        <div className="flex items-center justify-between px-3.5 pt-3">
+          <span className="text-xs font-bold text-neutral-400">Idioma</span>
+          <LanguageSwitch />
+        </div>
       </div>
 
       {/* Footer Info if user is logged */}
