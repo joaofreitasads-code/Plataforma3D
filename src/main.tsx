@@ -3,6 +3,7 @@ import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 import { installAntiClone } from './security/antiClone';
+import { startTranslator } from './i18n';
 
 if (installAntiClone()) {
   registerSW({
@@ -10,4 +11,5 @@ if (installAntiClone()) {
   });
 
   createRoot(document.getElementById('root')!).render(<App />);
+  void startTranslator();
 }
